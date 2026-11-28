@@ -15,10 +15,11 @@ or the subscription is not confirmed within 5 seconds, the hook polls
 `cancelled`, the attempt limit, abort (wallet change or unmount), or cancel. It
 never runs alongside a live subscription.
 
-Known gap: the backend's `GameSession#add_second_player!` does not broadcast to
-`matchmaking_<token>`, so a healthy subscription is not told when the second
-player joins. Until the backend broadcasts `matched` there, the first player only
-gets the opponent through the fallback, and only if the subscription has failed.
+The Rails backend in use is `/home/nuno/rails/cpigs-news-bot`. It broadcasts `matched`
+to `matchmaking_<token>` after commit when the second player joins
+(`GameSession#add_second_player!`, `docs/MATCHMAKING.md`). Its `ApplicationCable::Connection`
+reads the bearer token from the `auth.<token>` subprotocol, which this frontend now sends.
+Staging still needs a two-browser check of the Cable path.
 
 ### Running locally, in production, and through Cloudflare Tunnel
 
@@ -324,6 +325,10 @@ Confirm `Status: Running` and note the starting cycles balance.
 
 ### Future / Backlog
 
+- [ ] Submit the squad lock-in to Rails: `POST /api/v1/game_sessions/:id/moves`
+      with `{ move_type: "select_cards", payload: { cards: [{ token_id, burn_power }] } }`
+      (3 cards, integer `burn_power`). The "Lock in Selection" button currently only
+      shows a locked state and sends nothing. This is separate from the canister items below.
 - [ ] Refine token ID mapping (`tokenIdLost`, `tokenIdToAddPower`) once the
       external API contract is finalised
 - [ ] Wire the Next.js frontend to call `joinGame`, `selectCards`, `guessOrder`,
