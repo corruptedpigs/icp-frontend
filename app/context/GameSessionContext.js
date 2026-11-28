@@ -12,6 +12,8 @@ export function GameSessionProvider({ children }) {
   const { simulation } = useSimulation();
   const [session, setSession] = useState(null);
   const [showArrival, setShowArrival] = useState(false);
+  const [record, setRecord] = useState({ wins: 0, losses: 0 });
+  const recorded = useRef(new Set());
   const [soundEnabled, setSoundEnabled] = useState(true);
   const audio = useRef(null);
   const sessionAccount = useRef(null);
@@ -54,9 +56,9 @@ export function GameSessionProvider({ children }) {
     }
   }
 
-  function completeJoin(match) {
+  function completeJoin(match, token) {
     if (!account || sessionAccount.current !== account || !match?.matched) return;
-    setSession({ account, match });
+    setSession({ account, match, token });
     setShowArrival(true);
     const prepared = audio.current;
     if (soundEnabled && prepared) {
@@ -70,8 +72,20 @@ export function GameSessionProvider({ children }) {
     }
   }
 
+  // Counts each session's result once (the result screen can re-render).
+  function recordResult(sessionId, outcome) {
+    if (!sessionId || recorded.current.has(sessionId)) return;
+    recorded.current.add(sessionId);
+    if (outcome === 'win') setRecord(r => ({ ...r, wins: r.wins + 1 }));
+    if (outcome === 'lose') setRecord(r => ({ ...r, losses: r.losses + 1 }));
+  }
+
+  const gameSession = opponentReady && session?.match?.session_id
+    ? { sessionId: session.match.session_id, token: session.token ?? null }
+    : null;
+
   return (
-    <GameSessionContext.Provider value={{ opponentReady, beginJoin, completeJoin, soundEnabled, setSoundEnabled }}>
+    <GameSessionContext.Provider value={{ opponentReady, gameSession, record, recordResult, beginJoin, completeJoin, soundEnabled, setSoundEnabled }}>
       {children}
       {showArrival && opponentReady && (
         <div role="status" aria-live="polite" className={styles.opponentArrival}>

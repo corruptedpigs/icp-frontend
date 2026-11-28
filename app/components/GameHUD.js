@@ -3,10 +3,12 @@
 import { useWallet } from "../context/WalletContext";
 import { useWalletNFTs } from "../hooks/useWalletNFTs";
 import SimulationControls from "./SimulationControls";
+import { useGameSession } from "../context/GameSessionContext";
 
 export default function GameHUD() {
   const { tokenBalance, tokenSymbol } = useWallet();
   const { nftImages } = useWalletNFTs();
+  const record = useGameSession()?.record ?? { wins: 0, losses: 0 };
 
   return (
     <div id="game-hud" className="flex flex-row lg:flex-col gap-2 w-max">
@@ -53,7 +55,7 @@ export default function GameHUD() {
         </div>
         <div>
           <p className="text-[10px] font-semibold text-gray-400 uppercase leading-none mb-1">W - L</p>
-          <p className="text-xl text-white leading-none font-bold">0 - 0</p>
+          <p className="text-xl text-white leading-none font-bold">{record.wins} - {record.losses}</p>
         </div>
       </div>
 
