@@ -39,3 +39,25 @@
 @media (prefers-reduced-motion: reduce) {
   .opponentArrival, .arrivalPulse { animation: none; }
 }
+
+/* Strength board: card reveal / claim / loss animations */
+.cardFlip { animation: cardFlip 600ms ease-out; }
+.cardWon { box-shadow: 0 0 28px 6px #4ade80aa; }
+.cardEnter { animation: cardEnter 700ms ease-out; }
+.cardLost { opacity: 0.3; filter: grayscale(1); animation: cardLost 900ms ease-in; }
+
+@keyframes cardFlip {
+  from { transform: rotateY(90deg); opacity: 0; }
+  to { transform: rotateY(0); opacity: 1; }
+}
+@keyframes cardEnter {
+  from { transform: translateY(-2rem) scale(0.8); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes cardLost {
+  from { opacity: 1; filter: none; }
+  to { opacity: 0.3; filter: grayscale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardFlip, .cardEnter, .cardLost { animation: none; }
+}
