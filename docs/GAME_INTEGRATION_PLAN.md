@@ -2,10 +2,23 @@
 
 ## Action Cable matchmaking notifications
 
-The frontend now waits through Action Cable in `app/utils/matchmaking.js`, used
-by `app/hooks/useJoinGame.js`. It subscribes using the HTTP matchmaking response's
-`matchmaking_token`, resolves on `matched`, and times out after 90 seconds.
-Action Cable reconnects automatically. Polling is not used in this flow.
+The frontend waits through Action Cable in `app/utils/matchmaking.js`, used by
+`app/hooks/useJoinGame.js`. It subscribes using the HTTP matchmaking response's
+`matchmaking_token`, sends the player's bearer token in an `auth.<token>`
+subprotocol (not the URL), resolves on `matched`, and times out after 90 seconds.
+Action Cable reconnects automatically.
+
+Polling is a fallback only. If the subscription is rejected, the connection drops,
+or the subscription is not confirmed within 5 seconds, the hook polls
+`GET /api/v1/game_sessions/:id` every 2 seconds (up to 45 attempts) using the
+`session_id` from the matchmaking response. Polling stops on `active`, `expired`,
+`cancelled`, the attempt limit, abort (wallet change or unmount), or cancel. It
+never runs alongside a live subscription.
+
+Known gap: the backend's `GameSession#add_second_player!` does not broadcast to
+`matchmaking_<token>`, so a healthy subscription is not told when the second
+player joins. Until the backend broadcasts `matched` there, the first player only
+gets the opponent through the fallback, and only if the subscription has failed.
 
 ### Running locally, in production, and through Cloudflare Tunnel
 
@@ -318,8 +331,8 @@ Confirm `Status: Running` and note the starting cycles balance.
 - [ ] Set up a cycles-balance alert (e.g. via IC monitoring or a cron that calls
       `dfx canister status` and pages if balance drops below a threshold)
 
-- [ ] Implement waiting for opponent during join flow
--   The `useJoinGame` hook now polls `/api/v1/game_sessions/:id` until an
--   opponent joins or a timeout occurs. See the hook implementation in
--   `app/hooks/useJoinGame.js`.
+- [x] Implement waiting for opponent during join flow
+-   The `useJoinGame` hook waits on Action Cable and falls back to polling
+-   `/api/v1/game_sessions/:id` only when Cable is unavailable. The wait ends on
+-   an opponent, expiry, cancel, or timeout. See `app/hooks/useJoinGame.js`.
 -   The UI shows a spinner while waiting.
