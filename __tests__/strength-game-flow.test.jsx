@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import Player1 from '../app/components/games/logic/Player1';
-import PickPhase from '../app/components/games/logic/PickPhase';
-import StrengthResult, { outcomeFor, revealLines } from '../app/components/games/logic/StrengthResult';
+import StrengthBoard from '../app/components/games/logic/StrengthBoard';
+import StrengthResult, { outcomeFor } from '../app/components/games/logic/StrengthResult';
+import { buildBoard, canPick } from '../app/components/games/logic/boardModel';
 import { derivePhase } from '../app/hooks/useStrengthRound';
 import { secondsLeft } from '../app/components/games/logic/StrengthGame';
 
@@ -29,51 +30,98 @@ test('a rejected lock-in shows the error and stays unlocked', async () => {
   expect(screen.queryByText('SELECTION LOCKED')).not.toBeInTheDocument();
 });
 
-test('pick phase sends the position of the chosen opponent card', async () => {
-  const onPick = jest.fn().mockResolvedValue({});
-  render(<PickPhase myCards={[{ token_id: '1', burn_power: 3 }]} onPick={onPick} />);
-  expect(screen.getByRole('button', { name: 'CONFIRM PICK' })).toBeDisabled();
-  fireEvent.click(screen.getByLabelText('Opponent card 3'));
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'CONFIRM PICK' })); });
-  expect(onPick).toHaveBeenCalledWith(2);
-});
-
 test('phase follows the server state', () => {
-  const base = { state: null, result: null, squadLocked: false, pickSent: false };
+  const base = { state: null, result: null, squadLocked: false };
   expect(derivePhase(base)).toBe('select');
   expect(derivePhase({ ...base, squadLocked: true })).toBe('waitingOpponentSquad');
   expect(derivePhase({ ...base, state: { submitted_moves: ['select_cards'], cards_locked: false } })).toBe('waitingOpponentSquad');
-  expect(derivePhase({ ...base, state: { submitted_moves: ['select_cards'], cards_locked: true, my_pick: null } })).toBe('pick');
-  expect(derivePhase({ ...base, state: { submitted_moves: ['select_cards'], cards_locked: true, my_pick: 0 } })).toBe('waitingOpponentPick');
+  expect(derivePhase({ ...base, state: { cards_locked: true } })).toBe('board');
+  expect(derivePhase({ ...base, state: { cards_locked: true }, result: { draw: true } })).toBe('board');
   expect(derivePhase({ ...base, result: { draw: true } })).toBe('result');
 });
 
-const resolved = {
-  draw: false, winner_wallet: '0xAA', loser_wallet: '0xBB', token_id_lost: null, blockchain_status: 'awaiting_stakes',
-  reveal: {
-    player1: { wallet: '0xAA', picked_index: 2, picked_card: { token_id: '9', burn_power: 5 } },
-    player2: { wallet: '0xBB', picked_index: 0, picked_card: { token_id: '4', burn_power: 1 } },
-  },
+const ME = '0xAA';
+const mine = [{ token_id: '1', burn_power: 3 }, { token_id: '2', burn_power: 4 }, { token_id: '3', burn_power: 5 }];
+// Round 1: I picked slot 2 and won the opponent's #9. Round 2: I picked slot 0, lost my #2 (they picked it).
+const midGame = {
+  cards_locked: true, round: 3, rounds_total: 3, my_cards: mine, my_pick: null, picked_indexes: [2, 0],
+  rounds: [
+    { round: 1, draw: false, forfeited: false, winner_wallet: '0xaa', my_picked_card: { token_id: '9', burn_power: 8 },
+      their_picked_card: { token_id: '1', burn_power: 3 }, claimed_token_id: '9' },
+    { round: 2, draw: false, forfeited: false, winner_wallet: '0xbb', my_picked_card: { token_id: '7', burn_power: 1 },
+      their_picked_card: { token_id: '2', burn_power: 4 }, claimed_token_id: '2' },
+  ],
 };
 
-test('outcomes and reveal lines are read from my side', () => {
-  expect(outcomeFor(resolved, '0xaa')).toBe('win');
-  expect(outcomeFor(resolved, '0xbb')).toBe('lose');
+test('board: won card is added and highlighted, lost card fades, earlier picks cannot be repicked', () => {
+  const board = buildBoard(midGame, ME);
+  expect(board.wins).toBe(1);
+  expect(board.losses).toBe(1);
+  expect(board.wonCards.map((c) => c.token_id)).toEqual(['9']);
+  expect(board.myCards.map((c) => c.status)).toEqual(['picked', 'lost', 'kept']);
+  expect(board.finalCount).toBe(3); // 3 − 1 lost + 1 won
+  expect(board.opponentSlots.map((s) => s.status)).toEqual(['revealed', 'hidden', 'revealed']);
+  expect(canPick(board, 1)).toBe(true);
+  expect(canPick(board, 0)).toBe(false);
+});
+
+test('board renders won / lost states and sends the picked position', async () => {
+  const onPick = jest.fn().mockResolvedValue({});
+  render(<StrengthBoard state={midGame} pendingPick={null} account={ME} nfts={[]} onPick={onPick} />);
+  expect(screen.getByText('ROUND 3 OF 3')).toBeInTheDocument();
+  expect(document.querySelectorAll('[data-state="won"]')).toHaveLength(2); // revealed slot + card in my row
+  expect(document.querySelectorAll('[data-state="lost"]')).toHaveLength(1);
+  expect(screen.getByText('Your cards (3)')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Opponent card 1' })).not.toBeInTheDocument(); // already revealed
+  fireEvent.click(screen.getByRole('button', { name: 'Opponent card 2' }));
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'CONFIRM PICK' })); });
+  expect(onPick).toHaveBeenCalledWith(1);
+});
+
+test('the last remaining card is preselected, so the player only confirms', async () => {
+  const onPick = jest.fn().mockResolvedValue({});
+  render(<StrengthBoard state={midGame} pendingPick={null} account={ME} nfts={[]} onPick={onPick} />);
+  expect(screen.getByRole('button', { name: 'Opponent card 2' })).toHaveAttribute('aria-pressed', 'true');
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'CONFIRM PICK' })); });
+  expect(onPick).toHaveBeenCalledWith(1);
+});
+
+test('with several cards left nothing is preselected', () => {
+  const early = { ...midGame, round: 2, picked_indexes: [2], rounds: [midGame.rounds[0]] };
+  render(<StrengthBoard state={early} pendingPick={null} account={ME} nfts={[]} onPick={jest.fn()} />);
+  expect(screen.getByRole('button', { name: 'CONFIRM PICK' })).toBeDisabled();
+});
+
+test('after a pick is sent the board waits and disables picking', () => {
+  render(<StrengthBoard state={{ ...midGame, round: 3 }} pendingPick={1} account={ME} nfts={[]} onPick={jest.fn()} />);
+  expect(screen.getByText(/Waiting for your opponent/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'CONFIRM PICK' })).toBeDisabled();
+});
+
+test('draw and forfeit rounds claim nothing', () => {
+  const state = { ...midGame, picked_indexes: [1], rounds: [
+    { round: 1, draw: true, forfeited: false, winner_wallet: null, my_picked_card: { token_id: '5', burn_power: 4 },
+      their_picked_card: { token_id: '2', burn_power: 4 }, claimed_token_id: null },
+    { round: 2, draw: false, forfeited: true, winner_wallet: '0xbb', my_picked_card: null, their_picked_card: null, claimed_token_id: null },
+  ] };
+  const board = buildBoard(state, ME);
+  expect(board.wonCards).toEqual([]);
+  expect(board.finalCount).toBe(3);
+  expect(board.lastRound.outcome).toBe('forfeit');
+});
+
+test('final banner: outcome, rounds won and card count', () => {
+  const result = { draw: false, winner_wallet: '0xAA', rounds_won: { '0xAA': 2, '0xBB': 1 }, blockchain_status: 'awaiting_stakes' };
+  expect(outcomeFor(result, '0xaa')).toBe('win');
+  expect(outcomeFor(result, '0xbb')).toBe('lose');
   expect(outcomeFor({ draw: true }, '0xaa')).toBe('draw');
-  expect(revealLines(resolved, '0xbb')[0]).toBe('You picked: #4 · BP 1');
-});
-
-test('undecided card transfer is shown as such; a decided one names the card', () => {
-  const { rerender } = render(<StrengthResult result={resolved} account="0xaa" onPlayAgain={() => {}} />);
+  render(<StrengthResult result={result} account="0xaa" finalCount={4} onPlayAgain={() => {}} />);
   expect(screen.getByText('YOU WIN')).toBeInTheDocument();
-  expect(screen.getByText('Which card changes hands is not decided yet.')).toBeInTheDocument();
-  rerender(<StrengthResult result={{ ...resolved, token_id_lost: '4' }} account="0xaa" onPlayAgain={() => {}} />);
-  expect(screen.getByText('Card #4 moves to you.')).toBeInTheDocument();
-  rerender(<StrengthResult result={{ draw: true }} account="0xaa" onPlayAgain={() => {}} />);
-  expect(screen.getByText('DRAW')).toBeInTheDocument();
+  expect(screen.getByText('Rounds won: you 2 – 1 opponent')).toBeInTheDocument();
+  expect(screen.getByText('You finish with 4 cards.')).toBeInTheDocument();
 });
 
-test('timer uses the server deadline, defaulting to 60s', () => {
+test('timer uses the per-round server deadline, defaulting to 60s', () => {
   expect(secondsLeft({ move_deadline_at: '2026-01-01T00:00:45Z', server_time: '2026-01-01T00:00:00Z' })).toBe(45);
   expect(secondsLeft(null)).toBe(60);
 });

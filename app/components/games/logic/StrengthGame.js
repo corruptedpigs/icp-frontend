@@ -4,7 +4,8 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import GameTimer from '../../game_timer';
 import Player1 from './Player1';
-import PickPhase from './PickPhase';
+import StrengthBoard from './StrengthBoard';
+import { buildBoard } from './boardModel';
 import StrengthResult, { outcomeFor } from './StrengthResult';
 import { useStrengthRound } from '../../../hooks/useStrengthRound';
 import { useGameSession } from '../../../context/GameSessionContext';
@@ -29,34 +30,38 @@ function Waiting({ children }) {
   );
 }
 
-/** Drives selection → pick → result for the current Strength session. */
+/** Drives selection → 3 rounds of picks → result for the current Strength session. */
 export default function StrengthGame({ nfts, images, opponentReady }) {
   const router = useRouter();
   const { account } = useWallet();
   const { gameSession, recordResult } = useGameSession();
-  const { phase, server, state, result, chain, expired, lockSquad, pickCard, error } =
+  const { phase, server, state, result, chain, pendingPick, expired, lockSquad, pickCard, error } =
     useStrengthRound({ sessionId: gameSession?.sessionId, token: gameSession?.token });
 
   useEffect(() => {
     if (result) recordResult?.(gameSession?.sessionId, outcomeFor(result, account));
   }, [result, account, gameSession?.sessionId, recordResult]);
 
+  const back = () => router.push('/games');
   let body;
   if (phase === 'result') {
-    body = <StrengthResult result={result} chain={chain} account={account} onPlayAgain={() => router.push('/games')} />;
+    body = <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back} />;
   } else if (expired) {
     body = <Waiting>The game ended — your opponent left or time ran out.</Waiting>;
   } else if (phase === 'select' || !gameSession) {
     body = <Player1 nfts={nfts} images={images} opponentReady={opponentReady} onLock={gameSession ? lockSquad : undefined} />;
   } else if (phase === 'waitingOpponentSquad') {
     body = <Waiting>Cards locked. Waiting for your opponent…</Waiting>;
-  } else if (phase === 'pick') {
-    body = <PickPhase myCards={state?.my_cards} onPick={pickCard} />;
   } else {
-    body = <Waiting>Pick sent. Waiting for your opponent…</Waiting>;
+    const banner = result && (
+      <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back}
+        finalCount={buildBoard(state, account).finalCount} />
+    );
+    body = <StrengthBoard state={state} pendingPick={pendingPick} account={account} nfts={nfts}
+      finished={Boolean(result)} onPick={pickCard} banner={banner} />;
   }
 
-  const showTimer = opponentReady && phase !== 'result' && !expired;
+  const showTimer = opponentReady && !result && !expired;
   return (
     <>
       <div className="flex justify-end pt-2 pr-2">
