@@ -325,10 +325,7 @@ Confirm `Status: Running` and note the starting cycles balance.
 
 ### Future / Backlog
 
-- [ ] Submit the squad lock-in to Rails: `POST /api/v1/game_sessions/:id/moves`
-      with `{ move_type: "select_cards", payload: { cards: [{ token_id, burn_power }] } }`
-      (3 cards, integer `burn_power`). The "Lock in Selection" button currently only
-      shows a locked state and sends nothing. This is separate from the canister items below.
+- [x] Squad lock-in, ordering, guess and result flow wired to Rails (see "Logic round contract").
 - [ ] Refine token ID mapping (`tokenIdLost`, `tokenIdToAddPower`) once the
       external API contract is finalised
 - [ ] Wire the Next.js frontend to call `joinGame`, `selectCards`, `guessOrder`,
@@ -341,3 +338,15 @@ Confirm `Status: Running` and note the starting cycles balance.
 -   `/api/v1/game_sessions/:id` only when Cable is unavailable. The wait ends on
 -   an opponent, expiry, cancel, or timeout. See `app/hooks/useJoinGame.js`.
 -   The UI shows a spinner while waiting.
+
+### Strength round (FE)
+
+Contract: the backend's `docs/GAME_API.md` (cpigs-news-bot). All shape assumptions live in `app/utils/gameSessionApi.js`.
+
+- `/games` offers Strength (enabled when a wallet is connected, `app/utils/gameAvailability.js`); Logic is parked behind `LOGIC_ENABLED = false`.
+- Flow: `select_cards` (3 `token_id`s, click order = face-down layout) → wait for `state.cards_locked` / `cards_locked` event → `guess_card { index }` → `game_resolved` (`reveal`, `winner_wallet`, `token_id_lost`).
+- Phase comes from `GET /game_sessions/:id` → `state` (polled every 2s while waiting; Cable events trigger a refresh and carry `game_resolved` / `blockchain_status`).
+- Picks are simultaneous, so there is no turn order. Player 1 (the player who waited in matchmaking) is listed first in the reveal.
+- Equal Burn Power = draw (backend decision, open in the manual).
+- OPEN: `token_id_lost` is `null` until the backend defines the stake rule; the result screen then says the transfer is not decided yet.
+- TODO: the "burned at least 1 card" unlock is not enforced (`canPlayStrength`).
