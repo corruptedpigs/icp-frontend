@@ -5,12 +5,14 @@ import Image from 'next/image';
 
 const Player1 = ({ images, nfts, opponentReady = false }) => {
   const [selectedIds, setSelectedIds] = useState([]);
+  const [locked, setLocked] = useState(false);
 
   // Support both plain image array and full nft objects array.
   // Cards carry a stable `id`; fall back to the image URL for legacy callers.
   const cards = nfts ?? images.map(src => ({ id: src, image: src, burnPower: null, name: null }));
 
   const toggleSelect = (id) => {
+    if (locked) return;
     setSelectedIds(prev => {
       if (prev.includes(id)) return prev.filter(x => x !== id);
       if (prev.length < 3) return [...prev, id];
@@ -46,7 +48,7 @@ const Player1 = ({ images, nfts, opponentReady = false }) => {
         {cards.map((card, index) => {
           const id = card.id ?? card.image;
           const isSelected = selectedIds.includes(id);
-          const isDisabled = selectedIds.length >= 3 && !isSelected;
+          const isDisabled = locked || (selectedIds.length >= 3 && !isSelected);
 
           return (
             <div
@@ -118,13 +120,20 @@ const Player1 = ({ images, nfts, opponentReady = false }) => {
 
         <button
           id="squad-lock-btn"
-          disabled={!opponentReady || selectedIds.length !== 3}
+          type="button"
+          onClick={() => setLocked(true)}
+          disabled={locked || !opponentReady || selectedIds.length !== 3}
           aria-describedby={!opponentReady ? 'squad-waiting-message' : undefined}
           className="btn btn-warning text-xl font-bold uppercase tracking-widest px-10 h-14 disabled:opacity-40"
         >
-          LOCK IN SELECTION
+          {locked ? 'SELECTION LOCKED' : 'LOCK IN SELECTION'}
         </button>
-        {!opponentReady && (
+        {locked && (
+          <p id="squad-locked-message" role="status" className="text-sm text-green-300 text-center">
+            Your squad is locked in.
+          </p>
+        )}
+        {!locked && !opponentReady && (
           <p id="squad-waiting-message" role="status" className="text-sm text-yellow-300 text-center">
             Waiting for an opponent. You can pick cards, but cannot lock them in yet.
           </p>
