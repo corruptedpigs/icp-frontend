@@ -101,3 +101,14 @@ test('the arrival notice dismisses itself after 5 seconds', async () => {
     jest.useRealTimers();
   }
 });
+
+test('cardDelta is held in the session context for the HUD', async () => {
+  function Probe() {
+    const { cardDelta, setCardDelta } = useGameSession();
+    return <button onClick={() => setCardDelta(2)}>delta {cardDelta}</button>;
+  }
+  render(<GameSessionProvider><Probe /></GameSessionProvider>);
+  expect(screen.getByText('delta 0')).toBeInTheDocument();
+  fireEvent.click(screen.getByText('delta 0'));
+  expect(screen.getByText('delta 2')).toBeInTheDocument();
+});

@@ -14,6 +14,8 @@ export function GameSessionProvider({ children }) {
   const [session, setSession] = useState(null);
   const [showArrival, setShowArrival] = useState(false);
   const [record, setRecord] = useState({ wins: 0, losses: 0 });
+  // Cards won minus cards lost in the game being played; shown live in the HUD.
+  const [cardDelta, setCardDelta] = useState(0);
   const recorded = useRef(new Set());
   const [soundEnabled, setSoundEnabled] = useState(true);
   const audio = useRef(null);
@@ -93,7 +95,7 @@ export function GameSessionProvider({ children }) {
     : null;
 
   return (
-    <GameSessionContext.Provider value={{ opponentReady, gameSession, record, recordResult, beginJoin, completeJoin, soundEnabled, setSoundEnabled }}>
+    <GameSessionContext.Provider value={{ opponentReady, gameSession, record, recordResult, cardDelta, setCardDelta, beginJoin, completeJoin, soundEnabled, setSoundEnabled }}>
       {children}
       {showArrival && opponentReady && (
         <div role="status" aria-live="polite" className={styles.opponentArrival}>

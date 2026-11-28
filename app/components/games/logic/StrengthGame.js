@@ -34,13 +34,20 @@ function Waiting({ children }) {
 export default function StrengthGame({ nfts, images, opponentReady }) {
   const router = useRouter();
   const { account } = useWallet();
-  const { gameSession, recordResult } = useGameSession();
+  const { gameSession, recordResult, setCardDelta } = useGameSession();
   const { phase, server, state, result, chain, pendingPick, expired, lockSquad, pickCard, error } =
     useStrengthRound({ sessionId: gameSession?.sessionId, token: gameSession?.token });
 
   useEffect(() => {
     if (result) recordResult?.(gameSession?.sessionId, outcomeFor(result, account));
   }, [result, account, gameSession?.sessionId, recordResult]);
+
+  // Live wallet count: +1 per card won, −1 per card lost. Dropped on leaving the
+  // game, when the wallet is read afresh (settlement may or may not have landed).
+  const { wonCards, myCards } = buildBoard(state, account);
+  const delta = wonCards.length - myCards.filter((c) => c.status === 'lost').length;
+  useEffect(() => { setCardDelta?.(delta); }, [delta, setCardDelta]);
+  useEffect(() => () => setCardDelta?.(0), [setCardDelta]);
 
   const back = () => router.push('/games');
   let body;
