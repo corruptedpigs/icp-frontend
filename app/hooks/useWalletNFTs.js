@@ -111,7 +111,7 @@ export function useWalletNFTs() {
             a.trait_type?.toLowerCase() === 'burn power'
           );
           const burnPower = burnPowerAttr ? Number(burnPowerAttr.value) : null;
-          return { image, burnPower, name: nft.name || nft.rawMetadata?.name || null };
+          return { tokenId: nft.tokenId ?? null, image, burnPower, name: nft.name || nft.rawMetadata?.name || null };
         }).filter(nft => nft.image);
 
         // Keep backward-compat: nftImages is still the plain image array

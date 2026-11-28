@@ -103,7 +103,7 @@ describe('simulation mode off (regression)', () => {
     ] }));
     const { result } = renderHook(() => useWalletNFTs());
     await waitFor(() => expect(result.current.nfts).toHaveLength(1));
-    expect(result.current.nfts[0]).toEqual({ image: 'https://img/1.png', burnPower: 5, name: 'Pig' });
+    expect(result.current.nfts[0]).toEqual({ tokenId: '1', image: 'https://img/1.png', burnPower: 5, name: 'Pig' });
     expect(urls()).toHaveLength(1);
     expect(urls()[0]).toContain('alchemy.com/nft/v3/test-key/getNFTsForOwner');
   });
