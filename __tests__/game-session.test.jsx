@@ -85,3 +85,19 @@ test('three selected cards cannot be locked until an opponent is ready', () => {
   fireEvent.click(screen.getAllByAltText('NFT')[0]);
   expect(screen.getByRole('button', { name: 'LOCK IN SELECTION' })).toBeDisabled();
 });
+
+test('the arrival notice dismisses itself after 5 seconds', async () => {
+  jest.useFakeTimers();
+  try {
+    render(<GameSessionProvider><SessionControls /></GameSessionProvider>);
+    await act(async () => fireEvent.click(screen.getByText('Join')));
+    await act(async () => fireEvent.click(screen.getByText('Match')));
+    expect(screen.getByText('Opponent joined!')).toBeInTheDocument();
+    act(() => { jest.advanceTimersByTime(4999); });
+    expect(screen.getByText('Opponent joined!')).toBeInTheDocument();
+    act(() => { jest.advanceTimersByTime(2); });
+    expect(screen.queryByText('Opponent joined!')).not.toBeInTheDocument();
+  } finally {
+    jest.useRealTimers();
+  }
+});

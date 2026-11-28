@@ -6,6 +6,7 @@ import { useSimulation } from './SimulationContext';
 import styles from '../../styles/Game.module.css';
 
 const GameSessionContext = createContext(null);
+const ARRIVAL_NOTICE_MS = 5000;
 
 export function GameSessionProvider({ children }) {
   const { account } = useWallet();
@@ -24,6 +25,13 @@ export function GameSessionProvider({ children }) {
     setShowArrival(false);
     sessionAccount.current = null;
   }, [account, simulation]); // switching test mode resets the game session
+
+  // The notice must not linger into the game (e.g. in front of the result).
+  useEffect(() => {
+    if (!showArrival) return undefined;
+    const timer = setTimeout(() => setShowArrival(false), ARRIVAL_NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [showArrival]);
 
   useEffect(() => () => {
     audio.current?.context.close().catch(() => {});
@@ -90,7 +98,7 @@ export function GameSessionProvider({ children }) {
       {showArrival && opponentReady && (
         <div role="status" aria-live="polite" className={styles.opponentArrival}>
           <span aria-hidden="true" className={styles.arrivalPulse} />
-          <div>
+          <div className={styles.arrivalText}>
             <p className="font-bold text-xl uppercase tracking-wider">Opponent joined!</p>
             <p>Your game is ready. Select your squad.</p>
           </div>

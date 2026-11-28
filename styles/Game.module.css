@@ -14,7 +14,12 @@
   background: #171024;
   color: white;
   box-shadow: 0 0 40px #ec489980;
-  animation: arrivalEntrance 450ms ease-out;
+  animation: arrivalEntrance 450ms ease-out, arrivalExit 400ms ease-in 4600ms forwards;
+}
+
+.arrivalText {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .arrivalPulse {
@@ -29,6 +34,10 @@
 @keyframes arrivalEntrance {
   from { opacity: 0; transform: translate(-50%, -1.5rem) scale(0.95); }
   to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes arrivalExit {
+  to { opacity: 0; }
 }
 
 @keyframes arrivalPulse {
