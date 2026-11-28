@@ -11,8 +11,9 @@
  * 5. If the response indicates a match already exists (matched:true or vs_cpu)
  *    → return immediately.
  * 6. Else subscribe to MatchmakingChannel until a matched event arrives,
- *    or until a 90 s timeout. The polling helper below is retained for reuse,
- *    but is not used by this flow.
+ *    or until a 90 s timeout. If Action Cable is unavailable (rejected,
+ *    disconnected, or not confirmed in time), poll
+ *    GET /api/v1/game_sessions/:id instead. Cable and polling never run together.
  *
  * Returns an object:
  * { joinGame(), isLoading, isWaiting, error, token, match }
@@ -30,6 +31,9 @@ import { useSimulation } from "../context/SimulationContext";
 const GAME_TYPE = "logic";
 const POLL_INTERVAL_MS = 2000;
 const MAX_WAIT_ATTEMPTS = 45; // ~90 seconds
+const CANCELLED_MESSAGE = "Matchmaking cancelled";
+// Session statuses that end matchmaking without a match.
+const TERMINAL_SESSION_STATUSES = new Set(["expired", "cancelled"]);
 
 /** Builds an EIP‑4361 (SIWE) plain‑text message. */
 function buildSiweMessage({ domain, address, uri, chainId, nonce, issuedAt }) {
@@ -64,30 +68,83 @@ async function fetchServerNonce(walletAddress, t) {
   return data.nonce;
 }
 
-/** Polls the game session until a match is ready or timeout. */
-async function waitForMatch(sessionId, bearerToken, t) {
-  const poll = async (attempt = 0) => {
-    if (attempt > MAX_WAIT_ATTEMPTS) {
-      throw new Error(t("game.errors.opponentTimeout"));
+/** Waits `ms`, rejecting early if the signal aborts. */
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new Error(CANCELLED_MESSAGE));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+/**
+ * Fallback used only when Action Cable is unavailable. Polls the session until
+ * it leaves "waiting". Stops on expiry/cancel, abort, or the attempt limit.
+ * Resolves to the same shape as the Cable path: { session_id, vs_cpu, matched: true }.
+ */
+async function waitForMatch({ sessionId, bearerToken, signal, t }) {
+  for (let attempt = 0; attempt < MAX_WAIT_ATTEMPTS; attempt += 1) {
+    if (signal.aborted) throw new Error(CANCELLED_MESSAGE);
+    let res;
+    try {
+      // Polls must run one after another, so each awaits the previous one.
+      // eslint-disable-next-line no-await-in-loop
+      res = await fetchGameApi(`/api/v1/game_sessions/${sessionId}`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${bearerToken}`,
+        },
+        signal,
+      }, t("game.errors.serviceUnavailable"));
+    } catch (error) {
+      if (signal.aborted) throw new Error(CANCELLED_MESSAGE);
+      throw error;
     }
-    const res = await fetchGameApi(`/api/v1/game_sessions/${sessionId}`, {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${bearerToken}`,
-      },
-    }, t("game.errors.serviceUnavailable"));
     if (!res.ok) {
       throw new Error(t("game.errors.matchStatus"));
     }
+    // eslint-disable-next-line no-await-in-loop
     const data = await readJson(res, t("game.errors.matchStatus"));
-    // Defensive checks for backend response.
-    if (data.matched || data.status === "active" || data.status === "matched" || data.vs_cpu) {
-      return data;
+    if (signal.aborted) throw new Error(CANCELLED_MESSAGE);
+    if (TERMINAL_SESSION_STATUSES.has(data.status)) {
+      throw new Error(t("game.errors.opponentTimeout"));
     }
-    await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
-    return poll(attempt + 1);
-  };
-  return poll();
+    // The GET response reports the session status; "waiting" means no opponent yet.
+    if (data.status && data.status !== "waiting") {
+      return { session_id: data.id ?? sessionId, vs_cpu: Boolean(data.is_vs_cpu), matched: true };
+    }
+    // eslint-disable-next-line no-await-in-loop
+    await sleep(POLL_INTERVAL_MS, signal);
+  }
+  throw new Error(t("game.errors.opponentTimeout"));
+}
+
+/**
+ * Waits for an opponent over Action Cable. Falls back to polling only when
+ * Cable reports itself unavailable. Timeout and cancel errors propagate.
+ */
+async function waitForOpponent({ matchData, bearerToken, signal, t }) {
+  try {
+    return await waitForCableMatch({
+      apiUrl: GAME_API_BASE,
+      token: matchData.matchmaking_token,
+      authToken: bearerToken,
+      signal,
+      timeoutMessage: t("game.errors.opponentTimeout"),
+      failureMessage: t("game.errors.matchmaking"),
+    });
+  } catch (error) {
+    // CABLE_UNAVAILABLE is set by waitForCableMatch (matchmaking.js).
+    if (error?.code !== "CABLE_UNAVAILABLE") throw error;
+  }
+  if (!matchData.session_id) throw new Error(t("game.errors.matchmaking"));
+  return waitForMatch({ sessionId: matchData.session_id, bearerToken, signal, t });
 }
 
 export function useJoinGame() {
@@ -205,12 +262,11 @@ export function useJoinGame() {
       const controller = new AbortController();
       pendingWait.current?.abort();
       pendingWait.current = controller;
-      const waitingMatch = await waitForCableMatch({
-        apiUrl: GAME_API_BASE,
-        token: matchData.matchmaking_token,
+      const waitingMatch = await waitForOpponent({
+        matchData,
+        bearerToken,
         signal: controller.signal,
-        timeoutMessage: t('game.errors.opponentTimeout'),
-        failureMessage: t('game.errors.matchmaking'),
+        t,
       });
       pendingWait.current = null;
       setIsWaiting(false);
