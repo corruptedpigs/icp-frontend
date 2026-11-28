@@ -1,8 +1,7 @@
 "use client";
 
 import NavbarWithConnectWallet from "../../../ui/components/homepage/navbar_with_connect_wallet";
-import GameTimer from "../../components/game_timer";
-import Player1 from "../../components/games/logic/Player1";
+import StrengthGame from "../../components/games/logic/StrengthGame";
 import { useWalletNFTs } from "../../hooks/useWalletNFTs";
 import { useWallet } from "../../context/WalletContext";
 import GameHUD from "../../components/GameHUD";
@@ -56,11 +55,6 @@ export default function GamePageClient() {
         {/* Game content */}
         <div id="game-content" className="flex flex-1 flex-col bg-black/40 text-white overflow-y-auto px-6">
 
-          {/* Game timer */}
-          <div className="flex justify-end pt-2 pr-2">
-            {opponentReady && <GameTimer seconds={60} />}
-          </div>
-
           {/* Player 1 — full-width centered selection phase */}
           {isLoading ? (
             <div className="flex flex-1 h-full justify-around items-center">
@@ -69,7 +63,7 @@ export default function GamePageClient() {
           ) : !account || !hasEnoughNFTs ? (
             <NotEnoughNFTs count={account ? nftImages.length : 0} />
           ) : (
-            <Player1 nfts={nfts} images={nftImages} opponentReady={opponentReady} />
+            <StrengthGame nfts={nfts} images={nftImages} opponentReady={opponentReady} />
           )}
 
         </div>

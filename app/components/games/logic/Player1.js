@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 
-const Player1 = ({ images, nfts, opponentReady = false }) => {
-  const [selectedIds, setSelectedIds] = useState([]);
+const Player1 = ({ images, nfts, opponentReady = false, onLock }) => {
+  const [selectedIds, setSelectedIds] = useState([]); 
   const [locked, setLocked] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [lockError, setLockError] = useState(null);
 
   // Support both plain image array and full nft objects array.
   // Cards carry a stable `id`; fall back to the image URL for legacy callers.
@@ -20,7 +22,24 @@ const Player1 = ({ images, nfts, opponentReady = false }) => {
     });
   };
 
-  const selectedCards = cards.filter(c => selectedIds.includes(c.id ?? c.image));
+  // Click order is the face-down layout (position 1 first); the opponent picks by position.
+  const selectedCards = selectedIds.map(id => cards.find(c => (c.id ?? c.image) === id)).filter(Boolean);
+
+  const handleLock = async () => {
+    setLockError(null);
+    if (onLock) {
+      setSubmitting(true);
+      try {
+        await onLock(selectedCards);
+      } catch (error) {
+        setLockError(error?.message || 'Could not lock in your squad.');
+        return;
+      } finally {
+        setSubmitting(false);
+      }
+    }
+    setLocked(true);
+  };
   const totalPower = selectedCards.reduce((sum, c) => sum + (c.burnPower ?? 0), 0);
 
   const getTier = (power) => {
@@ -121,17 +140,20 @@ const Player1 = ({ images, nfts, opponentReady = false }) => {
         <button
           id="squad-lock-btn"
           type="button"
-          onClick={() => setLocked(true)}
-          disabled={locked || !opponentReady || selectedIds.length !== 3}
+          onClick={handleLock}
+          disabled={locked || submitting || !opponentReady || selectedIds.length !== 3}
           aria-describedby={!opponentReady ? 'squad-waiting-message' : undefined}
           className="btn btn-warning text-xl font-bold uppercase tracking-widest px-10 h-14 disabled:opacity-40"
         >
-          {locked ? 'SELECTION LOCKED' : 'LOCK IN SELECTION'}
+          {locked ? 'SELECTION LOCKED' : submitting ? 'LOCKING…' : 'LOCK IN SELECTION'}
         </button>
         {locked && (
           <p id="squad-locked-message" role="status" className="text-sm text-green-300 text-center">
             Your squad is locked in.
           </p>
+        )}
+        {lockError && (
+          <p id="squad-lock-error" role="alert" className="text-sm text-red-300 text-center">{lockError}</p>
         )}
         {!locked && !opponentReady && (
           <p id="squad-waiting-message" role="status" className="text-sm text-yellow-300 text-center">
