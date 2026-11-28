@@ -54,6 +54,9 @@ Corrupted Pigs™ is an NFT-based social-impact game: players collect unique pig
 **Comparison phase**
 5. The card with the most Burn Power wins. Winners claim the opponent's defeated cards.
 
+**Rounds (team interpretation, not stated explicitly in the manual)**
+The manual says "defeated cards" (plural) but gives no round count. We play **3 rounds**: in each round both players pick one of the opponent's cards that has not been picked yet, so all 3 cards of each player are picked exactly once. In each round the higher Burn Power wins and the winner claims the card they picked. Starting with 3 cards, a player ends with 0–6. The game winner is the player who won more rounds; equal wins is a draw (also not defined by the manual).
+
 ### Multiplayer (3–7 players)
 
 **Selection phase**
@@ -113,4 +116,5 @@ Main menu: Connect Wallet, Options (Audio, Language), Exit, Marketplace (Buy / S
 - Strength mode: page 2 says players "need to have burned an NFT card to participate"; page 4 says "at least 1". Treated as the same rule.
 - Strength tiers: only the 10–20 example is given; the other tier boundaries are not specified.
 - Logic mode: the manual doesn't say what happens on a tie (both or neither guess correctly), nor how many rounds make a match.
+- Strength: the number of rounds (3) and the game winner rule (most rounds won) are our interpretation of "defeated cards" — confirm with the manual's authors. Equal Burn Power in a round is also undefined (treated as no winner, no card claimed).
 - Strength "Guessing phase" is really a card pick (reveal), not a guess.

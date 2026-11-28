@@ -339,14 +339,16 @@ Confirm `Status: Running` and note the starting cycles balance.
 -   an opponent, expiry, cancel, or timeout. See `app/hooks/useJoinGame.js`.
 -   The UI shows a spinner while waiting.
 
-### Strength round (FE)
+### Strength game, 3 rounds (FE)
 
-Contract: the backend's `docs/GAME_API.md` (cpigs-news-bot). All shape assumptions live in `app/utils/gameSessionApi.js`.
+Contract: the backend's `docs/GAME_API.md` (cpigs-news-bot). Shape assumptions live in `app/utils/gameSessionApi.js`; the board model is `app/components/games/logic/boardModel.js`.
 
-- `/games` offers Strength (enabled when a wallet is connected, `app/utils/gameAvailability.js`); Logic is parked behind `LOGIC_ENABLED = false`.
-- Flow: `select_cards` (3 `token_id`s, click order = face-down layout) → wait for `state.cards_locked` / `cards_locked` event → `guess_card { index }` → `game_resolved` (`reveal`, `winner_wallet`, `token_id_lost`).
-- Phase comes from `GET /game_sessions/:id` → `state` (polled every 2s while waiting; Cable events trigger a refresh and carry `game_resolved` / `blockchain_status`).
-- Picks are simultaneous, so there is no turn order. Player 1 (the player who waited in matchmaking) is listed first in the reveal.
-- Equal Burn Power = draw (backend decision, open in the manual).
-- OPEN: `token_id_lost` is `null` until the backend defines the stake rule; the result screen then says the transfer is not decided yet.
+- `/games` offers Strength (enabled with a connected wallet, `app/utils/gameAvailability.js`); Logic is parked behind `LOGIC_ENABLED = false`.
+- Flow: `select_cards` → wait for `state.cards_locked` → 3 rounds of `guess_card { index }` (an index can't be repeated; wait for the round to resolve before the next pick) → `game_resolved`.
+- The board is rebuilt from `GET /game_sessions/:id` → `state` (polled every 2s; Cable events trigger a refresh). Picked slots map to rounds by order (`picked_indexes[n]` = round n+1).
+- A round's winner claims the card they picked. Won cards are added to "Your cards", highlighted; my cards that were claimed fade out; the end count is 0–6.
+- Picks are simultaneous (no turn order); player 1 is whoever waited in matchmaking.
+- Opponent card images are built from the token id: `app/utils/cardImages.js` (`NEXT_PUBLIC_CARD_IMAGE_BASE`, default = the collection's IPFS folder, confirmed for both live and simulation).
+- Provisional backend rules: equal Burn Power = draw round, equal rounds won = draw game, a forfeited round claims nothing.
+- OPEN: which card gets the +2 power; `blockchain_status` stays `awaiting_stakes` until then.
 - TODO: the "burned at least 1 card" unlock is not enforced (`canPlayStrength`).
