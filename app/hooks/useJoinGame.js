@@ -170,7 +170,7 @@ export function useJoinGame() {
     setIsWaiting(false);
   }, [simulationOn]);
 
-  const joinGame = useCallback(async () => {
+  const joinGame = useCallback(async (gameType = GAME_TYPE) => {
     const simulation = isSimulation();
     const mode = simulation ? "sim" : "real";
     if (!account || (!simulation && !provider)) {
@@ -244,7 +244,7 @@ export function useJoinGame() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${bearerToken}`,
         },
-        body: JSON.stringify({ game_type: GAME_TYPE }),
+        body: JSON.stringify({ game_type: gameType }),
       }, t("game.errors.serviceUnavailable"));
       if (!matchRes.ok) {
         throw new Error(t("game.errors.matchmaking"));
