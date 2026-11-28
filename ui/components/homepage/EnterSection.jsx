@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "../../../app/components/LanguageContext";
 
 const tiers = [
@@ -59,15 +60,15 @@ const EnterSection = () => {
           ))}
         </div>
 
-        <a
-          href="https://corruptedpigs.com/mint?mint=unlocked"
+        <Link
+          href="/mint"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-10 inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-bold uppercase tracking-wider text-accent-foreground transition-colors hover:bg-accent/90"
           style={{ boxShadow: "var(--shadow-gold)" }}
         >
           {t("enter.button")} <ExternalLink className="size-4" />
-        </a>
+        </Link>
         <p className="mt-4 text-xs text-muted-foreground">{t("enter.note")}</p>
       </div>
     </section>

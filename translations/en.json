@@ -42,9 +42,9 @@
     },
     "card2": {
       "tag": "Card Clash · Burn Power",
-      "title": "Force Game",
+      "title": "Strength Game",
       "text": "Card confrontation based on Burn Power. The stronger your hand, the greater the impact — inside and outside the game.",
-      "cta": "Enter the Force Game"
+      "cta": "Enter the Strength Game"
     },
     "moreTitle": "More Than a Game",
     "moreText": "Behind the cards is a reflection on power, greed, and how easily we normalize what should shock us.",
@@ -109,11 +109,11 @@
   },
   "enter": {
     "title": "Enter the CPigs World",
-    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For the \"Force Game\" you'll need 3 Cards.",
+    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For the \"Strength Game\" you'll need 3 Cards.",
     "need1": "1 Card",
     "need1sub": "Not the Pigs' Fault",
     "need3": "3 Cards",
-    "need3sub": "Force Game",
+    "need3sub": "Strength Game",
     "button": "Get Cards",
     "note": "Cards give access to games and fuel the burn that funds associations."
   },
