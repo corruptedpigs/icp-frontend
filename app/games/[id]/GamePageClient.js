@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import NavbarWithConnectWallet from "../../../ui/components/homepage/navbar_with_connect_wallet";
 import StrengthGame from "../../components/games/logic/StrengthGame";
 import { useWalletNFTs } from "../../hooks/useWalletNFTs";
@@ -29,10 +31,25 @@ function NotEnoughNFTs({ count }) {
 }
 
 export default function GamePageClient() {
+  const router = useRouter();
   const { account } = useWallet();
   const { simulation } = useSimulation();
   const { opponentReady } = useGameSession();
   const { nfts, nftImages, isLoading } = useWalletNFTs();
+
+  // A game is only reachable through a join from /games (which sets the session). Opening
+  // this URL directly (typed, refreshed, bookmarked) has no session: send the player back.
+  useEffect(() => {
+    if (!opponentReady) router.replace("/games");
+  }, [opponentReady, router]);
+
+  if (!opponentReady) {
+    return (
+      <main className="flex h-screen items-center justify-center bg-black text-white">
+        <span className="loading loading-spinner loading-lg"></span>
+      </main>
+    );
+  }
 
   // Real mode keeps the legacy always-true behaviour; simulation enforces the minimum.
   const hasEnoughNFTs = simulation ? nftImages.length >= MIN_NFTS_REQUIRED : true;
@@ -44,16 +61,16 @@ export default function GamePageClient() {
     >
       <NavbarWithConnectWallet show_logo={true} />
 
-      {/* Page body: HUD sidebar + game content side by side */}
-      <div id="game-body" className="flex h-screen pt-16 overflow-hidden">
+      {/* Page body: HUD above the game on mobile, side by side from lg */}
+      <div id="game-body" className="flex flex-col lg:flex-row min-h-screen lg:h-screen pt-16 lg:overflow-hidden">
 
         {/* HUD sidebar — sits in normal flow, no overlap */}
-        <div id="game-hud-sidebar" className="flex-none pt-8 pl-4">
+        <div id="game-hud-sidebar" className="flex-none pt-4 lg:pt-8 px-4 lg:pr-0">
           <GameHUD />
         </div>
 
         {/* Game content */}
-        <div id="game-content" className="flex flex-1 flex-col bg-black/40 text-white overflow-y-auto px-6">
+        <div id="game-content" className="flex flex-1 flex-col bg-black/40 text-white lg:overflow-y-auto px-3 sm:px-6">
 
           {/* Player 1 — full-width centered selection phase */}
           {isLoading ? (
