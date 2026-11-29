@@ -41,6 +41,9 @@ module.exports = (phase) => ({
     return config
   },
   output: "export",
+  // Emit games/index.html etc., so the asset canister resolves /games/ instead of
+  // falling back to the homepage.
+  trailingSlash: true,
   images: {
     unoptimized: true,  // Disable image optimization
     remotePatterns: [
