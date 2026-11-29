@@ -55,23 +55,23 @@ function MyCard({ card, nfts }) {
   );
 }
 
+// Round prefix only when the game has several rounds.
 const ROUND_TEXT = {
-  won: (r) => `Round ${r.round}: you won and claimed card #${r.claimed_token_id}.`,
-  lost: (r) => `Round ${r.round}: you lost card #${r.claimed_token_id}.`,
-  draw: (r) => `Round ${r.round}: equal Burn Power — no card changes hands.`,
-  forfeit: (r) => `Round ${r.round}: forfeited — no card changes hands.`,
+  won: (r, p) => `${p}You won and claimed card #${r.claimed_token_id}.`,
+  lost: (r, p) => `${p}You lost card #${r.claimed_token_id}.`,
+  draw: (r, p) => `${p}Equal Burn Power — no card changes hands.`,
+  forfeit: (r, p) => `${p}Forfeited — no card changes hands.`,
 };
 
 /**
  * The 3-round board: opponent's face-down cards on top, your cards (kept, lost,
  * won) below. Won cards are highlighted; lost cards fade out.
  */
-export default function StrengthBoard({ state, pendingPick, account, nfts, finished, onPick, banner }) {
-  const board = buildBoard(state, account, pendingPick);
+export default function StrengthBoard({ state, result, pendingPick, account, nfts, finished, onPick, banner }) {
+  const board = buildBoard(state, account, pendingPick, result);
   const [choice, setChoice] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
-  const single = board.roundsTotal === 1;
   const waiting = pendingPick !== null && pendingPick !== undefined;
   const canChoose = !finished && !waiting && !submitting;
   // With a single card left (round 3) the choice is forced: preselect it so the player only confirms.
@@ -96,9 +96,8 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
       {banner}
       <div className="text-center">
         <h2 className="font-bold text-3xl uppercase tracking-widest text-pink-400">
-          {finished ? 'FINAL BOARD' : single ? 'PICK A CARD' : `ROUND ${board.round} OF ${board.roundsTotal}`}
+          {finished ? 'FINAL BOARD' : 'PICK A CARD'}
         </h2>
-        {!single && <p className="text-sm text-neutral-200">Rounds won: you {board.wins} – {board.losses} opponent</p>}
         {!finished && (
           <p className="text-xs uppercase tracking-widest text-neutral-300">
             {waiting ? 'Pick sent. Waiting for your opponent…' : 'Pick one of your opponent’s face-down cards'}
@@ -123,7 +122,7 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       {board.lastRound && (
         <p id="last-round" role="status" className="text-sm text-gray-200">
-          {ROUND_TEXT[board.lastRound.outcome](board.lastRound)}
+          {ROUND_TEXT[board.lastRound.outcome](board.lastRound, board.roundsTotal > 1 ? `Round ${board.lastRound.round}: ` : '')}
         </p>
       )}
 

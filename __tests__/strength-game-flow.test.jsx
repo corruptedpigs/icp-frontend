@@ -68,7 +68,9 @@ test('board: won card is added and highlighted, lost card fades, earlier picks c
 test('board renders won / lost states and sends the picked position', async () => {
   const onPick = jest.fn().mockResolvedValue({});
   render(<StrengthBoard state={midGame} pendingPick={null} account={ME} nfts={[]} onPick={onPick} />);
-  expect(screen.getByText('ROUND 3 OF 3')).toBeInTheDocument();
+  expect(screen.getByText('PICK A CARD')).toBeInTheDocument();
+  expect(screen.queryByText(/ROUND \d OF/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Rounds won/)).not.toBeInTheDocument();
   expect(document.querySelectorAll('[data-state="won"]')).toHaveLength(2); // revealed slot + card in my row
   expect(document.querySelectorAll('[data-state="lost"]')).toHaveLength(1);
   expect(screen.getByText('Your cards (3)')).toBeInTheDocument();
@@ -126,12 +128,27 @@ test('timer uses the per-round server deadline, defaulting to 60s', () => {
   expect(secondsLeft(null)).toBe(60);
 });
 
-test('a single-round game (rounds_total 1) ends after one pick without round counters', () => {
-  const state = { ...midGame, round: 1, rounds_total: 1, picked_indexes: [], rounds: [] };
-  render(<StrengthBoard state={state} pendingPick={null} account={ME} nfts={[]} onPick={jest.fn()} />);
-  expect(screen.getByText('PICK A CARD')).toBeInTheDocument();
-  expect(screen.queryByText(/Rounds won/)).not.toBeInTheDocument();
-  const result = { draw: false, winner_wallet: '0xAA', rounds_won: { '0xAA': 1, '0xBB': 0 } };
-  render(<StrengthResult result={result} account="0xaa" singleRound onPlayAgain={() => {}} />);
-  expect(screen.getByText('Your picked card had the higher Burn Power.')).toBeInTheDocument();
+test('single-round API: the result alone reveals the card, claims it and updates the count', () => {
+  const state = { cards_locked: true, my_cards: mine, my_pick: 2, submitted_moves: ['select_cards', 'guess_card'] };
+  const result = { draw: false, winner_wallet: '0xaa', loser_wallet: '0xbb', token_id_lost: null,
+    reveal: {
+      player1: { wallet: '0xAA', picked_index: 2, picked_card: { token_id: '9', burn_power: 8 } },
+      player2: { wallet: '0xBB', picked_index: 0, picked_card: { token_id: '1', burn_power: 3 } },
+    } };
+  const board = buildBoard(state, ME, null, result);
+  expect(board.opponentSlots[2]).toMatchObject({ status: 'revealed', outcome: 'won' });
+  expect(board.wonCards.map((c) => c.token_id)).toEqual(['9']);
+  expect(board.finalCount).toBe(4);
+  // As the loser: my card #9, the one the winner picked, is claimed.
+  const loserState = { ...state, my_cards: [{ token_id: '9', burn_power: 8 }, { token_id: '5', burn_power: 1 }, { token_id: '6', burn_power: 2 }] };
+  const lost = buildBoard(loserState, '0xbb', null, result);
+  expect(lost.myCards.map((c) => c.status)).toEqual(['lost', 'picked', 'kept'].slice(0, 1).concat(['kept', 'kept']));
+  expect(lost.finalCount).toBe(2);
+  // A draw claims nothing.
+  expect(buildBoard(state, ME, null, { ...result, draw: true, winner_wallet: null }).wonCards).toEqual([]);
+
+  render(<StrengthBoard state={state} result={result} account={ME} nfts={[]} finished onPick={jest.fn()} />);
+  expect(screen.getByText('FINAL BOARD')).toBeInTheDocument();
+  expect(document.querySelectorAll('[data-state="won"]')).toHaveLength(2);
+  expect(screen.getByText('You won and claimed card #9.')).toBeInTheDocument();
 });

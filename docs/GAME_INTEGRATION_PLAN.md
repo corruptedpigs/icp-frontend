@@ -339,17 +339,17 @@ Confirm `Status: Running` and note the starting cycles balance.
 -   an opponent, expiry, cancel, or timeout. See `app/hooks/useJoinGame.js`.
 -   The UI shows a spinner while waiting.
 
-### Strength game, 3 rounds (FE)
+### Strength game (FE)
 
-Contract: the backend's `docs/GAME_API.md` (cpigs-news-bot). Shape assumptions live in `app/utils/gameSessionApi.js`; the board model is `app/components/games/logic/boardModel.js`.
+Contract: the backend's `docs/GAME_API.md` (cpigs-news-bot). The game is a single round again (the backend's `ROUNDS_TOTAL` is gone); shape assumptions live in `app/utils/gameSessionApi.js`, the board model in `app/components/games/logic/boardModel.js`.
 
 - `/games` offers Strength (enabled with a connected wallet, `app/utils/gameAvailability.js`); Logic is parked behind `LOGIC_ENABLED = false`.
-- Flow: `select_cards` → wait for `state.cards_locked` → 3 rounds of `guess_card { index }` (an index can't be repeated; wait for the round to resolve before the next pick) → `game_resolved`.
-- The board is rebuilt from `GET /game_sessions/:id` → `state` (polled every 2s; Cable events trigger a refresh). Picked slots map to rounds by order (`picked_indexes[n]` = round n+1).
-- A round's winner claims the card they picked. Won cards are added to "Your cards", highlighted; my cards that were claimed fade out; the end count is 0–6.
+- Flow: `select_cards` → wait for `state.cards_locked` → one `guess_card { index }` → `game_resolved`, then back to `/games` to join a new game.
+- The board is built from `state` (`cards_locked`, `my_cards`, `my_pick`) and, once resolved, from `result.reveal` (`withResultRound` turns it into one round). The winner claims the card they picked (`token_id_lost` wins when the backend sets it).
+- Won cards are added to "Your cards", highlighted; a claimed card of yours fades out; the HUD count follows live (`cardDelta`).
+- The board model also understands the multi-round shape (`state.rounds`), kept in case the round count returns.
 - Picks are simultaneous (no turn order); player 1 is whoever waited in matchmaking.
-- Opponent card images are built from the token id: `app/utils/cardImages.js` (`NEXT_PUBLIC_CARD_IMAGE_BASE`, default = the collection's IPFS folder, confirmed for both live and simulation).
-- Provisional backend rules: equal Burn Power = draw round, equal rounds won = draw game, a forfeited round claims nothing.
-- OPEN: which card gets the +2 power; `blockchain_status` stays `awaiting_stakes` until then.
+- Opponent card images are built from the token id: `app/utils/cardImages.js` (`NEXT_PUBLIC_CARD_IMAGE_BASE`).
+- Simulated games move the winner's picked card in the backend's `simulated_nfts`, so `/games` shows the new count.
+- OPEN: which card gets the +2 power; real games stay `awaiting_stakes` until then.
 - TODO: the "burned at least 1 card" unlock is not enforced (`canPlayStrength`).
-- TODO (tech debt): a refresh does not resume a game. `/games/:id` redirects to `/games` when there is no matched session (`GamePageClient`), and the session lives only in React state (`GameSessionContext`), so a reload, a bookmark or a closed tab loses it. To resume, restore the session from storage (`sessionStorage`: session id + token) or from the server (an "active session for this wallet" endpoint), then rebuild the board from `GET /game_sessions/:id` (already supported by the polled `state`). Until then, a player who reloads mid-game is sent back to `/games` and the game keeps running server-side until its move deadline.

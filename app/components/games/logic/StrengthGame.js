@@ -44,7 +44,7 @@ export default function StrengthGame({ nfts, images, opponentReady }) {
 
   // Live wallet count: +1 per card won, −1 per card lost. Dropped on leaving the
   // game, when the wallet is read afresh (settlement may or may not have landed).
-  const { wonCards, myCards } = buildBoard(state, account);
+  const { wonCards, myCards } = buildBoard(state, account, null, result);
   const delta = wonCards.length - myCards.filter((c) => c.status === 'lost').length;
   useEffect(() => { setCardDelta?.(delta); }, [delta, setCardDelta]);
   useEffect(() => () => setCardDelta?.(0), [setCardDelta]);
@@ -62,9 +62,9 @@ export default function StrengthGame({ nfts, images, opponentReady }) {
   } else {
     const banner = result && (
       <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back}
-        finalCount={buildBoard(state, account).finalCount} singleRound={(state?.rounds_total ?? 3) === 1} />
+        finalCount={buildBoard(state, account, null, result).finalCount} singleRound={(state?.rounds_total ?? 1) === 1} />
     );
-    body = <StrengthBoard state={state} pendingPick={pendingPick} account={account} nfts={nfts}
+    body = <StrengthBoard state={state} result={result} pendingPick={pendingPick} account={account} nfts={nfts}
       finished={Boolean(result)} onPick={pickCard} banner={banner} />;
   }
 
