@@ -71,6 +71,7 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
   const [choice, setChoice] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+  const single = board.roundsTotal === 1;
   const waiting = pendingPick !== null && pendingPick !== undefined;
   const canChoose = !finished && !waiting && !submitting;
   // With a single card left (round 3) the choice is forced: preselect it so the player only confirms.
@@ -95,9 +96,9 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
       {banner}
       <div className="text-center">
         <h2 className="font-bold text-3xl uppercase tracking-widest text-pink-400">
-          {finished ? 'FINAL BOARD' : `ROUND ${board.round} OF ${board.roundsTotal}`}
+          {finished ? 'FINAL BOARD' : single ? 'PICK A CARD' : `ROUND ${board.round} OF ${board.roundsTotal}`}
         </h2>
-        <p className="text-sm text-neutral-200">Rounds won: you {board.wins} – {board.losses} opponent</p>
+        {!single && <p className="text-sm text-neutral-200">Rounds won: you {board.wins} – {board.losses} opponent</p>}
         {!finished && (
           <p className="text-xs uppercase tracking-widest text-neutral-300">
             {waiting ? 'Pick sent. Waiting for your opponent…' : 'Pick one of your opponent’s face-down cards'}

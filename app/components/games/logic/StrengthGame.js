@@ -62,7 +62,7 @@ export default function StrengthGame({ nfts, images, opponentReady }) {
   } else {
     const banner = result && (
       <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back}
-        finalCount={buildBoard(state, account).finalCount} />
+        finalCount={buildBoard(state, account).finalCount} singleRound={(state?.rounds_total ?? 3) === 1} />
     );
     body = <StrengthBoard state={state} pendingPick={pendingPick} account={account} nfts={nfts}
       finished={Boolean(result)} onPick={pickCard} banner={banner} />;

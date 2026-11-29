@@ -125,3 +125,13 @@ test('timer uses the per-round server deadline, defaulting to 60s', () => {
   expect(secondsLeft({ move_deadline_at: '2026-01-01T00:00:45Z', server_time: '2026-01-01T00:00:00Z' })).toBe(45);
   expect(secondsLeft(null)).toBe(60);
 });
+
+test('a single-round game (rounds_total 1) ends after one pick without round counters', () => {
+  const state = { ...midGame, round: 1, rounds_total: 1, picked_indexes: [], rounds: [] };
+  render(<StrengthBoard state={state} pendingPick={null} account={ME} nfts={[]} onPick={jest.fn()} />);
+  expect(screen.getByText('PICK A CARD')).toBeInTheDocument();
+  expect(screen.queryByText(/Rounds won/)).not.toBeInTheDocument();
+  const result = { draw: false, winner_wallet: '0xAA', rounds_won: { '0xAA': 1, '0xBB': 0 } };
+  render(<StrengthResult result={result} account="0xaa" singleRound onPlayAgain={() => {}} />);
+  expect(screen.getByText('Your picked card had the higher Burn Power.')).toBeInTheDocument();
+});
