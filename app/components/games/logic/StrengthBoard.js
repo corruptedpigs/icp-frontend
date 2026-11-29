@@ -5,7 +5,7 @@ import { buildBoard, canPick } from './boardModel';
 import { cardImageUrl } from '../../../utils/cardImages';
 import styles from '../../../../styles/Game.module.css';
 
-const CARD = 'relative w-32 h-48 rounded-xl overflow-hidden bg-black border-2 flex items-center justify-center';
+const CARD = 'relative w-24 h-36 sm:w-32 sm:h-48 rounded-xl overflow-hidden bg-black border-2 flex items-center justify-center';
 
 function Face({ card, nfts }) {
   return (
@@ -105,7 +105,7 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
         )}
       </div>
 
-      <ol aria-label="Opponent cards" className="flex gap-6">
+      <ol aria-label="Opponent cards" className="flex flex-wrap justify-center gap-3 sm:gap-6">
         {board.opponentSlots.map((slot) => (
           <li key={slot.index}>
             <OpponentSlot slot={slot} nfts={nfts} selected={selection === slot.index} disabled={!canChoose} onSelect={setChoice} />
@@ -128,7 +128,7 @@ export default function StrengthBoard({ state, pendingPick, account, nfts, finis
 
       <div className="flex flex-col items-center gap-2">
         <span className="text-xs uppercase tracking-widest text-gray-400">Your cards ({board.finalCount})</span>
-        <ul aria-label="Your cards" className="flex flex-wrap justify-center gap-4">
+        <ul aria-label="Your cards" className="flex flex-wrap justify-center gap-3 sm:gap-4">
           {[...board.myCards, ...board.wonCards].map((c) => <MyCard key={`${c.status}-${c.token_id}`} card={c} nfts={nfts} />)}
         </ul>
       </div>

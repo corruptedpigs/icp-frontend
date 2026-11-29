@@ -13,7 +13,7 @@ export default function GameHUD() {
   const cardCount = Math.max(0, nftImages.length + (gameSession?.cardDelta ?? 0));
 
   return (
-    <div id="game-hud" className="flex flex-row lg:flex-col gap-2 w-max">
+    <div id="game-hud" className="flex flex-row flex-wrap lg:flex-col gap-2 lg:w-max">
 
       {/* Your $COINK */}
       <div className="bg-black/60 backdrop-blur-md border border-yellow-400/30 rounded-xl px-4 py-2 flex items-center gap-3 shadow-[0_0_15px_rgba(244,182,37,0.2)]">
