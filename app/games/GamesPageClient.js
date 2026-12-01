@@ -96,7 +96,7 @@ export default function GamesPageClient() {
           <div className="hero-overlay bg-opacity-60"></div>
           <div className="relative w-full h-full flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-6 px-4 sm:px-6 lg:px-8 pt-24 lg:pt-24">
             <div className="flex-shrink-0">
-              <GameHUD />
+              <GameHUD showNFTs />
             </div>
             <div className="flex-1 min-w-0 flex flex-col items-center">
               <label className="flex justify-center items-center gap-2 mb-6 text-white">

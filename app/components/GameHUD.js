@@ -2,12 +2,13 @@
 
 import { useWallet } from "../context/WalletContext";
 import { useWalletNFTs } from "../hooks/useWalletNFTs";
+import WalletNFTList from "./WalletNFTList";
 import SimulationControls from "./SimulationControls";
 import { useGameSession } from "../context/GameSessionContext";
 
-export default function GameHUD() {
+export default function GameHUD({ showNFTs = false }) {
   const { tokenBalance, tokenSymbol } = useWallet();
-  const { nftImages } = useWalletNFTs();
+  const { nftImages, nfts, isLoading, error } = useWalletNFTs();
   const gameSession = useGameSession();
   const record = gameSession?.record ?? { wins: 0, losses: 0 };
   const cardCount = Math.max(0, nftImages.length + (gameSession?.cardDelta ?? 0));
@@ -60,6 +61,8 @@ export default function GameHUD() {
           <p className="text-xl text-white leading-none font-bold">{record.wins} - {record.losses}</p>
         </div>
       </div>
+
+      {showNFTs && <WalletNFTList nfts={nfts} isLoading={isLoading} error={error} />}
 
     </div>
   );
