@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useSimulation } from "../context/SimulationContext";
+import { NFT_SOURCES, fetchOpenSeaThumb } from "../utils/nftImageSources";
 
 const ITEM_W = 96;
 const ITEM_H = 144;
@@ -10,7 +12,27 @@ const ITEM_H = 144;
 // ~1250px, which covers a whole short list at once.
 function LazyNFT({ nft, index, root }) {
   const ref = useRef(null);
+  const { simulation } = useSimulation();
   const [visible, setVisible] = useState(false);
+  // Source chain: Alchemy thumbnail -> OpenSea cache -> raw image.
+  const [source, setSource] = useState(nft.thumbnail ? "alchemy" : "opensea");
+  const [src, setSrc] = useState(nft.thumbnail || null);
+
+  useEffect(() => {
+    if (!visible || source !== "opensea") return;
+    let cancelled = false;
+    fetchOpenSeaThumb(nft.tokenId).then((url) => {
+      if (cancelled) return;
+      if (url) setSrc(url);
+      else { setSource("raw"); setSrc(nft.image); }
+    });
+    return () => { cancelled = true; };
+  }, [visible, source, nft.tokenId, nft.image]);
+
+  const handleError = () => {
+    if (source === "alchemy") { setSource("opensea"); setSrc(null); }
+    else if (source === "opensea") { setSource("raw"); setSrc(nft.image); }
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -34,15 +56,23 @@ function LazyNFT({ nft, index, root }) {
 
   return (
     <div ref={ref} className="flex flex-col items-center shrink-0" style={{ width: ITEM_W }}>
-      <div className="rounded-md bg-white/5 overflow-hidden" style={{ width: ITEM_W, height: ITEM_H }}>
-        {visible && (
+      <div className="relative rounded-md bg-white/5 overflow-hidden" style={{ width: ITEM_W, height: ITEM_H }}>
+        {visible && src && (
           <img
-            src={nft.image}
+            key={src}
+            src={src}
+            onError={handleError}
             alt={nft.name || `NFT ${nft.tokenId ?? index}`}
             decoding="async"
             width={ITEM_W}
             height={ITEM_H}
             className="w-full h-full object-cover"
+          />
+        )}
+        {simulation && visible && src && (
+          <span
+            title={NFT_SOURCES[source].label}
+            className={`absolute top-1 right-1 w-3 h-3 rounded-full border border-black/60 ${NFT_SOURCES[source].dot}`}
           />
         )}
       </div>

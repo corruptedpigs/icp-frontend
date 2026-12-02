@@ -89,6 +89,7 @@ export function useWalletNFTs() {
         url.searchParams.set('withMetadata', 'true');
         url.searchParams.set('pageSize', '100');
 
+        // console.log(`Fetching NFTs for account ${account} from Alchemy API: ${url.toString()}`);
         const response = await fetch(url.toString());
         if (!response.ok) throw new Error(`Alchemy API error: ${response.status}`);
 
@@ -111,7 +112,8 @@ export function useWalletNFTs() {
             a.trait_type?.toLowerCase() === 'burn power'
           );
           const burnPower = burnPowerAttr ? Number(burnPowerAttr.value) : null;
-          return { tokenId: nft.tokenId ?? null, image, burnPower, name: nft.name || nft.rawMetadata?.name || null };
+          const thumbnail = nft.image?.thumbnailUrl || null;
+          return { tokenId: nft.tokenId ?? null, image, thumbnail, burnPower, name: nft.name || nft.rawMetadata?.name || null };
         }).filter(nft => nft.image);
 
         // Keep backward-compat: nftImages is still the plain image array
