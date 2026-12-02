@@ -15,11 +15,11 @@ function LazyNFT({ nft, index, root }) {
   const { simulation } = useSimulation();
   const [visible, setVisible] = useState(false);
   // Source chain: Alchemy thumbnail -> OpenSea cache -> raw image.
-  const [source, setSource] = useState(nft.thumbnail ? "alchemy" : "opensea");
+  const [source, setSource] = useState(nft.thumbnail ? (nft.thumbnailSource || "alchemy") : "opensea");
   const [src, setSrc] = useState(nft.thumbnail || null);
 
   useEffect(() => {
-    if (!visible || source !== "opensea") return;
+    if (!visible || source !== "opensea" || src) return;
     let cancelled = false;
     fetchOpenSeaThumb(nft.tokenId).then((url) => {
       if (cancelled) return;
@@ -27,7 +27,7 @@ function LazyNFT({ nft, index, root }) {
       else { setSource("raw"); setSrc(nft.image); }
     });
     return () => { cancelled = true; };
-  }, [visible, source, nft.tokenId, nft.image]);
+  }, [visible, source, src, nft.tokenId, nft.image]);
 
   const handleError = () => {
     if (source === "alchemy") { setSource("opensea"); setSrc(null); }

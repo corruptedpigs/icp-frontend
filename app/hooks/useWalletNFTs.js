@@ -47,7 +47,10 @@ export function useWalletNFTs() {
             .map(card => ({
               id: String(card.id),
               tokenId: card.token_id ?? null,
-              image: resolveIpfsUrl(card.image),
+              // Backend now sends an OpenSea-cached `thumb_url`; `image` (raw) is optional.
+              image: resolveIpfsUrl(card.image) || card.thumb_url || null,
+              thumbnail: card.thumb_url || null,
+              thumbnailSource: card.thumb_url ? 'opensea' : null,
               burnPower: card.burn_power === null || card.burn_power === undefined ? null : Number(card.burn_power),
               name: card.name || null,
             }))
