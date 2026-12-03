@@ -100,3 +100,16 @@ export async function fetchSimulatedToken(address, messages = {}) {
   if (!data?.token) throw new Error(failure);
   return data.token;
 }
+
+/**
+ * GET /api/v1/charities → { specimen, charities: [...] }.
+ * Public, ordered highlighted first. Explorer links are built in the frontend.
+ */
+export async function fetchCharities({ signal } = {}) {
+  const failure = "Could not load the charities.";
+  const res = await fetchGameApi("/api/v1/charities", { signal }, failure);
+  if (!res.ok) throw new Error(failure);
+  const data = await readJson(res, failure);
+  if (!Array.isArray(data?.charities)) throw new Error(failure);
+  return data;
+}

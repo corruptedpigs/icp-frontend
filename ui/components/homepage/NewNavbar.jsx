@@ -59,6 +59,7 @@ const NewNavbar = () => {
 
         <nav className="ml-auto hidden items-center gap-6 lg:flex">
           {coinkUnlocked && <Link href="/coink-console" className="font-heading text-xs uppercase tracking-wider text-primary">COINK Console</Link>}
+          <Link href="/charities" className="font-heading text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary">{t("nav.charities")}</Link>
           {navItems.map((item) => (
             <button
               key={item.key}
@@ -96,6 +97,7 @@ const NewNavbar = () => {
       {mobileOpen && (
         <nav className="border-t border-border/40 bg-background/90 px-4 pb-4 backdrop-blur-xl lg:hidden">
           {coinkUnlocked && <Link href="/coink-console" className="block py-3 font-heading text-xs uppercase tracking-wider text-primary">COINK Console</Link>}
+          <Link href="/charities" onClick={() => setMobileOpen(false)} className="block w-full border-b border-border/40 py-3 text-left font-heading text-xs uppercase tracking-wider text-muted-foreground">{t("nav.charities")}</Link>
           {navItems.map((item) => (
             <button
               key={item.key}

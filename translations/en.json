@@ -13,6 +13,7 @@
     "burn": "Burn & Coinks",
     "media": "Media",
     "enter": "Enter the World",
+    "charities": "Charities",
     "soundOn": "Sound off",
     "soundOff": "Sound on"
   },
@@ -130,5 +131,20 @@
     "thinking": "Thinking...",
     "error": "Sorry, I couldn't process that. Try again.",
     "suggestions": ["How do I play?", "What is Burn Power?", "How does the burn work?", "Tell me about $COINK"]
+  },
+  "charities": {
+    "title": "Charities",
+    "intro": "When an NFT is burned, the money goes to a cause. These are the associations we support, and every donation can be verified on-chain through the transactions link.",
+    "specimenBanner": "Specimen - test data, not real donations",
+    "specimenBadge": "Specimen",
+    "highlighted": "Featured",
+    "viewTransactions": "View transactions",
+    "copy": "Copy",
+    "copied": "Copied",
+    "loading": "Loading charities…",
+    "empty": "No charities to show yet.",
+    "error": "Could not load the charities. Please try again later.",
+    "retry": "Try again",
+    "seeAll": "See all charities"
   }
 }

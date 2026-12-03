@@ -13,6 +13,7 @@
     "burn": "Burn & Coinks",
     "media": "Media",
     "enter": "Entrar no Mundo",
+    "charities": "Associações",
     "soundOn": "Desligar som",
     "soundOff": "Ligar som"
   },
@@ -130,5 +131,20 @@
     "thinking": "A pensar...",
     "error": "Desculpa, não consegui processar. Tenta novamente.",
     "suggestions": ["Como jogo?", "O que é Burn Power?", "Como funciona o burn?", "Conta-me sobre o $COINK"]
+  },
+  "charities": {
+    "title": "Associações",
+    "intro": "Quando um NFT é queimado, o dinheiro vai para uma causa. Estas são as associações que apoiamos, e cada doação pode ser verificada na blockchain através do link das transações.",
+    "specimenBanner": "Specimen - dados de teste, não são doações reais",
+    "specimenBadge": "Specimen",
+    "highlighted": "Destaque",
+    "viewTransactions": "Ver transações",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "loading": "A carregar associações…",
+    "empty": "Ainda não há associações para mostrar.",
+    "error": "Não foi possível carregar as associações. Tenta novamente mais tarde.",
+    "retry": "Tentar novamente",
+    "seeAll": "Ver todas as associações"
   }
 }
