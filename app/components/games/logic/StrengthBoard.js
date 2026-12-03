@@ -5,7 +5,7 @@ import { buildBoard, canPick } from './boardModel';
 import { cardImageUrl } from '../../../utils/cardImages';
 import styles from '../../../../styles/Game.module.css';
 
-const CARD = 'relative w-24 h-36 sm:w-32 sm:h-48 rounded-xl overflow-hidden bg-black border-2 flex items-center justify-center';
+const CARD = 'relative w-20 h-28 sm:w-28 sm:h-40 rounded-xl overflow-hidden bg-black border-2 flex items-center justify-center';
 
 function Face({ card, nfts }) {
   return (
@@ -42,12 +42,12 @@ function OpponentSlot({ slot, nfts, selected, disabled, onSelect }) {
   );
 }
 
-function MyCard({ card, nfts }) {
+function MyCard({ card, nfts, ping }) {
   const lost = card.status === 'lost';
   const won = card.status === 'won';
   return (
     <li data-state={card.status}
-      className={`${CARD} ${lost ? `border-red-500 ${styles.cardLost}` : won ? `border-green-400 ${styles.cardWon} ${styles.cardEnter}` : 'border-pink-500/50'}`}>
+      className={`${CARD} ${ping ? styles.cardPing : ''} ${lost ? `border-red-500 ${styles.cardLost}` : won ? `border-green-400 ${styles.cardWon} ${styles.cardEnter}` : 'border-pink-500/50'}`}>
       <Face card={card} nfts={nfts} />
       {won && <span className="absolute top-1 right-1 badge badge-success">WON</span>}
       {lost && <span className="absolute top-1 right-1 badge badge-error">LOST</span>}
@@ -67,6 +67,7 @@ const ROUND_TEXT = {
  * The 3-round board: opponent's face-down cards on top, your cards (kept, lost,
  * won) below. Won cards are highlighted; lost cards fade out.
  */
+export { ROUND_TEXT };
 export default function StrengthBoard({ state, result, pendingPick, account, nfts, finished, onPick, banner }) {
   const board = buildBoard(state, account, pendingPick, result);
   const [choice, setChoice] = useState(null);
@@ -92,10 +93,10 @@ export default function StrengthBoard({ state, result, pendingPick, account, nft
   };
 
   return (
-    <div id="strength-board" className="flex flex-col items-center gap-6 pt-6 pb-8">
+    <div id="strength-board" className="flex flex-col items-center gap-3 sm:gap-4 pt-2 pb-4">
       {banner}
       <div className="text-center">
-        <h2 className="font-bold text-3xl uppercase tracking-widest text-pink-400">
+        <h2 className={`font-bold uppercase tracking-widest text-pink-400 ${finished ? 'text-sm text-pink-300/80' : 'text-2xl'}`}>
           {finished ? 'FINAL BOARD' : 'PICK A CARD'}
         </h2>
         {!finished && (
@@ -121,7 +122,8 @@ export default function StrengthBoard({ state, result, pendingPick, account, nft
       )}
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       {board.lastRound && (
-        <p id="last-round" role="status" className="text-sm text-gray-200">
+        // Visually replaced by the highlighted card and the result banner; kept for screen readers.
+        <p id="last-round" role="status" className="sr-only">
           {ROUND_TEXT[board.lastRound.outcome](board.lastRound, board.roundsTotal > 1 ? `Round ${board.lastRound.round}: ` : '')}
         </p>
       )}
@@ -129,7 +131,8 @@ export default function StrengthBoard({ state, result, pendingPick, account, nft
       <div className="flex flex-col items-center gap-2">
         <span className="text-xs uppercase tracking-widest text-gray-400">Your cards ({board.finalCount})</span>
         <ul aria-label="Your cards" className="flex flex-wrap justify-center gap-3 sm:gap-4">
-          {[...board.myCards, ...board.wonCards].map((c) => <MyCard key={`${c.status}-${c.token_id}`} card={c} nfts={nfts} />)}
+          {[...board.myCards, ...board.wonCards].map((c) => <MyCard key={`${c.status}-${c.token_id}`} card={c} nfts={nfts}
+            ping={board.lastRound?.claimed_token_id !== undefined && String(board.lastRound.claimed_token_id) === String(c.token_id) && c.status !== 'kept'} />)}
         </ul>
       </div>
     </div>

@@ -67,6 +67,12 @@
   from { opacity: 1; filter: none; }
   to { opacity: 0.3; filter: grayscale(1); }
 }
+/* Draws the eye to the card that just changed hands, without a modal */
+.cardPing { animation: cardPing 900ms ease-out 3; }
+@keyframes cardPing {
+  0% { box-shadow: 0 0 0 0 #f8717199; }
+  100% { box-shadow: 0 0 0 16px #f8717100; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cardFlip, .cardEnter, .cardLost { animation: none; }
+  .cardFlip, .cardEnter, .cardLost, .cardPing { animation: none; }
 }

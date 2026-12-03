@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import GameTimer from '../../game_timer';
 import Player1 from './Player1';
-import StrengthBoard from './StrengthBoard';
+import StrengthBoard, { ROUND_TEXT } from './StrengthBoard';
 import { buildBoard } from './boardModel';
 import StrengthResult, { outcomeFor } from './StrengthResult';
 import { useStrengthRound } from '../../../hooks/useStrengthRound';
@@ -54,15 +54,23 @@ export default function StrengthGame({ nfts, images, opponentReady }) {
   if (phase === 'result') {
     body = <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back} />;
   } else if (expired) {
-    body = <Waiting>The game ended — your opponent left or time ran out.</Waiting>;
+    body = (
+      <>
+        <Waiting>The game ended — your opponent left or time ran out.</Waiting>
+        <div className="flex justify-center pb-8"><button type="button" className="btn btn-outline btn-warning" onClick={back}>BACK TO GAMES</button></div>
+      </>
+    );
   } else if (phase === 'select' || !gameSession) {
     body = <Player1 nfts={nfts} images={images} opponentReady={opponentReady} onLock={gameSession ? lockSquad : undefined} />;
   } else if (phase === 'waitingOpponentSquad') {
     body = <Waiting>Cards locked. Waiting for your opponent…</Waiting>;
   } else {
+    const board = buildBoard(state, account, null, result);
+    const last = board.lastRound;
+    const note = last && ROUND_TEXT[last.outcome]?.(last, board.roundsTotal > 1 ? `Round ${last.round}: ` : '');
     const banner = result && (
       <StrengthResult result={result} chain={chain} account={account} onPlayAgain={back}
-        finalCount={buildBoard(state, account, null, result).finalCount} singleRound={(state?.rounds_total ?? 1) === 1} />
+        finalCount={board.finalCount} note={note} singleRound={(state?.rounds_total ?? 1) === 1} />
     );
     body = <StrengthBoard state={state} result={result} pendingPick={pendingPick} account={account} nfts={nfts}
       finished={Boolean(result)} onPick={pickCard} banner={banner} />;
@@ -71,11 +79,18 @@ export default function StrengthGame({ nfts, images, opponentReady }) {
   const showTimer = opponentReady && !result && !expired;
   return (
     <>
-      <div className="flex justify-end pt-2 pr-2">
-        {showTimer && <GameTimer key={server?.move_deadline_at ?? 'default'} seconds={secondsLeft(server)} />}
-      </div>
+      {showTimer && (
+        <div className="flex justify-end pt-2 pr-2">
+          <GameTimer key={server?.move_deadline_at ?? 'default'} seconds={secondsLeft(server)} />
+        </div>
+      )}
       {body}
-      {error && <p role="alert" className="text-center text-red-300">{error.message}</p>}
+      {error && (
+        <div role="alert" className="flex flex-col items-center gap-3 py-4 text-center">
+          <p className="text-red-300">{error.message}</p>
+          {!result && <button type="button" className="btn btn-outline btn-warning" onClick={back}>BACK TO GAMES</button>}
+        </div>
+      )}
     </>
   );
 }
