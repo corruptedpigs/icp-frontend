@@ -6,6 +6,7 @@ import HeroSection from "../ui/components/homepage/HeroSection"
 import GamesSection from "../ui/components/homepage/GamesSection"
 import ManualSection from "../ui/components/homepage/ManualSection"
 import BurnSection from "../ui/components/homepage/BurnSection"
+import PioneersSection from "../ui/components/homepage/PioneersSection"
 import MediaSection from "../ui/components/homepage/MediaSection"
 import EnterSection from "../ui/components/homepage/EnterSection"
 import NewNavbar from "../ui/components/homepage/NewNavbar"
@@ -23,6 +24,7 @@ function HomePage() {
         <GamesSection />
         <ManualSection />
         <BurnSection />
+        <PioneersSection />
         <MediaSection />
         <EnterSection />
         <NewFooter />

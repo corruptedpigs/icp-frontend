@@ -11,6 +11,7 @@ const navItems = [
   { key: "games", id: "jogos" },
   { key: "manual", id: "manual" },
   { key: "burn", id: "burn" },
+  { key: "pioneers", id: "pioneiros" },
   { key: "media", id: "media" },
   { key: "enter", id: "entrar" },
 ];

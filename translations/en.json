@@ -13,6 +13,7 @@
     "burn": "Burn & Coinks",
     "media": "Media",
     "enter": "Enter the World",
+    "pioneers": "Pioneers",
     "charities": "Charities",
     "soundOn": "Sound off",
     "soundOff": "Sound on"
@@ -107,6 +108,22 @@
     "spacesLive": "Sunday · 9PM",
     "journalismTitle": "Solutions Journalism",
     "journalismText": "Interviews with those seeking answers rather than blame."
+  },
+  "pioneers": {
+    "chips": "Early Access · Community · Rewards",
+    "title": "Be part of the beginning.",
+    "tagline": "Question. Participate. Act.",
+    "subtitle": "Join from day one. Discover the project, take part in challenges and follow the next opportunities.",
+    "step1Title": "1. Join the Pioneers",
+    "step1Text": "Leave your email to get early access and news. We will send a confirmation message.",
+    "step2Title": "2. Complete quests",
+    "step2Text": "Follow us on X, join Discord and Telegram, and climb the ranking on Zealy.",
+    "step3Title": "3. Earn rewards",
+    "step3Text": "XP and ranking count for future rewards. Conditions will be announced later.",
+    "formTitle": "Pre-registration form",
+    "button": "Become a Pioneer",
+    "questsButton": "Go to the quests",
+    "note": "Pre-registration does not guarantee any token or reward. Quests run on Zealy, a third-party platform with its own terms and privacy policy."
   },
   "enter": {
     "title": "Enter the CPigs World",

@@ -13,6 +13,7 @@
     "burn": "Burn & Coinks",
     "media": "Media",
     "enter": "Entrar no Mundo",
+    "pioneers": "Pioneiros",
     "charities": "Associações",
     "soundOn": "Desligar som",
     "soundOff": "Ligar som"
@@ -107,6 +108,22 @@
     "spacesLive": "Domingo · 21h",
     "journalismTitle": "Jornalismo de Soluções",
     "journalismText": "Entrevistas com quem procura respostas em vez de culpados."
+  },
+  "pioneers": {
+    "chips": "Acesso Antecipado · Comunidade · Recompensas",
+    "title": "Faz parte do começo.",
+    "tagline": "Questiona. Participa. Age.",
+    "subtitle": "Entra desde o primeiro dia. Descobre o projeto, participa nos desafios e acompanha as próximas oportunidades.",
+    "step1Title": "1. Junta-te aos Pioneiros",
+    "step1Text": "Deixa o teu email para acesso antecipado e novidades. Vais receber uma mensagem de confirmação.",
+    "step2Title": "2. Completa missões",
+    "step2Text": "Segue-nos no X, entra no Discord e no Telegram e sobe no ranking do Zealy.",
+    "step3Title": "3. Ganha recompensas",
+    "step3Text": "O XP e o ranking contam para futuras recompensas. As condições serão anunciadas mais tarde.",
+    "formTitle": "Formulário de pré-registo",
+    "button": "Torna-te Pioneiro",
+    "questsButton": "Ir para as missões",
+    "note": "O pré-registo não garante qualquer token ou recompensa. As missões decorrem no Zealy, uma plataforma de terceiros com termos e política de privacidade próprios."
   },
   "enter": {
     "title": "Entra no Mundo CPigs",
