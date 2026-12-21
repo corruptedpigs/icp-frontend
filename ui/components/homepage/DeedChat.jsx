@@ -6,7 +6,10 @@ import { useWallet } from "../../../app/context/WalletContext";
 
 const shorten = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
 
-// Demo only: comments are held in memory and vanish on reload.
+// Comments are held in memory only until the backend has an endpoint for them,
+// so writing is switched off; set this to true once they are saved.
+const CAN_COMMENT = false;
+
 const DeedChat = ({ date }) => {
   const { t } = useTranslations();
   const { account, connectWallet, isConnecting } = useWallet();
@@ -49,7 +52,7 @@ const DeedChat = ({ date }) => {
         ))}
       </ul>
 
-      {account ? (
+      {CAN_COMMENT && (account ? (
         <form onSubmit={send} className="mt-4 flex gap-2">
           <input
             aria-label={t("manual.chatPlaceholder")}
@@ -80,7 +83,7 @@ const DeedChat = ({ date }) => {
             <p role="alert" className="mt-2 text-sm text-red-400">{t("manual.chatConnectError")}</p>
           )}
         </div>
-      )}
+      ))}
     </div>
   );
 };

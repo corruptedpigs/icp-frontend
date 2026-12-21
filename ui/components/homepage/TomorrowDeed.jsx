@@ -7,8 +7,11 @@ import { useWallet } from "../../../app/context/WalletContext";
 const buttonClass =
   "rounded-lg bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent/90 disabled:opacity-60";
 
-// Placeholders until a backend or automation supplies the message, and until
-// proposals have somewhere to go: for now they are not sent anywhere.
+// Placeholders until a backend or automation supplies the message.
+// Proposals have nowhere to go until the backend has an endpoint for them, so
+// the button is switched off; set this to true once they are sent.
+const CAN_PROPOSE = false;
+
 const TomorrowDeed = () => {
   const { t } = useTranslations();
   const { account, connectWallet, isConnecting } = useWallet();
@@ -50,7 +53,7 @@ const TomorrowDeed = () => {
         {messages[Math.floor(pick * messages.length)]}
       </p>
 
-      {open && account ? (
+      {CAN_PROPOSE && (open && account ? (
         <form onSubmit={send} className="mt-6 space-y-3 lg:mt-auto">
           <textarea
             aria-label={t("manual.propose")}
@@ -74,7 +77,7 @@ const TomorrowDeed = () => {
         <button type="button" onClick={propose} disabled={isConnecting} className={`mt-6 lg:mt-auto ${buttonClass}`}>
           {t("manual.propose")}
         </button>
-      )}
+      ))}
 
       {connectFailed && (
         <p role="alert" className="mt-2 text-sm text-red-400">{t("manual.chatConnectError")}</p>
