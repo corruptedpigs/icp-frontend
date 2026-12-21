@@ -31,6 +31,7 @@ const DeedChat = ({ date }) => {
   return (
     <div
       id="comunidade"
+      data-reveal
       className="glass-card-gold flex scroll-mt-24 flex-col p-6 lg:order-1 lg:p-8"
     >
       <h3 className="text-center text-2xl uppercase">{t("manual.chatTitle")}</h3>

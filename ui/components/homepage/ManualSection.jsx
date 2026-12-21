@@ -34,8 +34,8 @@ const ManualSection = () => {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4">
-        <h2 className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("manual.title")}</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">{t("manual.subtitle")}</p>
+        <h2 data-reveal className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("manual.title")}</h2>
+        <p data-reveal className="mt-4 max-w-2xl text-muted-foreground">{t("manual.subtitle")}</p>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_32rem_minmax(0,1fr)]">
           {days.length > 0 ? (
@@ -44,7 +44,7 @@ const ManualSection = () => {
               description={withoutHashtags(deeds[date]?.text)}
             />
           ) : (
-            <article className="glass-card-gold flex flex-col p-6 lg:order-2 lg:p-8">
+            <article data-reveal className="glass-card-gold flex flex-col p-6 lg:order-2 lg:p-8">
               <h3 className="mb-4 text-center text-2xl uppercase">{t("manual.deedTitle")}</h3>
               <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground">
                 {isLoading ? (
@@ -66,7 +66,7 @@ const ManualSection = () => {
           <DeedChat date={date} />
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+        <div data-reveal className="mt-10 flex flex-col items-center gap-4 text-center">
           <p className="max-w-2xl text-muted-foreground">{t("manual.preorderMessage")}</p>
           <a
             href="https://corruptedpigs.com"

@@ -45,11 +45,11 @@ const BurnSection = () => {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4">
-        <h2 className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("burn.title")}</h2>
+        <h2 data-reveal className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("burn.title")}</h2>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className="space-y-6">
-            <div className="glass-card grid gap-6 p-8 sm:grid-cols-[1fr_7rem] sm:items-center">
+            <div data-reveal className="glass-card grid gap-6 p-8 sm:grid-cols-[1fr_7rem] sm:items-center">
               <div>
                 <h3 className="text-2xl uppercase">{t("burn.leftTitle")}</h3>
                 <p className="mt-4 text-sm text-muted-foreground">{t("burn.leftText")}</p>
@@ -65,7 +65,7 @@ const BurnSection = () => {
               />
             </div>
 
-            <div className="glass-card p-8">
+            <div data-reveal className="glass-card p-8">
               <h4 className="flex items-center gap-2 font-display text-xl uppercase">
                 <Flame className="size-5 text-primary" /> {t("burn.simTitle")}
               </h4>
@@ -121,19 +121,20 @@ const BurnSection = () => {
             </div>
           </div>
 
-          <div className="glass-card p-8">
+          <div data-reveal className="glass-card p-8">
             <h3 className="text-2xl uppercase">{t("burn.tokenTitle")}</h3>
             <p className="mt-3 text-sm text-muted-foreground">{t("burn.tokenText")}</p>
 
             <ul className="mt-8 space-y-5">
-              {(Array.isArray(tokenItems) ? tokenItems : []).map((item) => (
-                <li key={item.label}>
+              {(Array.isArray(tokenItems) ? tokenItems : []).map((item, i) => (
+                <li key={item.label} data-reveal style={{ "--delay": `${i * 0.12}s` }}>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="font-semibold">{item.label}</span>
-                    <span className="font-display text-xl text-accent">{item.value}%</span>
+                    <span className="font-display text-xl text-accent"><span data-count>{item.value}</span>%</span>
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                     <div
+                      data-fill
                       className="h-full rounded-full"
                       style={{ width: `${item.value}%`, backgroundImage: "var(--gradient-heat)" }}
                     />

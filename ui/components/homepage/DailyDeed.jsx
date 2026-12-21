@@ -154,7 +154,7 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
   };
 
   return (
-    <article className="glass-card-gold flex flex-col overflow-hidden p-6 lg:order-2 lg:p-8">
+    <article data-reveal className="glass-card-gold flex flex-col overflow-hidden p-6 lg:order-2 lg:p-8">
       <h3 className="mb-4 text-center text-2xl uppercase">{t("manual.deedTitle")}</h3>
 
       <div ref={picker} className="relative flex items-center justify-between gap-2">

@@ -36,7 +36,7 @@ const TomorrowDeed = () => {
   };
 
   return (
-    <aside className="glass-card-gold flex flex-col p-6 lg:order-3">
+    <aside data-reveal className="glass-card-gold flex flex-col p-6 lg:order-3">
       {/* Placeholder tips, the same every day until each deed has its own. */}
       <h3 className="text-center text-2xl uppercase">{t("manual.tipsTitle")}</h3>
       <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-muted-foreground">

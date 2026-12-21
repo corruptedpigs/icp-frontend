@@ -19,15 +19,15 @@ const PioneersSection = () => {
         <p className="font-heading text-xs uppercase tracking-widest text-primary">
           {t("pioneers.chips")}
         </p>
-        <h2 className="mt-3 text-3xl uppercase sm:text-4xl lg:text-5xl">{t("pioneers.title")}</h2>
+        <h2 data-reveal className="mt-3 text-3xl uppercase sm:text-4xl lg:text-5xl">{t("pioneers.title")}</h2>
         <p className="mt-3 font-display text-2xl uppercase tracking-wider text-accent text-glow-gold">
           {t("pioneers.tagline")}
         </p>
         <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">{t("pioneers.subtitle")}</p>
 
         <div className="mt-10 grid gap-4 text-left sm:grid-cols-3">
-          {steps.map((step) => (
-            <div key={step} className="glass-card p-6">
+          {steps.map((step, i) => (
+            <div key={step} data-reveal style={{ "--delay": `${i * 0.12}s` }} className="glass-card p-6">
               <p className="font-heading text-sm uppercase tracking-wider text-primary">
                 {t(`pioneers.${step}Title`)}
               </p>
@@ -37,7 +37,7 @@ const PioneersSection = () => {
         </div>
 
         {BREVO_FORM_URL && (
-          <div className="glass-card mx-auto mt-10 max-w-xl overflow-hidden p-2">
+          <div data-reveal className="glass-card mx-auto mt-10 max-w-xl overflow-hidden p-2">
             <iframe
               src={BREVO_FORM_URL}
               title={t("pioneers.formTitle")}

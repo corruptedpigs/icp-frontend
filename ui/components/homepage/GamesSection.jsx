@@ -40,18 +40,20 @@ const GamesSection = () => {
       />
       <div className="relative mx-auto max-w-7xl px-4">
         <CardCarousel />
-        <h2 className="max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
+        <h2 data-reveal className="max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
           {t("games.title")}
         </h2>
-        <div className="mt-8 grid max-w-4xl gap-4 text-muted-foreground md:grid-cols-2">
+        <div data-reveal className="mt-8 grid max-w-4xl gap-4 text-muted-foreground md:grid-cols-2">
           <p>{t("games.intro")}</p>
           <p>{t("games.intro2")}</p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {games.map((g) => (
+          {games.map((g, i) => (
             <article
               key={g.title}
+              data-reveal
+              style={{ "--delay": `${i * 0.12}s` }}
               className="glass-card group grid gap-6 p-6 sm:grid-cols-[10rem_1fr]"
             >
               <div className="relative w-full aspect-square overflow-hidden rounded-xl border border-accent/25">

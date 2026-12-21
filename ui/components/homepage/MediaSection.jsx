@@ -88,10 +88,10 @@ const MediaSection = () => {
   return (
     <section id="media" onPlayCapture={pauseRest} className="border-t border-border/60 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4">
-        <h2 className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("media.title")}</h2>
+        <h2 data-reveal className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("media.title")}</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">{t("media.subtitle")}</p>
 
-        <article className="glass-card mt-12 p-8">
+        <article data-reveal className="glass-card mt-12 p-8">
           <h3 className="flex items-center gap-2 font-display text-xl uppercase">
             <Play className="size-5 text-accent" /> {t("media.guerrillaTitle")}
           </h3>
@@ -134,7 +134,7 @@ const MediaSection = () => {
         </dialog>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <article className="glass-card p-8">
+          <article data-reveal className="glass-card p-8">
             <h3 className="flex items-center gap-2 font-display text-xl uppercase">
               <Radio className="size-5 text-accent" /> {t("media.spacesTitle")}
             </h3>
@@ -144,7 +144,7 @@ const MediaSection = () => {
             </div>
           </article>
 
-          <article className="glass-card p-8">
+          <article data-reveal style={{ "--delay": `${1 * 0.12}s` }} className="glass-card p-8">
             <h3 className="flex items-center gap-2 font-display text-xl uppercase">
               <Mic className="size-5 text-accent" /> {t("media.journalismTitle")}
             </h3>
