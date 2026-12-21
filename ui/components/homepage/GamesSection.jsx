@@ -2,6 +2,7 @@
 
 import { ExternalLink, Swords, Search } from "lucide-react";
 import Image from "next/image";
+import CardCarousel from "./CardCarousel";
 import { useTranslations } from "../../../app/components/LanguageContext";
 
 const GamesSection = () => {
@@ -30,20 +31,29 @@ const GamesSection = () => {
   ];
 
   return (
-    <section id="jogos" className="border-t border-border/60 py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4">
-        <h2 className="max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
+    <section id="jogos" className="relative border-t border-border/60 pb-40 pt-6 lg:pb-64 lg:pt-10">
+      {/* Anchored to the bottom; its top edge fades out before the carousel. */}
+      <div
+        className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat [mask-image:linear-gradient(180deg,transparent_25%,black_65%)]"
+        style={{ backgroundImage: "url(/games-trail.webp)" }}
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4">
+        <CardCarousel />
+        <h2 data-reveal className="max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
           {t("games.title")}
         </h2>
-        <div className="mt-8 grid max-w-4xl gap-4 text-muted-foreground md:grid-cols-2">
+        <div data-reveal className="mt-8 grid max-w-4xl gap-4 text-muted-foreground md:grid-cols-2">
           <p>{t("games.intro")}</p>
           <p>{t("games.intro2")}</p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {games.map((g) => (
+          {games.map((g, i) => (
             <article
               key={g.title}
+              data-reveal
+              style={{ "--delay": `${i * 0.12}s` }}
               className="glass-card group grid gap-6 p-6 sm:grid-cols-[10rem_1fr]"
             >
               <div className="relative w-full aspect-square overflow-hidden rounded-xl border border-accent/25">
@@ -74,27 +84,6 @@ const GamesSection = () => {
           ))}
         </div>
 
-        <div
-          className="glass-card-gold mt-14 p-8 lg:p-12"
-          style={{ boxShadow: "var(--shadow-gold)" }}
-        >
-          <h3 className="text-2xl uppercase sm:text-3xl">{t("games.moreTitle")}</h3>
-          <p className="mt-4 max-w-3xl text-muted-foreground">{t("games.moreText")}</p>
-          <div className="mt-6 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)]">
-            <blockquote className="border-l-2 border-accent pl-5 font-display text-xl uppercase leading-snug sm:text-2xl">
-              {t("games.moreQuote")}
-            </blockquote>
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl border border-accent/25">
-              <Image
-                src="/pigres-demoniacos.png"
-                alt="Corrupted Pigs surrounded by flaming boars"
-                fill
-                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:-translate-y-1"
-                sizes="(max-width: 768px) 100vw, 28rem"
-              />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

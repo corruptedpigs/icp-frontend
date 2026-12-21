@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "../../../app/components/LanguageContext";
+import LogoFlames from "./LogoFlames";
 
-export function RotatingBadge({ size = 64, float = false }) {
+export function RotatingBadge({ size = 64, float = false, flames = false }) {
   const { t, ready } = useTranslations();
   if (!ready) return null;
 
@@ -26,6 +27,7 @@ export function RotatingBadge({ size = 64, float = false }) {
           <textPath href="#cpigs-badge-path">{t("badge")}</textPath>
         </text>
       </svg>
+      {flames && <LogoFlames />}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <img
           src="/logo.png"
@@ -34,6 +36,7 @@ export function RotatingBadge({ size = 64, float = false }) {
           style={{ filter: "drop-shadow(0 0 18px rgba(255,51,187,0.55))" }}
         />
       </div>
+      {flames && <LogoFlames className="opacity-40" />}
     </div>
   );
 }

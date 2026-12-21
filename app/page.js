@@ -11,6 +11,7 @@ import MediaSection from "../ui/components/homepage/MediaSection"
 import EnterSection from "../ui/components/homepage/EnterSection"
 import NewNavbar from "../ui/components/homepage/NewNavbar"
 import NewFooter from "../ui/components/homepage/NewFooter"
+import ScrollMotion from "../ui/components/homepage/ScrollMotion"
 
 import styles from "../styles/Home.module.css"
 
@@ -19,6 +20,7 @@ function HomePage() {
   return (
     <div className={styles.container}>
       <main className={styles.main}>
+        <ScrollMotion />
         <NewNavbar />
         <HeroSection />
         <GamesSection />

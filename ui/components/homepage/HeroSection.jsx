@@ -12,24 +12,24 @@ const HeroSection = () => {
     <section id="topo" className="relative overflow-hidden pt-20">
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/hero-bg.jpg)" }}
+        style={{ backgroundImage: "url(/hero-fire.webp)" }}
         aria-hidden="true"
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(10,8,18,0.55), rgba(13,11,20,0.78) 55%, #0d0b14)",
+            "linear-gradient(90deg, rgba(13,11,20,0.82) 25%, rgba(13,11,20,0.35) 60%, rgba(13,11,20,0.15)), linear-gradient(180deg, rgba(13,11,20,0.2) 75%, #0d0b14)",
         }}
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-16 lg:pt-10">
         <div className="rise">
           <p className="mb-5 inline-block rounded-full border border-accent/50 bg-white/[0.04] px-4 py-1 font-heading text-[0.7rem] uppercase tracking-[0.25em] text-accent backdrop-blur-md">
             {t("hero.kicker")}
           </p>
-          <h1 className="text-balance text-4xl leading-[1.05] tracking-wide sm:text-5xl lg:text-6xl">
+          <h1 className="text-balance text-4xl leading-[1.05] tracking-wide sm:text-5xl">
             <span className="text-glow-pink text-primary">CPigs</span>{" "}
             <span className="text-foreground">{t("hero.headline").replace(/^CPigs\s*/, "")}</span>
           </h1>
@@ -38,14 +38,14 @@ const HeroSection = () => {
           </p>
           <a
             href="#jogos"
-            className="mt-10 inline-flex items-center gap-2 font-heading text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+            className="mt-8 inline-flex items-center gap-2 font-heading text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
           >
             <ArrowDown className="size-4" /> {t("hero.scroll")}
           </a>
         </div>
 
         <div className="flex justify-center">
-          <RotatingBadge size={320} float />
+          <RotatingBadge size="min(460px, calc(100vw - 2rem))" flames />
         </div>
       </div>
     </section>

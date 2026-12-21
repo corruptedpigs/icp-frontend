@@ -113,3 +113,16 @@ export async function fetchCharities({ signal } = {}) {
   if (!Array.isArray(data?.charities)) throw new Error(failure);
   return data;
 }
+
+/**
+ * GET /api/v1/good_deeds?lang=pt|en → { good_deeds: [{ date, text, post_url, image_url }] }.
+ * Public. Published deeds dated today or earlier (Europe/Lisbon), oldest first.
+ */
+export async function fetchGoodDeeds(lang, { signal } = {}) {
+  const failure = "Could not load the good deeds.";
+  const res = await fetchGameApi(`/api/v1/good_deeds?lang=${encodeURIComponent(lang)}`, { signal }, failure);
+  if (!res.ok) throw new Error(failure);
+  const data = await readJson(res, failure);
+  if (!Array.isArray(data?.good_deeds)) throw new Error(failure);
+  return data;
+}
