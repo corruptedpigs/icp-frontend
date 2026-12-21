@@ -28,7 +28,7 @@ const Episode = ({ title, date, seconds, url, audio }) => {
     setTime(value);
   };
 
-  // Same shape as the video beside it: a 16:9 picture, then the title.
+  // A 16:9 picture, then the title.
   return (
     <div>
       <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-black">
