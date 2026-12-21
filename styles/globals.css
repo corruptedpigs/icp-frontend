@@ -93,6 +93,10 @@ h1, h2, h3 {
     background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(270 45% 10%) 50%, hsl(var(--background)) 100%);
   }
 
+  .grain {
+    position: relative;
+  }
+
   .grain::after {
     content: "";
     position: absolute;

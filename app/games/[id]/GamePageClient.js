@@ -19,8 +19,8 @@ function NotEnoughNFTs({ count }) {
       <div className="flex flex-col items-center gap-4 text-center">
         <p className="text-lg font-semibold">
           {count === 0
-            ? "You don't have any NFTs in your wallet."
-            : `You only have ${count} NFT${count === 1 ? '' : 's'} — you need at least ${MIN_NFTS_REQUIRED} to play.`}
+            ? "You don't have any NFTs in your wallet"
+            : `You only have ${count} NFT${count === 1 ? '' : 's'} — you need at least ${MIN_NFTS_REQUIRED} to play`}
         </p>
         <a href={ACQUIRE_NFTS_URL} className="btn btn-primary">
           Acquire NFTs

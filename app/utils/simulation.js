@@ -7,7 +7,7 @@
 const STORAGE_KEY = 'simulation-mode';
 
 export const SIMULATION_DISABLED_MESSAGE =
-  'Simulation is not available on this server. Test mode was turned off.';
+  'Simulation is not available on this server. Test mode was turned off';
 
 const listeners = new Set();
 let lastError = null;
@@ -30,7 +30,7 @@ export function setSimulation(on, error = null) {
     else window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Storage blocked: the mode cannot persist, so never claim it is on.
-    lastError = on ? 'Could not enable test mode (browser storage unavailable).' : error;
+    lastError = on ? 'Could not enable test mode (browser storage unavailable)' : error;
   }
   if (changed || error) listeners.forEach((fn) => fn());
 }

@@ -425,7 +425,7 @@ function LockedState() {
       <h1 className="font-display text-4xl text-white text-glow-pink mb-3">ACCESS RESTRICTED</h1>
       <p className="text-purple-300/60 font-heading text-sm leading-relaxed mb-6">
         The Mint page is currently in testing mode.<br />
-        If you have an access link, please use it to unlock this page.
+        If you have an access link, please use it to unlock this page
       </p>
       <div className="rounded-xl bg-black/40 border border-pink-500/20 px-4 py-3 text-xs text-purple-400/50 font-mono">
         <span className="text-pink-400/70">Talk to an Administrator to unlock access</span>
@@ -469,7 +469,7 @@ function SuccessState({ nfts, onReset, preMintTotal, nftContractAddress }) {
       <div className="animate-float mb-4 text-7xl">🎉</div>
       <h2 className="font-display text-4xl text-white text-glow-pink mb-3">Minted!</h2>
       <p className="text-purple-300/60 font-heading text-sm mb-8">
-        Your new NFTs have arrived.
+        Your new NFTs have arrived
       </p>
 
       {nfts.length > 0 && (

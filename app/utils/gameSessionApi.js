@@ -9,8 +9,8 @@ const authHeaders = (token) => ({ 'Content-Type': 'application/json', Authorizat
 /** GET /api/v1/game_sessions/:id → session JSON (status, opponent_cards, result, deadlines). */
 export async function fetchGameSession(sessionId, token, { signal } = {}) {
   const res = await fetchGameApi(`/api/v1/game_sessions/${sessionId}`, { headers: authHeaders(token), signal });
-  if (!res.ok) throw new Error('Could not load the game.');
-  return readJson(res, 'Could not load the game.');
+  if (!res.ok) throw new Error('Could not load the game');
+  return readJson(res, 'Could not load the game');
 }
 
 /** POST /api/v1/game_sessions/:id/moves. Resolves to the response body. */
@@ -21,14 +21,14 @@ export async function submitMove(sessionId, token, moveType, payload) {
     body: JSON.stringify({ move_type: moveType, payload }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data?.error || 'Your move was rejected.');
+  if (!res.ok) throw new Error(data?.error || 'Your move was rejected');
   return data;
 }
 
 /** `select_cards`: 3 cards face down; the array order is the layout the opponent picks from. */
 export const submitSquad = (sessionId, token, cards) => {
   if (cards.some((c) => c.tokenId === null || c.tokenId === undefined)) {
-    return Promise.reject(new Error('A selected card has no token id.'));
+    return Promise.reject(new Error('A selected card has no token id'));
   }
   return submitMove(sessionId, token, 'select_cards', { cards: cards.map((c) => ({ token_id: String(c.tokenId) })) });
 };

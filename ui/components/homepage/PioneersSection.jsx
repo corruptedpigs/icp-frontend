@@ -14,7 +14,7 @@ const PioneersSection = () => {
   if (!ready) return null;
 
   return (
-    <section id="pioneiros" className="grain border-t border-border/60 py-20 lg:py-28">
+    <section id="pioneiros" className="border-t border-border/60 py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-4 text-center">
         <p className="font-heading text-xs uppercase tracking-widest text-primary">
           {t("pioneers.chips")}

@@ -253,7 +253,7 @@ export default function SwapWidget() {
         {/* Disclaimer */}
         <p className="mt-4 text-center text-[11px] text-purple-400/40 font-heading leading-relaxed">
           Swapping opens the selected DEX in a new tab with tokens pre-filled.
-          Always verify contract addresses before trading.
+          Always verify contract addresses before trading
         </p>
 
         {/* Bottom glow line */}

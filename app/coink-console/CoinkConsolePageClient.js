@@ -19,7 +19,7 @@ const RPC_URL = GAME_API_URL ? `${GAME_API_URL}/api/v1/rpc/polygon` : 'https://p
 
 const button = 'btn btn-sm btn-outline border-pink-500/50 text-pink-300 hover:bg-pink-500 hover:border-pink-500';
 const input = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground disabled:opacity-50';
-const errorText = (error) => error.reason || error.shortMessage || error.message || 'Operation failed.';
+const errorText = (error) => error.reason || error.shortMessage || error.message || 'Operation failed';
 // ethers only retries HTTP 429 internally (fast randomized backoff); 401/403 and
 // network errors are never retried, so failed reads are re-run at the app level.
 export const READ_RETRY_MS = 30_000;
@@ -41,7 +41,7 @@ export default function CoinkConsolePageClient() {
         {unlocked === null ? <p role="status">Loading…</p> : !unlocked ? (
           <section className="glass-card p-6">
             <h2 className="mb-3 text-xl">Access restricted</h2>
-            <p className="text-muted-foreground">This console is in team testing. Ask an administrator for the access link.</p>
+            <p className="text-muted-foreground">This console is in team testing. Ask an administrator for the access link</p>
           </section>
         ) : <Console />}
       </main>
@@ -77,7 +77,7 @@ function Console() {
   const { simulation } = useSimulation();
   useEffect(() => {
     // Test mode: the backend blocks the RPC proxy, so do not call it at all.
-    if (simulation) { setResources(null); setSnapshot(null); setReadError('Chain reads are disabled in test mode.'); return undefined; }
+    if (simulation) { setResources(null); setSnapshot(null); setReadError('Chain reads are disabled in test mode'); return undefined; }
     setReadError('');
     const reader = new JsonRpcProvider(RPC_URL, POLYGON_CHAIN_ID);
     setResources({ reader, contract: new Contract(COINK_ADDRESS, ABI, reader) });
@@ -100,7 +100,7 @@ function Console() {
         sdk = new SafeAppsSDK({ allowedDomains: [/^https:\/\/app\.safe\.global$/] });
         const info = await Promise.race([
           sdk.safe.getInfo(),
-          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Safe connection timed out. Open this page as a custom app at app.safe.global.')), 5000); }),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Safe connection timed out. Open this page as a custom app at app.safe.global')), 5000); }),
         ]);
         if (active) setConnection({ checking: false, safe: { sdk, info }, embedded: true, error: '' });
       } catch (error) {
@@ -156,27 +156,27 @@ function Console() {
     try {
       const data = buildData();
       if (onlyData) {
-        setOutput({ text: `Safe → New transaction → Transaction Builder → Custom data\nNetwork: Polygon (137)\nTo: ${COINK_ADDRESS}\nValue: 0\nData: ${data}\n\nCalldata only: not simulated or submitted. Verify all details in Safe before signing.` });
+        setOutput({ text: `Safe → New transaction → Transaction Builder → Custom data\nNetwork: Polygon (137)\nTo: ${COINK_ADDRESS}\nValue: 0\nData: ${data}\n\nCalldata only: not simulated or submitted. Verify all details in Safe before signing` });
         return;
       }
-      if (!canSend(role)) throw new Error('Connect an authorized wallet or Polygon Safe first.');
+      if (!canSend(role)) throw new Error('Connect an authorized wallet or Polygon Safe first');
       const decoded = contractInterface.parseTransaction({ data });
       const definition = FUNCTIONS.find((fn) => fn.name === decoded.name);
       const details = definition.inputs.map(([key, type], index) => `${key}: ${type === 'token' ? `${formatAmount(decoded.args[index])} ${COINK_SYMBOL}` : decoded.args[index].toString()}`).join('\n');
       confirming.current = true;
       let confirmed;
-      try { confirmed = await confirmInPage(`${danger ? 'DANGER — potentially irreversible operation.\n' : ''}${name}\n${decoded.name}\n${details}\nContract: ${COINK_ADDRESS}\nFrom: ${account}\nNetwork: Polygon (137)\nValue: 0\nCalldata: ${data}\n\nVerify these details before continuing.`); } finally { confirming.current = false; }
+      try { confirmed = await confirmInPage(`${danger ? 'DANGER — potentially irreversible operation.\n' : ''}${name}\n${decoded.name}\n${details}\nContract: ${COINK_ADDRESS}\nFrom: ${account}\nNetwork: Polygon (137)\nValue: 0\nCalldata: ${data}\n\nVerify these details before continuing`); } finally { confirming.current = false; }
       if (!confirmed) return;
       sending.current = true;
       setBusy(true);
       setOutput({ text: 'Simulating transaction…' });
       const result = await submitTransaction({ ...resources, safe, provider: wallet.provider, account, role, data });
       if (result.safeTxHash) {
-        setOutput({ text: `Proposed to Safe: ${result.safeTxHash}\nOther signers must confirm and execute in Safe. Funds have not moved yet.` });
+        setOutput({ text: `Proposed to Safe: ${result.safeTxHash}\nOther signers must confirm and execute in Safe. Funds have not moved yet` });
       } else {
         setOutput({ text: `Submitted: ${result.tx.hash}\nWaiting for confirmation…`, hash: result.tx.hash });
         const receipt = await result.tx.wait();
-        if (receipt.status !== 1) throw new Error('Transaction reverted.');
+        if (receipt.status !== 1) throw new Error('Transaction reverted');
         setOutput({ text: `Confirmed: ${result.tx.hash}`, hash: result.tx.hash });
         await refresh();
       }
@@ -188,19 +188,19 @@ function Console() {
     <div className="space-y-6">
       <section className="glass-card p-5 space-y-4">
         <h2 className="text-xl">Connection</h2>
-        <p className="text-sm text-muted-foreground">Internal testing UI, not authentication. Contract permissions and Safe signatures authorize operations. Safe signers must use the Safe App, not send from their individual wallets.</p>
+        <p className="text-sm text-muted-foreground">Internal testing UI, not authentication. Contract permissions and Safe signatures authorize operations. Safe signers must use the Safe App, not send from their individual wallets</p>
         <a href={`${POLYGON_EXPLORER_URL}address/${COINK_ADDRESS}`} target="_blank" rel="noopener noreferrer" className="block break-all font-mono text-sm text-pink-300">{COINK_SYMBOL}: {COINK_ADDRESS}</a>
         <p className="break-all text-xs text-muted-foreground">Read RPC: {RPC_URL}</p>
-        <p role="status" className="break-all text-sm">{connection.checking ? 'Checking Safe connection…' : safe ? `Safe: ${account} · Chain ${chainId} · ${safe.info.threshold}/${safe.info.owners.length} signatures` : connection.error || (account ? `Browser wallet: ${account}` : 'Read-only. Connect a wallet or open as a custom Safe App. Calldata generation does not require a wallet.')}</p>
-        {account && chainId !== POLYGON_CHAIN_ID && <p role="alert" className="text-amber-300">Wrong network. Use Polygon Mainnet (137), not Amoy.</p>}
+        <p role="status" className="break-all text-sm">{connection.checking ? 'Checking Safe connection…' : safe ? `Safe: ${account} · Chain ${chainId} · ${safe.info.threshold}/${safe.info.owners.length} signatures` : connection.error || (account ? `Browser wallet: ${account}` : 'Read-only. Connect a wallet or open as a custom Safe App. Calldata generation does not require a wallet')}</p>
+        {account && chainId !== POLYGON_CHAIN_ID && <p role="alert" className="text-amber-300">Wrong network. Use Polygon Mainnet (137), not Amoy</p>}
         <div className="flex flex-wrap gap-3">
-          {!connection.embedded && !account && <button className={button} disabled={wallet.isConnecting} onClick={async () => { if (!await wallet.connectWallet()) setOutput({ error: true, text: 'Could not connect. Check that a browser wallet is installed and approve the connection.' }); }}>Connect wallet</button>}
+          {!connection.embedded && !account && <button className={button} disabled={wallet.isConnecting} onClick={async () => { if (!await wallet.connectWallet()) setOutput({ error: true, text: 'Could not connect. Check that a browser wallet is installed and approve the connection' }); }}>Connect wallet</button>}
           {!connection.embedded && account && chainId !== POLYGON_CHAIN_ID && <button className={button} onClick={wallet.switchToPolygon}>Switch to Polygon</button>}
           <button className={button} disabled={loading || busy} onClick={refresh}>{loading ? 'Loading…' : 'Refresh on-chain data'}</button>
           <a className={button} href="https://app.safe.global" target="_blank" rel="noopener noreferrer">Open Safe</a>
         </div>
         {Object.entries(roles).map(([role, address]) => <p key={role} className="break-all text-xs"><span className={sameAddress(account, address) ? 'text-green-300' : 'text-muted-foreground'}>{ROLE_LABELS[role]}: </span><span className="font-mono">{address}</span>{sameAddress(account, address) ? ' (connected)' : ''}</p>)}
-        {account && snapshot && !hasRole(account, roles, 'ubq') && <p className="text-sm text-amber-300">This account is not UBQ. Reserve withdrawals are disabled; you can prepare calldata for the treasury Safe.</p>}
+        {account && snapshot && !hasRole(account, roles, 'ubq') && <p className="text-sm text-amber-300">This account is not UBQ. Reserve withdrawals are disabled; you can prepare calldata for the treasury Safe</p>}
         {readError && <p role="alert" className="text-red-300">{simulation ? readError : `Could not read contract: ${readError} (retrying every ${READ_RETRY_MS / 1000} s)`}</p>}
       </section>
 
@@ -225,7 +225,7 @@ function Console() {
             <label className="space-y-2 text-sm">Amount ({COINK_SYMBOL})<input className={input} value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" placeholder="0.0" /></label>
             <button className={`${button} self-end`} disabled={!selected} onClick={() => setAmount(formatAmount(selected.id === FUND ? fundAvailable : selected.amount))}>Max</button>
           </div>
-          {selectedId === String(FUND) && <p className="text-sm text-amber-300">Reserve Fund always pays UBQ. The recipient cannot be changed.</p>}
+          {selectedId === String(FUND) && <p className="text-sm text-amber-300">Reserve Fund always pays UBQ. The recipient cannot be changed</p>}
           <div className="flex flex-wrap gap-3">
             <button className={button} disabled={busy || !selected || !canSend('ubq')} onClick={() => run('Reserve withdrawal', 'ubq', () => buildWithdrawal(snapshot.reserves, fundAvailable, selectedId, recipient, amount), false)}>{safe ? 'Propose withdrawal' : 'Send withdrawal'}</button>
             <button className={button} disabled={busy || loading || !selected} onClick={() => run('Reserve withdrawal', 'ubq', () => buildWithdrawal(snapshot.reserves, fundAvailable, selectedId, recipient, amount), true)}>Calldata only</button>
@@ -234,7 +234,7 @@ function Console() {
       </> : <>
         <section className="glass-card p-5">
           <h2 className="mb-4 text-xl">Write functions</h2>
-          <p className="mb-4 text-sm text-amber-300">Advanced operations. Review recipient, amounts and encoded data before signing. Dangerous operations may permanently remove funds or permissions.</p>
+          <p className="mb-4 text-sm text-amber-300">Advanced operations. Review recipient, amounts and encoded data before signing. Dangerous operations may permanently remove funds or permissions</p>
           {FUNCTIONS.map((fn) => <FunctionForm key={fn.name} fn={fn} disabled={busy} allowed={canSend(fn.role)} safe={Boolean(safe)} onRun={run} />)}
         </section>
         <section className="glass-card p-5 space-y-3"><h2 className="text-xl">Quick reads</h2>{READS.map(([name, label]) => <p key={name} className="text-sm">{label}: <span className="font-mono">{snapshot ? formatAmount(snapshot.values[name], name === 'POLbalance' ? 18 : undefined) : '—'}</span></p>)}</section>

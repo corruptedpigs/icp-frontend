@@ -120,7 +120,7 @@ test('final banner: outcome, rounds won and card count', () => {
   render(<StrengthResult result={result} account="0xaa" finalCount={4} onPlayAgain={() => {}} />);
   expect(screen.getByText('YOU WIN')).toBeInTheDocument();
   expect(screen.getByText('Rounds won: you 2 – 1 opponent')).toBeInTheDocument();
-  expect(screen.getByText('You finish with 4 cards.')).toBeInTheDocument();
+  expect(screen.getByText('You finish with 4 cards')).toBeInTheDocument();
 });
 
 test('timer uses the per-round server deadline, defaulting to 60s', () => {
@@ -150,5 +150,5 @@ test('single-round API: the result alone reveals the card, claims it and updates
   render(<StrengthBoard state={state} result={result} account={ME} nfts={[]} finished onPick={jest.fn()} />);
   expect(screen.getByText('FINAL BOARD')).toBeInTheDocument();
   expect(document.querySelectorAll('[data-state="won"]')).toHaveLength(2);
-  expect(screen.getByText('You won and claimed card #9.')).toBeInTheDocument();
+  expect(screen.getByText('You won and claimed card #9')).toBeInTheDocument();
 });

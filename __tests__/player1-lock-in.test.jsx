@@ -39,7 +39,7 @@ test('clicking lock in shows the locked state and freezes the selection', () => 
   fireEvent.click(lockButton());
 
   expect(screen.getByText('SELECTION LOCKED')).toBeInTheDocument();
-  expect(screen.getByText('Your squad is locked in.')).toBeInTheDocument();
+  expect(screen.getByText('Your squad is locked in')).toBeInTheDocument();
   expect(lockButton()).toBeDisabled();
   expect(screen.queryByText(/Waiting for an opponent/)).not.toBeInTheDocument();
 

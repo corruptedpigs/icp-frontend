@@ -19,8 +19,16 @@ const EnterSection = () => {
   if (!ready) return null;
 
   return (
-    <section id="entrar" className="grain border-t border-border/60 py-20 lg:py-28">
-      <div className="mx-auto max-w-5xl px-4 text-center">
+    <section id="entrar" className="relative border-t border-border/60 py-20 lg:py-28">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 55% 70% at center, rgba(13,11,20,0.75), rgba(13,11,20,0.2)), url(/enter-bg.webp)",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-5xl px-4 text-center">
         <h2 className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("enter.title")}</h2>
         <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">{t("enter.guide")}</p>
 

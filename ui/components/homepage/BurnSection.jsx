@@ -31,8 +31,20 @@ const BurnSection = () => {
   };
 
   return (
-    <section id="burn" className="grain border-t border-border/60 py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4">
+    <section id="burn" className="relative border-t border-border/60 pb-40 pt-20 lg:pb-72 lg:pt-28">
+      {/* Anchored to the bottom at its own shape, so the coins show below the cards. */}
+      <div
+        className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat"
+        style={{ backgroundImage: "url(/burn-bg.webp)" }}
+        aria-hidden="true"
+      />
+      {/* Fades the image's top edge into the page. */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, #0d0b14 25%, rgba(13,11,20,0.35) 55%, rgba(13,11,20,0.05))" }}
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4">
         <h2 className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("burn.title")}</h2>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">

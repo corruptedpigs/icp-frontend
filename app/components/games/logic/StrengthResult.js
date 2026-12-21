@@ -9,15 +9,15 @@ export function outcomeFor(result, account) {
 }
 
 const COPY = {
-  win: ['YOU WIN', 'You won more rounds.', 'text-green-300'],
-  lose: ['YOU LOSE', 'Your opponent won more rounds.', 'text-red-300'],
-  draw: ['DRAW', 'Equal rounds won. No cards change hands.', 'text-yellow-300'],
+  win: ['YOU WIN', 'You won more rounds', 'text-green-300'],
+  lose: ['YOU LOSE', 'Your opponent won more rounds', 'text-red-300'],
+  draw: ['DRAW', 'Equal rounds won. No cards change hands', 'text-yellow-300'],
 };
 
 const SINGLE_COPY = {
-  win: ['YOU WIN', 'Your picked card had the higher Burn Power.', 'text-green-300'],
-  lose: ['YOU LOSE', 'Your opponent\'s picked card had the higher Burn Power.', 'text-red-300'],
-  draw: ['DRAW', 'Equal Burn Power. No cards change hands.', 'text-yellow-300'],
+  win: ['YOU WIN', 'Your picked card had the higher Burn Power', 'text-green-300'],
+  lose: ['YOU LOSE', 'Your opponent\'s picked card had the higher Burn Power', 'text-red-300'],
+  draw: ['DRAW', 'Equal Burn Power. No cards change hands', 'text-yellow-300'],
 };
 
 /** Final banner shown above the board once `game_resolved` arrived. */
@@ -36,7 +36,7 @@ export default function StrengthResult({ result, chain, account, finalCount, sin
         {!singleRound && mine !== undefined && theirs !== undefined && (
           <p className="text-xs text-gray-300">Rounds won: you {mine} – {theirs} opponent</p>
         )}
-        {finalCount !== undefined && <p className="text-xs text-gray-300">You finish with {finalCount} card{finalCount === 1 ? '' : 's'}.</p>}
+        {finalCount !== undefined && <p className="text-xs text-gray-300">You finish with {finalCount} card{finalCount === 1 ? '' : 's'}</p>}
         {outcome !== 'draw' && status && <p className="text-[10px] text-gray-400">On-chain status: {status}</p>}
       </div>
       <button type="button" className="btn btn-outline btn-warning" onClick={onPlayAgain}>BACK TO GAMES</button>

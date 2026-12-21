@@ -57,10 +57,10 @@ function MyCard({ card, nfts, ping }) {
 
 // Round prefix only when the game has several rounds.
 const ROUND_TEXT = {
-  won: (r, p) => `${p}You won and claimed card #${r.claimed_token_id}.`,
-  lost: (r, p) => `${p}You lost card #${r.claimed_token_id}.`,
-  draw: (r, p) => `${p}Equal Burn Power — no card changes hands.`,
-  forfeit: (r, p) => `${p}Forfeited — no card changes hands.`,
+  won: (r, p) => `${p}You won and claimed card #${r.claimed_token_id}`,
+  lost: (r, p) => `${p}You lost card #${r.claimed_token_id}`,
+  draw: (r, p) => `${p}Equal Burn Power — no card changes hands`,
+  forfeit: (r, p) => `${p}Forfeited — no card changes hands`,
 };
 
 /**
@@ -86,7 +86,7 @@ export default function StrengthBoard({ state, result, pendingPick, account, nft
       await onPick(selection);
       setChoice(null);
     } catch (e) {
-      setError(e?.message || 'Could not send your pick.');
+      setError(e?.message || 'Could not send your pick');
     } finally {
       setSubmitting(false);
     }

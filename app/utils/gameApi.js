@@ -5,7 +5,7 @@ import { isSimulation, setSimulation, SIMULATION_DISABLED_MESSAGE } from "./simu
 
 export const GAME_API_BASE = process.env.NEXT_PUBLIC_GAME_API_URL || "http://localhost:3000";
 
-const DEFAULT_UNAVAILABLE = "The game service is unavailable. Please try again later.";
+const DEFAULT_UNAVAILABLE = "The game service is unavailable. Please try again later";
 
 /** Thrown when the backend refuses simulation; test mode has been turned off. */
 export class SimulationRejectedError extends Error {
@@ -74,7 +74,7 @@ export async function readJson(response, fallbackMessage) {
  * Resolves to `{ wallet, collection, cards: [...] }`.
  */
 export async function fetchPlayerCards(address, messages = {}, { signal } = {}) {
-  const failure = messages.failure || "Could not load your cards.";
+  const failure = messages.failure || "Could not load your cards";
   const res = await fetchGameApi(
     `/api/v1/players/${encodeURIComponent(String(address).toLowerCase())}/cards`,
     { signal },
@@ -89,7 +89,7 @@ export async function fetchPlayerCards(address, messages = {}, { signal } = {}) 
 
 /** Simulation only: POST /api/v1/auth/simulate { wallet } → bearer token (no SIWE). */
 export async function fetchSimulatedToken(address, messages = {}) {
-  const failure = messages.failure || "Could not sign in.";
+  const failure = messages.failure || "Could not sign in";
   const res = await fetchGameApi("/api/v1/auth/simulate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -106,10 +106,23 @@ export async function fetchSimulatedToken(address, messages = {}) {
  * Public, ordered highlighted first. Explorer links are built in the frontend.
  */
 export async function fetchCharities({ signal } = {}) {
-  const failure = "Could not load the charities.";
+  const failure = "Could not load the charities";
   const res = await fetchGameApi("/api/v1/charities", { signal }, failure);
   if (!res.ok) throw new Error(failure);
   const data = await readJson(res, failure);
   if (!Array.isArray(data?.charities)) throw new Error(failure);
+  return data;
+}
+
+/**
+ * GET /api/v1/good_deeds?lang=pt|en → { good_deeds: [{ date, text, post_url, image_url }] }.
+ * Public. Published deeds dated today or earlier (Europe/Lisbon), oldest first.
+ */
+export async function fetchGoodDeeds(lang, { signal } = {}) {
+  const failure = "Could not load the good deeds.";
+  const res = await fetchGameApi(`/api/v1/good_deeds?lang=${encodeURIComponent(lang)}`, { signal }, failure);
+  if (!res.ok) throw new Error(failure);
+  const data = await readJson(res, failure);
+  if (!Array.isArray(data?.good_deeds)) throw new Error(failure);
   return data;
 }

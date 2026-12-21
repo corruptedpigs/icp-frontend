@@ -8,18 +8,18 @@ export async function submitTransaction({ reader, contract, safe, provider, acco
   if (safe) {
     const info = await safe.sdk.safe.getInfo();
     if (Number(info.chainId) !== POLYGON_CHAIN_ID || !sameAddress(info.safeAddress, account)) {
-      throw new Error('Safe account/network changed. Reopen the Polygon Safe App.');
+      throw new Error('Safe account/network changed. Reopen the Polygon Safe App');
     }
   } else {
-    if (!provider) throw new Error('Connect an authorized wallet first.');
+    if (!provider) throw new Error('Connect an authorized wallet first');
     // Query the underlying wallet rather than relying on cached React state.
     const chain = await provider.send('eth_chainId', []);
-    if (Number(chain) !== POLYGON_CHAIN_ID) throw new Error('Switch to Polygon Mainnet (137).');
+    if (Number(chain) !== POLYGON_CHAIN_ID) throw new Error('Switch to Polygon Mainnet (137)');
     signer = await provider.getSigner();
-    if (!sameAddress(await signer.getAddress(), account)) throw new Error('Wallet account changed. Please retry.');
+    if (!sameAddress(await signer.getAddress(), account)) throw new Error('Wallet account changed. Please retry');
   }
   const [owner, ubq, airdrop] = await Promise.all([contract.owner(), contract.UBQaddress(), contract.AirDropManager()]);
-  if (!hasRole(account, { owner, ubq, airdrop }, role)) throw new Error('This account does not have the required contract role.');
+  if (!hasRole(account, { owner, ubq, airdrop }, role)) throw new Error('This account does not have the required contract role');
   const transaction = { to: getAddress(COINK_ADDRESS), value: '0', data };
   await reader.call({ ...transaction, from: account });
   if (safe) {
