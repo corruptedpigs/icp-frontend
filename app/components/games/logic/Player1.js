@@ -32,7 +32,7 @@ const Player1 = ({ images, nfts, opponentReady = false, onLock }) => {
       try {
         await onLock(selectedCards);
       } catch (error) {
-        setLockError(error?.message || 'Could not lock in your squad');
+        setLockError(error?.message || 'Could not lock in your squad.');
         return;
       } finally {
         setSubmitting(false);
@@ -149,7 +149,7 @@ const Player1 = ({ images, nfts, opponentReady = false, onLock }) => {
         </button>
         {locked && (
           <p id="squad-locked-message" role="status" className="text-sm text-green-300 text-center">
-            Your squad is locked in
+            Your squad is locked in.
           </p>
         )}
         {lockError && (
@@ -157,7 +157,7 @@ const Player1 = ({ images, nfts, opponentReady = false, onLock }) => {
         )}
         {!locked && !opponentReady && (
           <p id="squad-waiting-message" role="status" className="text-sm text-yellow-300 text-center">
-            Waiting for an opponent. You can pick cards, but cannot lock them in yet
+            Waiting for an opponent. You can pick cards, but cannot lock them in yet.
           </p>
         )}
       </div>

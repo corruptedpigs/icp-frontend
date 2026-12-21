@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="footer p-4 bg-violet text-neutral-content flex flex-col-reverse lg:flex-row justify-between">
       <nav className="mx-auto lg:w-1/3">
-        <p className="text-sm font-bold">© 2024 Corrupted Pigs, All rights reserved</p>
+        <p className="text-sm font-bold">© 2024 Corrupted Pigs, All rights reserved.</p>
       </nav>
       <nav className="mx-auto lg:w-1/3 justify-center">
         <Image src="/logoBW.png" alt="logo B&W" height={90} width={100} className="invert-[.7]"/>

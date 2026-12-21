@@ -2,8 +2,8 @@
   "hero": {
     "srTitle": "CPigs — Satire, Games & Technology Against Corruption",
     "kicker": "Satire · Games · Technology",
-    "headline": "CPigs is an artistic and educational project that uses satire, games, and technology to make corruption easier to understand, question, and discuss",
-    "subtitle": "We take serious subjects and approach them differently",
+    "headline": "CPigs is an artistic and educational project that uses satire, games, and technology to make corruption easier to understand, question, and discuss.",
+    "subtitle": "We take serious subjects and approach them differently.",
     "scroll": "Discover how"
   },
   "nav": {
@@ -21,40 +21,40 @@
   "badge": "Social Impact · Collectible Cards · Social Impact · Collectible Cards",
   "game": {
     "errors": {
-      "serviceUnavailable": "The game service is temporarily unavailable. Please try again shortly",
-      "signInStart": "Could not start wallet sign-in. Please try again",
-      "walletNotConnected": "Connect your wallet to join a game",
-      "walletChanged": "Your connected wallet changed. Reconnect and try again",
-      "signatureAccountMismatch": "The wallet signed with a different account. Reconnect and try again",
-      "walletVerification": "Could not verify your wallet. Please reconnect and try again",
-      "matchmaking": "Could not join a game. Please try again",
-      "matchStatus": "Could not check the match status. Please try again",
-      "opponentTimeout": "No opponent joined in time. Please try again"
+      "serviceUnavailable": "The game service is temporarily unavailable. Please try again shortly.",
+      "signInStart": "Could not start wallet sign-in. Please try again.",
+      "walletNotConnected": "Connect your wallet to join a game.",
+      "walletChanged": "Your connected wallet changed. Reconnect and try again.",
+      "signatureAccountMismatch": "The wallet signed with a different account. Reconnect and try again.",
+      "walletVerification": "Could not verify your wallet. Please reconnect and try again.",
+      "matchmaking": "Could not join a game. Please try again.",
+      "matchStatus": "Could not check the match status. Please try again.",
+      "opponentTimeout": "No opponent joined in time. Please try again."
     }
   },
   "games": {
-    "title": "We Don't Tell You What To Think. We Give You Reasons To Question",
-    "intro": "CPigs creates a relaxed space where it's possible to recognize corrupt behavior without pointing fingers. Through play, each person understands how small decisions — shortcuts, favors, silence — transform into entire systems",
-    "intro2": "We don't give answers. We give situations, choices, and consequences. The rest is a conversation that stays with you after the game ends",
+    "title": "We Don't Tell You What To Think. We Give You Reasons To Question.",
+    "intro": "CPigs creates a relaxed space where it's possible to recognize corrupt behavior without pointing fingers. Through play, each person understands how small decisions — shortcuts, favors, silence — transform into entire systems.",
+    "intro2": "We don't give answers. We give situations, choices, and consequences. The rest is a conversation that stays with you after the game ends.",
     "card1": {
       "tag": "Deduction & Consequence",
       "title": "Not the Pigs' Fault",
-      "text": "A strategic deduction game: discover who pulls the strings, measure the cost of each choice, and face the consequences of your decisions",
+      "text": "A strategic deduction game: discover who pulls the strings, measure the cost of each choice, and face the consequences of your decisions.",
       "cta": "Play Now"
     },
     "card2": {
       "tag": "Card Clash · Burn Power",
       "title": "Strength Game",
-      "text": "Card confrontation based on Burn Power. The stronger your hand, the greater the impact — inside and outside the game",
+      "text": "Card confrontation based on Burn Power. The stronger your hand, the greater the impact — inside and outside the game.",
       "cta": "Enter the Strength Game"
     },
     "moreTitle": "More Than a Game",
-    "moreText": "Behind the cards is a reflection on power, greed, and how easily we normalize what should shock us",
+    "moreText": "Behind the cards is a reflection on power, greed, and how easily we normalize what should shock us.",
     "moreQuote": "What if it's not the pigs' fault? What if each of us has a corrupt little pig inside?"
   },
   "manual": {
     "title": "From the Game to Real Life",
-    "subtitle": "The game's questions only matter if they leave the screen. That's why the Good Deed of the Day exists",
+    "subtitle": "The game's questions only matter if they leave the screen. That's why the Good Deed of the Day exists.",
     "readMore": "Read more",
     "readLess": "Read less",
     "tipsTitle": "Tips",
@@ -65,7 +65,7 @@
     "proposePlaceholder": "Which good deed do you propose?",
     "proposeDemo": "Demo: the proposal is not sent or saved yet",
     "preorderMessage": "We are turning the good deeds we publish every day into a printed book",
-    "dailySteps": ["Stop", "Think", "Do", "Share"],
+    "dailySteps": ["Stop.", "Think.", "Do.", "Share."],
     "deedTitle": "Good Deed of the Day",
     "preorder": "Pre-order",
     "upload": "Upload good deed",
@@ -103,16 +103,16 @@
   "burn": {
     "title": "Burn & Social Economy",
     "leftTitle": "What if helping could be more relaxed and fun?",
-    "leftText": "Coinks are the energy of the CPigs community. When you burn a card, it leaves circulation and the corresponding Coinks go directly to a partner association chosen by the community",
+    "leftText": "Coinks are the energy of the CPigs community. When you burn a card, it leaves circulation and the corresponding Coinks go directly to a partner association chosen by the community.",
     "simTitle": "Burn Simulator",
     "simCards": "Cards to burn",
     "simAssoc": "Association to support",
     "simResult": "Coinks generated",
     "simSend": "Burn & Send",
-    "simNote": "Demo simulation. No cards are burned here",
+    "simNote": "Demo simulation. No cards are burned here.",
     "simDone": "{coinks} Coinks sent to {assoc}!",
     "tokenTitle": "Tokenomics",
-    "tokenText": "Each Coink has a defined destination. The largest share goes back to those who act: community and associations",
+    "tokenText": "Each Coink has a defined destination. The largest share goes back to those who act: community and associations.",
     "tokenItems": [
       { "label": "Social Associations", "value": 40, "note": "Sent via direct burn" },
       { "label": "Community & Rewards", "value": 25, "note": "Games, challenges, good deeds" },
@@ -120,7 +120,7 @@
       { "label": "Education & Content", "value": 10, "note": "Manual, videos, workshops" },
       { "label": "Operations", "value": 5, "note": "Maintenance costs" }
     ],
-    "associations": ["Food Bank", "Refood", "Salvador Assoc", "SOS Animal"]
+    "associations": ["Food Bank", "Refood", "Salvador Assoc.", "SOS Animal"]
   },
   "media": {
     "interviewTitle": "Interview with Pak H. Chau, CEO and founder of Moti",
@@ -131,46 +131,46 @@
     "play": "Play",
     "expand": "Enlarge",
     "title": "Meet the pigpen",
-    "subtitle": "CPigs also lives outside the screen: on the street, in audio, and in difficult conversations",
+    "subtitle": "CPigs also lives outside the screen: on the street, in audio, and in difficult conversations.",
     "guerrillaTitle": "Guerrilla Marketing — Burn the Paper",
-    "guerrillaText": "Filmed street actions: paper burning, questions lingering",
+    "guerrillaText": "Filmed street actions: paper burning, questions lingering.",
     "videos": ["South Africa joins the challenge", "Burn corruption and win", "The founders take the challenge"],
     "placeholder": "Coming soon",
     "spacesTitle": "X Spaces — Good Deed Week",
-    "spacesText": "Every Sunday, an open conversation about the week of good deeds",
+    "spacesText": "Every Sunday, an open conversation about the week of good deeds.",
     "spacesLive": "Sunday · 9PM",
     "journalismTitle": "Solutions Journalism",
-    "journalismText": "Interviews with those seeking answers rather than blame"
+    "journalismText": "Interviews with those seeking answers rather than blame."
   },
   "pioneers": {
     "chips": "Early Access · Community · Rewards",
-    "title": "Be part of the beginning",
-    "tagline": "Question. Participate. Act",
-    "subtitle": "Join from day one. Discover the project, take part in challenges and follow the next opportunities",
+    "title": "Be part of the beginning.",
+    "tagline": "Question. Participate. Act.",
+    "subtitle": "Join from day one. Discover the project, take part in challenges and follow the next opportunities.",
     "step1Title": "1. Join the Pioneers",
-    "step1Text": "Leave your email to get early access and news. We will send a confirmation message",
+    "step1Text": "Leave your email to get early access and news. We will send a confirmation message.",
     "step2Title": "2. Complete quests",
-    "step2Text": "Follow us on X, join Discord and Telegram, and climb the ranking on Zealy",
+    "step2Text": "Follow us on X, join Discord and Telegram, and climb the ranking on Zealy.",
     "step3Title": "3. Earn rewards",
-    "step3Text": "XP and ranking count for future rewards. Conditions will be announced later",
+    "step3Text": "XP and ranking count for future rewards. Conditions will be announced later.",
     "formTitle": "Pre-registration form",
     "button": "Become a Pioneer",
     "questsButton": "Go to the quests",
-    "note": "Pre-registration does not guarantee any token or reward. Quests run on Zealy, a third-party platform with its own terms and privacy policy"
+    "note": "Pre-registration does not guarantee any token or reward. Quests run on Zealy, a third-party platform with its own terms and privacy policy."
   },
   "enter": {
     "title": "Enter the CPigs World",
-    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For the \"Strength Game\" you'll need 3 Cards",
+    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For the \"Strength Game\" you'll need 3 Cards.",
     "need1": "1 Card",
     "need1sub": "Not the Pigs' Fault",
     "need3": "3 Cards",
     "need3sub": "Strength Game",
     "button": "Get Cards",
-    "note": "Cards give access to games and fuel the burn that funds associations"
+    "note": "Cards give access to games and fuel the burn that funds associations."
   },
   "footer": {
     "tagline": "Satire · Games · Technology",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved."
   },
   "chat": {
     "open": "Ask CPigs",
@@ -179,12 +179,12 @@
     "placeholder": "Ask me anything...",
     "send": "Send",
     "thinking": "Thinking...",
-    "error": "Sorry, I couldn't process that. Try again",
+    "error": "Sorry, I couldn't process that. Try again.",
     "suggestions": ["How do I play?", "What is Burn Power?", "How does the burn work?", "Tell me about $COINK"]
   },
   "charities": {
     "title": "Charities",
-    "intro": "When an NFT is burned, the money goes to a cause. These are the associations we support, and every donation can be verified on-chain through the transactions link",
+    "intro": "When an NFT is burned, the money goes to a cause. These are the associations we support, and every donation can be verified on-chain through the transactions link.",
     "specimenBanner": "Specimen - test data, not real donations",
     "specimenBadge": "Specimen",
     "highlighted": "Featured",
@@ -192,8 +192,8 @@
     "copy": "Copy",
     "copied": "Copied",
     "loading": "Loading charities…",
-    "empty": "No charities to show yet",
-    "error": "Could not load the charities. Please try again later",
+    "empty": "No charities to show yet.",
+    "error": "Could not load the charities. Please try again later.",
     "retry": "Try again",
     "seeAll": "See all charities"
   }

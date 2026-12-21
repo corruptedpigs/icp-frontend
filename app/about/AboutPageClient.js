@@ -67,7 +67,7 @@ function LockedState() {
       </h1>
       <p className="text-purple-300/60 font-heading text-sm leading-relaxed mb-6">
         The Team page is currently in testing mode.<br />
-        If you have an access link, please use it to unlock this page
+        If you have an access link, please use it to unlock this page.
       </p>
       <div className="rounded-xl bg-black/40 border border-pink-500/20 px-4 py-3 text-xs text-purple-400/50 font-mono">
         <span className="text-pink-400/70">Talk to an Administrator to unlock access</span>

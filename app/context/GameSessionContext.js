@@ -102,7 +102,7 @@ export function GameSessionProvider({ children }) {
           <span aria-hidden="true" className={styles.arrivalPulse} />
           <div className={styles.arrivalText}>
             <p className="font-bold text-xl uppercase tracking-wider">Opponent joined!</p>
-            <p>Your game is ready. Select your squad</p>
+            <p>Your game is ready. Select your squad.</p>
           </div>
           <button type="button" className="btn btn-sm btn-warning" onClick={() => setShowArrival(false)}>
             Got it

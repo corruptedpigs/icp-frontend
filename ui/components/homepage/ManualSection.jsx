@@ -9,10 +9,9 @@ import DeedChat from "./DeedChat";
 import TomorrowDeed from "./TomorrowDeed";
 import { allDeeds, listDays, toKey } from "./deeds";
 
-// The backend keeps the text as posted; the site shows it without hashtags
-// and without a period at the end of each paragraph.
+// The backend keeps the text as posted; the site shows it without hashtags.
 const withoutHashtags = (text = "") =>
-  text.replace(/#[\p{L}\p{N}_]+/gu, "").replace(/[ \t]+$/gm, "").replace(/(?<!\.)\.$/gm, "").trim();
+  text.replace(/#[\p{L}\p{N}_]+/gu, "").replace(/[ \t]+$/gm, "").trim();
 
 const ManualSection = () => {
   const { t, ready, locale } = useTranslations();

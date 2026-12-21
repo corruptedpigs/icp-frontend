@@ -56,7 +56,7 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
 
   const days = listDays(deeds);
   const position = days.indexOf(date);
-  const summary = description?.match(/^.*?(?:[.!?](?=\s|$)|$)/m)[0].replace(/(?<!\.)\.$/, "");
+  const summary = description?.match(/^.*?(?:[.!?](?=\s|$)|$)/m)[0];
   const expanded = collapsedDay !== date;
 
   useEffect(() => {

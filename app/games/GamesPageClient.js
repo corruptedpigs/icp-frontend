@@ -12,9 +12,9 @@ import { useGameSession } from "../context/GameSessionContext";
 import { LOGIC_ENABLED, canPlayStrength } from "../utils/gameAvailability";
 
 function getJoinErrorMessage(error) {
-  const message = error?.message || "Could not join the game";
+  const message = error?.message || "Could not join the game.";
   if (message.includes("could not coalesce error") || message.includes("address does not match")) {
-    return "Wallet could not sign with the connected account. Check the selected Phantom account, reconnect, and try again";
+    return "Wallet could not sign with the connected account. Check the selected Phantom account, reconnect, and try again.";
   }
   return message;
 }
