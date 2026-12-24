@@ -6,6 +6,7 @@ import Link from "next/link";
 import ToggleMuteButton from "../../../app/components/toggle_mute_button";
 import { useWallet } from "../../../app/context/WalletContext";
 import AddTokenButton from "./AddTokenButton";
+import FullscreenButton from "./FullscreenButton";
 import { isFlagUnlocked } from "../../../app/utils/featureFlags";
 
 const NavbarWithConnectWallet = ({ show_logo = false }) => {
@@ -203,6 +204,11 @@ const NavbarWithConnectWallet = ({ show_logo = false }) => {
             </li>
           )}
         </ul>
+        <FullscreenButton />
+      </div>
+
+      <div className="navbar-end lg:hidden">
+        <FullscreenButton />
       </div>
     </div>
   );
