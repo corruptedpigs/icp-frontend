@@ -5,6 +5,7 @@ import { Menu, X, Volume2, VolumeX } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 import LanguageToggle from "../../../app/components/LanguageToggle";
 import Link from 'next/link';
+import FullscreenButton from "./FullscreenButton";
 import { isFlagUnlocked } from '../../../app/utils/featureFlags';
 
 const navItems = [
@@ -58,7 +59,7 @@ const NewNavbar = () => {
           <span className="font-display text-2xl tracking-wider text-accent text-glow-gold">CPigs</span>
         </a>
 
-        <nav className="ml-auto hidden items-center gap-6 lg:flex">
+        <nav className="ml-auto hidden items-center gap-4 lg:flex xl:gap-6">
           {coinkUnlocked && <Link href="/coink-console" className="font-heading text-xs uppercase tracking-wider text-primary">COINK Console</Link>}
           <Link href="/charities" className="font-heading text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary">{t("nav.charities")}</Link>
           {navItems.map((item) => (
@@ -85,6 +86,8 @@ const NewNavbar = () => {
         </button>
 
         <LanguageToggle />
+
+        <FullscreenButton />
 
         <button
           className="lg:hidden"
