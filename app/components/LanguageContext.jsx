@@ -78,6 +78,12 @@ export function LanguageProvider({ children }) {
   );
 }
 
+// For screens that also work without the provider, with their own English text.
+export function useOptionalTranslations() {
+  const ctx = useContext(LanguageContext);
+  return ctx?.ready ? ctx.t : null;
+}
+
 export function useTranslations() {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error("useTranslations must be used within LanguageProvider");

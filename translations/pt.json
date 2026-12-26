@@ -1,4 +1,43 @@
 {
+  "causes": {
+    "title": "Do jogo para quem precisa",
+    "subtitle": "O que a comunidade CPigs ajuda a tornar possível, através dos COINks",
+    "items": [
+      {
+        "org": "Associação Prato Cheio",
+        "text": "Refeições quentes entregues a mais famílias do bairro"
+      },
+      {
+        "org": "Abrigo Quatro Patas",
+        "text": "Ração e cuidados veterinários para os animais acolhidos"
+      },
+      {
+        "org": "Projeto Ponte Jovem",
+        "text": "Novas oficinas para os jovens do bairro"
+      }
+    ]
+  },
+  "testimonials": {
+    "tag": "Exemplo",
+    "items": [
+      {
+        "name": "Maria Exemplo",
+        "org": "Associação Prato Cheio",
+        "text": "O apoio da comunidade CPigs, através do COINK, ajudou-nos a levar refeições quentes a mais famílias. Obrigado por transformarem um jogo em solidariedade"
+      },
+      {
+        "name": "João Modelo",
+        "org": "Abrigo Quatro Patas",
+        "text": "Graças aos COINKs doados conseguimos ração e cuidados veterinários para os nossos animais. Cada carta queimada fez diferença"
+      },
+      {
+        "name": "Rita Amostra",
+        "org": "Projeto Ponte Jovem",
+        "text": "Com o financiamento da comunidade CPigs abrimos novas oficinas para jovens do bairro. É bom saber que há quem não fique só pelas palavras"
+      }
+    ]
+  },
+  "gamesView": {"sound": "Tocar um som quando um adversário entra", "connecting": "A ligar a carteira…", "waiting": "À espera de um adversário…", "signing": "A iniciar sessão…"},
   "hero": {
     "srTitle": "CPigs — Sátira, Jogos & Tecnologia Contra a Corrupção",
     "kicker": "Sátira · Jogos · Tecnologia",
@@ -7,20 +46,23 @@
     "scroll": "Descobre como"
   },
   "nav": {
+    "oinknomics": "Coinknomics",
+    "brand": "Nem por um pelo da minha brilhante e bela barba!",
     "fullscreen": "Ecrã inteiro",
     "fullscreenExit": "Sair do ecrã inteiro",
     "games": "Jogos",
     "manual": "Boa Ação do Dia",
     "community": "Comunidade & Chat",
     "burn": "Burn & Coinks",
-    "media": "Comunidade",
-    "enter": "Entrar no Mundo",
-    "pioneers": "Pioneiros",
+    "media": "Missões e Comunidade",
+    "enter": "Adquirir Cartas",
+    "pioneers": "CLeitões",
     "charities": "Associações",
-    "soundOn": "Desligar som",
-    "soundOff": "Ligar som"
+    "music": "Música",
+    "themeLight": "Mudar para tema claro",
+    "themeDark": "Mudar para tema escuro"
   },
-  "badge": "Impacto Social · Cartas Colecionáveis · Impacto Social · Cartas Colecionáveis",
+  "badge": "Cartas Colecionáveis · Impacto Social · Tecnologias Descentralizadas ·",
   "game": {
     "errors": {
       "serviceUnavailable": "O serviço de jogo está temporariamente indisponível. Tenta novamente em breve.",
@@ -46,9 +88,9 @@
     },
     "card2": {
       "tag": "Card Clash · Burn Power",
-      "title": "Jogo da Força",
+      "title": "Corrupted Pigs",
       "text": "Confronto de cartas baseado no Burn Power. Quanto mais forte a tua mão, maior o impacto — dentro e fora do jogo.",
-      "cta": "Entrar no Jogo da Força"
+      "cta": "Entrar em Corrupted Pigs"
     },
     "moreTitle": "Mais do que um Jogo",
     "moreText": "Por trás das cartas está uma reflexão sobre poder, ganância e a facilidade com que normalizamos o que devia chocar-nos.",
@@ -103,6 +145,9 @@
     "chatConnectError": "Não foi possível ligar a carteira"
   },
   "burn": {
+    "coinkTitle": "Queres uns COINks?",
+    "coinkText": "Entra no jogo, aceita desafios, cumpre missões e ganha COINks pelo caminho. Ou, se não gostas de esperar pelas recompensas, podes simplesmente fazer mint dos teus!",
+    "coinkCta": "Obter COINks",
     "title": "Burn & Economia Social",
     "leftTitle": "E se ajudar for mais descontraído e divertido...?",
     "leftText": "Os Coinks são a energia da comunidade CPigs. Quando queimas uma carta, ela sai de circulação e os Coinks correspondentes seguem diretamente para uma associação parceira escolhida pela comunidade.",
@@ -113,7 +158,7 @@
     "simSend": "Queimar e enviar",
     "simNote": "Simulação demonstrativa. Nenhuma carta é queimada aqui.",
     "simDone": "{coinks} Coinks enviados para {assoc}!",
-    "tokenTitle": "Tokenomics",
+    "tokenTitle": "Coinknomics",
     "tokenText": "Cada Coink tem destino definido. A maior fatia volta para quem age: comunidade e associações.",
     "tokenItems": [
       { "label": "Associações Sociais", "value": 40, "note": "Enviado por burn direto" },
@@ -125,6 +170,9 @@
     "associations": ["Banco Alimentar", "Refood", "Associação Salvador", "SOS Animal"]
   },
   "media": {
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "songs": "Lista de músicas",
     "interviewTitle": "Entrevista com Pak H. Chau, CEO e fundador da Moti",
     "pause": "Pausa",
     "seek": "Avançar na gravação",
@@ -132,45 +180,56 @@
     "audioSoon": "áudio em breve",
     "play": "Reproduzir",
     "expand": "Ampliar",
-    "title": "Conhece o curral",
+    "title": "Conhece a comunidade",
     "subtitle": "O CPigs também vive fora do ecrã: na rua, no áudio e nas conversas difíceis.",
-    "guerrillaTitle": "Guerilha Marketing — Queima o Papel",
+    "guerrillaTitle": "Desafio Queima o Papel",
     "guerrillaText": "Ações de rua filmadas: papel a arder, perguntas a ficar.",
     "videos": ["A África do Sul junta-se ao desafio", "Queima a corrupção e ganha", "Os fundadores no desafio"],
     "placeholder": "Conteúdo em breve",
     "spacesTitle": "X Spaces — Semana de Boas Ações",
     "spacesText": "Todos os domingos, uma conversa aberta sobre a semana de boas ações.",
     "spacesLive": "Domingo · 21h",
-    "journalismTitle": "Jornalismo de Soluções",
+    "journalismTitle": "Entrevistas",
     "journalismText": "Entrevistas com quem procura respostas em vez de culpados."
   },
   "pioneers": {
+    "airdrop": "Cumpre missões. Recebe AirDrops",
+    "meet": "Conhece a comunidade",
+    "tiers": {"piglet": "CLeitão", "pig": "CPorco", "hog": "CSuíno", "boar": "CJavali", "orc": "COrc", "cpig": "CPorcoBorgue"},
     "chips": "Acesso Antecipado · Comunidade · Recompensas",
     "title": "Faz parte do começo.",
     "tagline": "Questiona. Participa. Age.",
     "subtitle": "Entra desde o primeiro dia. Descobre o projeto, participa nos desafios e acompanha as próximas oportunidades.",
-    "step1Title": "1. Junta-te aos Pioneiros",
+    "step1Title": "1. Junta-te aos CLeitões",
     "step1Text": "Deixa o teu email para acesso antecipado e novidades. Vais receber uma mensagem de confirmação.",
     "step2Title": "2. Completa missões",
     "step2Text": "Segue-nos no X, entra no Discord e no Telegram e sobe no ranking do Zealy.",
     "step3Title": "3. Ganha recompensas",
     "step3Text": "O XP e o ranking contam para futuras recompensas. As condições serão anunciadas mais tarde.",
     "formTitle": "Formulário de pré-registo",
-    "button": "Torna-te Pioneiro",
-    "questsButton": "Ir para as missões",
+    "button": "Torna-te CLeitão",
+    "questsButton": "Missões",
     "note": "O pré-registo não garante qualquer token ou recompensa. As missões decorrem no Zealy, uma plataforma de terceiros com termos e política de privacidade próprios."
   },
   "enter": {
-    "title": "Entra no Mundo CPigs",
-    "guide": "Para jogares \"A Culpa Não é dos Porcos\" precisas de 1 Carta. Para o \"Jogo da Força\" precisarás de 3 Cartas.",
+    "soon": "Em construção",
+    "communityTitle": "Entra no curral",
+    "communityText": "Agora que já conheces o CPigs, está na altura de conhecer quem lhe dá vida. Descobre a comunidade, conhece os seus membros e vem fazer parte desta aventura",
+    "communityButton": "Junta-te à comunidade",
+    "title": "Diverte-te com os jogos CPigs",
+    "guide": "Para jogares \"A Culpa Não é dos Porcos\" precisas de 1 Carta. Para o \"Corrupted Pigs\" precisarás de 3 Cartas.",
     "need1": "1 Carta",
     "need1sub": "A Culpa Não é dos Porcos",
     "need3": "3 Cartas",
-    "need3sub": "Jogo da Força",
+    "need3sub": "Corrupted Pigs",
     "button": "Adquirir Cartas",
     "note": "As cartas dão acesso aos jogos e alimentam o burn que financia associações."
   },
   "footer": {
+    "az": "de A a Z",
+    "soon": "Em breve",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos e Condições",
     "tagline": "Sátira · Jogos · Tecnologia",
     "rights": "Todos os direitos reservados."
   },
@@ -198,5 +257,45 @@
     "error": "Não foi possível carregar as associações. Tenta novamente mais tarde.",
     "retry": "Tentar novamente",
     "seeAll": "Ver todas as associações"
+  },
+  "pigsFault": {
+    "corrupt": "Corruptos",
+    "moves": {
+      "inveja": "Troca os votos do CPig 6 para votar contra o CPig 10",
+      "ira": "Escolhe o jogador CPig 9 para retaliar!",
+      "gula": "Com 3 ou mais votos, escolhe eliminar o CPig 2",
+      "paciencia": "Não vota e guarda o voto a dobrar",
+      "clareza": "Investiga o CPig 7: é corrupto!",
+      "humildade": "Cancela todos os votos contra si",
+      "frugalidade": "Anula 1 voto contra o CPig 4",
+      "contencao": "Com 3 votos, vê o papel do CPig 3",
+      "partilha": "Se sair, duplica o voto do CPig 4",
+      "abundancia": "Cede o seu voto ao CPig 5",
+      "ovelha": "O voto foi mudado ao acaso para o CPig 8",
+      "raposa": "Rouba a ação do CPig 8 nesta noite"
+    },
+    "pure": "Puros",
+    "cards": {
+      "inveja": "Inveja",
+      "ira": "Ira",
+      "gula": "Gula",
+      "paciencia": "Paciência",
+      "clareza": "Clareza",
+      "humildade": "Humildade",
+      "frugalidade": "Frugalidade",
+      "contencao": "Contenção",
+      "partilha": "Partilha",
+      "abundancia": "Abundância",
+      "ovelha": "Ovelha Desorientada",
+      "raposa": "Raposa da Vala"
+    },
+    "special": "Especiais",
+    "controls": {
+      "mic": "Microfone",
+      "camera": "Câmara",
+      "screen": "Partilhar ecrã",
+      "players": "Participantes",
+      "settings": "Definições"
+    }
   }
 }
