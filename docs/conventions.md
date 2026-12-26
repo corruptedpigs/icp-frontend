@@ -28,6 +28,7 @@ app/<route>/<Name>PageClient.js # "use client" — interactive page content
 - Wrap `useSearchParams()` callers in `<Suspense>` in the parent server component (required for static export)
 - Never use `useRouter().push()` for external URLs — use `window.open()` or `<a>` tags
 - Image optimisation is disabled (`unoptimized: true`) — use `next/image` for layout/sizing benefits, but don't rely on Vercel image optimisation
+- Optimise images before committing them — see [images.md](./images.md)
 
 ## Styling
 
