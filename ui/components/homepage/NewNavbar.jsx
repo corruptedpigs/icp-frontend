@@ -8,6 +8,7 @@ import LanguageToggle from "../../../app/components/LanguageToggle";
 import MusicPlayer from "./MusicPlayer";
 import { changeView } from "./ViewCurtain";
 import { useIsPhone } from "./useIsPhone";
+import NavbarWithConnectWallet from "./navbar_with_connect_wallet";
 import Link from 'next/link';
 import FullscreenButton from "./FullscreenButton";
 import { isFlagUnlocked } from '../../../app/utils/featureFlags';
@@ -151,6 +152,13 @@ const NewNavbar = () => {
           {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
+
+      {/* The wallet belongs to the games view only. */}
+      {!phone && pathname?.startsWith("/games") && (
+        <div className="mx-auto max-w-7xl px-4 pb-2">
+          <NavbarWithConnectWallet inline />
+        </div>
+      )}
 
       {mobileOpen && (
         <nav className="border-t border-border/40 bg-background/90 px-4 pb-4 backdrop-blur-xl lg:hidden">

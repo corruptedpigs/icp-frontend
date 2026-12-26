@@ -37,6 +37,12 @@
       }
     ]
   },
+  "gamesView": {
+    "sound": "Play a sound when an opponent joins",
+    "connecting": "Connecting wallet…",
+    "waiting": "Waiting for opponent…",
+    "signing": "Signing in…"
+  },
   "hero": {
     "srTitle": "CPigs — Satire, Games & Technology Against Corruption",
     "kicker": "Satire · Games · Technology",
