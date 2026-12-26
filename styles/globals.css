@@ -257,3 +257,55 @@ hr {
   z-index: 60;
   pointer-events: none;
 }
+
+/* Hero backdrop. ThemeToggle.jsx puts .light on <html>. The light shade stays
+   dark on the left and at the top so the headline and navbar remain readable. */
+.hero-bg {
+  background-image: url(/hero-fire.webp);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(13, 11, 20, 0.82) 25%, rgba(13, 11, 20, 0.35) 60%, rgba(13, 11, 20, 0.15)),
+    linear-gradient(180deg, rgba(13, 11, 20, 0.2) 75%, #0d0b14);
+}
+
+/* The moving fire covers the still image in dark mode. Phones keep their tall
+   image, and so does anyone who asks for reduced motion. */
+/* Grown from the foot, so the top strip of the video (where its watermark sits)
+   ends up above the section. Wide screens crop more already and need less. */
+.hero-video {
+  transform: scale(1.17);
+  transform-origin: bottom;
+}
+
+@media (min-width: 1430px) {
+  .hero-video {
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
+/* Phones: a tall image shown whole at the foot of the hero, with its sky colour
+   carried up behind the copy. The extra padding leaves the pigs clear below the
+   rotating badge. 173.4vw is the height of the 941x1632 images. */
+@media (max-width: 639px) {
+  .hero-bg {
+    background: #090115 url(/hero-fire-mobile.webp) bottom / 100% auto no-repeat;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(180deg, #090115 calc(100% - 173.4vw), transparent calc(100% - 173.4vw + 7rem)),
+      linear-gradient(180deg, transparent 95%, #0d0b14);
+  }
+
+  .hero-content {
+    padding-bottom: 97vw;
+  }
+}
