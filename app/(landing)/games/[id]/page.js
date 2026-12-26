@@ -1,4 +1,4 @@
-import GamePageClient from "./GamePageClient";
+import GamePageClient from "../../../games/[id]/GamePageClient";
 
 export function generateStaticParams() {
   return [{ id: 'logic' }, { id: 'strength' }, { id: '3' }]
