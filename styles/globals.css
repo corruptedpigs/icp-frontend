@@ -257,3 +257,173 @@ hr {
   z-index: 60;
   pointer-events: none;
 }
+
+/* The pig hoofprints that follow the mouse, glowing like embers */
+.hoof-print {
+  position: absolute;
+  translate: -50% -50%;
+  color: #ffb02e;
+  filter: drop-shadow(0 0 4px #ff6a00) drop-shadow(0 0 10px rgba(255, 51, 0, 0.7));
+  animation: hoof-fade 1.5s ease-out forwards;
+}
+
+@keyframes hoof-fade {
+  0% { opacity: 0; scale: 1.35; }
+  10% { opacity: 0.95; scale: 1; }
+  45% { opacity: 0.7; }
+  100% { opacity: 0; scale: 0.92; }
+}
+
+/* The mouse pointer is a little pig (PigCursor.jsx) */
+html.pig-cursor,
+html.pig-cursor * {
+  cursor: none !important;
+}
+
+html.pig-cursor :is(textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+html.pig-cursor dialog,
+html.pig-cursor dialog * {
+  cursor: auto !important;
+}
+
+.pig-pointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.pig-pointer[data-shown="false"] {
+  visibility: hidden;
+}
+
+.pig-pointer svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.pig-pointer[data-facing="left"] svg {
+  scale: -1 1;
+}
+
+/* Gold edge over anything that can be clicked */
+.pig-pointer[data-over="true"] svg {
+  filter: drop-shadow(0 0 2px #ffc22d) drop-shadow(0 0 4px #ffc22d);
+}
+
+.pig-pointer[data-walking="true"] .pig-leg-a { animation: pig-step 0.36s ease-in-out infinite; }
+
+.pig-pointer[data-walking="true"] .pig-leg-b { animation: pig-step 0.36s ease-in-out -0.18s infinite; }
+
+.pig-pointer[data-walking="true"] .pig-body { animation: pig-bob 0.18s ease-in-out infinite alternate; }
+
+@keyframes pig-step {
+  0%, 100% { rotate: 28deg; }
+  50% { rotate: -28deg; }
+}
+
+@keyframes pig-bob {
+  to { translate: 0 -1.6px; }
+}
+
+.pig-glasses { transition: translate 0.12s; }
+
+.pig-happy,
+.pig-shout { opacity: 0; }
+
+.pig-pointer[data-oink="true"] .pig-happy { opacity: 1; }
+
+.pig-pointer[data-oink="true"] .pig-smile { opacity: 0; }
+
+.pig-pointer[data-oink="true"] .pig-glasses { translate: 0 -6px; }
+
+.pig-pointer[data-oink="true"] .pig-all {
+  transform-origin: 30px 30px;
+  animation: pig-hop 0.6s ease-out;
+}
+
+@keyframes pig-hop {
+  25% { translate: 0 -5px; scale: 1.18; }
+  55% { translate: 0 0; scale: 0.95; }
+}
+
+.pig-shout {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #ffc22d;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+  white-space: nowrap;
+}
+
+.pig-pointer[data-oink="true"] .pig-shout {
+  animation: pig-shout 0.6s ease-out;
+}
+
+@keyframes pig-shout {
+  0% { opacity: 0; translate: -50% 6px; }
+  25%, 70% { opacity: 1; translate: -50% -4px; }
+  100% { opacity: 0; translate: -50% -10px; }
+}
+
+/* A coin in place of the pig, over the causes */
+.pig-pointer > .pig-coin {
+  display: none;
+  position: absolute;
+  top: 6px;
+  left: 30px; /* centred on the snout, where the pointer is */
+}
+
+.pig-pointer[data-facing="left"] > .pig-coin {
+  left: -18px;
+}
+
+.pig-pointer[data-donate="true"] > svg {
+  visibility: hidden;
+}
+
+.pig-pointer[data-donate="true"] > .pig-coin {
+  display: block;
+}
+
+.pig-coin svg {
+  filter: drop-shadow(0 0 6px #ffb02e) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+  animation: coin-turn 1.6s ease-in-out infinite;
+}
+
+@keyframes coin-turn {
+  0%, 100% { scale: 1 1; translate: 0 0; }
+  50% { scale: 0.25 1; translate: 0 -4px; }
+}
+
+/* A leg of ham in place of the pig, over the burn simulator */
+.pig-pointer > .pig-ham {
+  display: none;
+  position: absolute;
+  top: 2px;
+  left: 26px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 6px #ff6a00);
+}
+
+.pig-pointer[data-facing="left"] > .pig-ham {
+  left: -22px;
+}
+
+.pig-pointer[data-ham="true"] > svg {
+  visibility: hidden;
+}
+
+.pig-pointer[data-ham="true"] > .pig-ham {
+  display: block;
+}
+
+.pig-pointer[data-ham="true"][data-walking="true"] > .pig-ham {
+  animation: pig-bob 0.18s ease-in-out infinite alternate;
+}

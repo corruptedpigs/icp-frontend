@@ -5,6 +5,8 @@ import { MuteProvider } from './components/mute_context';
 import { WalletProvider } from './context/WalletContext';
 import { SimulationProvider } from './context/SimulationContext';
 import { LanguageProvider } from './components/LanguageContext';
+import PigCursor from './components/PigCursor';
+import HoofTrail from '../ui/components/homepage/HoofTrail';
 
 const baseUrl = process.env.HOST_URL
   ? `https://${process.env.HOST_URL}`
@@ -50,6 +52,8 @@ export default function RootLayout({ children }) {
           </WalletProvider>
           </SimulationProvider>
         </LanguageProvider>
+        <PigCursor />
+        <HoofTrail />
       </body>
       {process.env.NODE_ENV === 'production' && (
         <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS} />
