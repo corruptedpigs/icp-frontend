@@ -24,7 +24,7 @@ const EnterSection = () => {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 55% 70% at center, rgba(13,11,20,0.75), rgba(13,11,20,0.2)), url(/enter-bg.webp)",
+            "radial-gradient(ellipse 55% 70% at center, rgba(13,11,20,0.75), rgba(13,11,20,0.2)), url(/images/homepage/enter-bg.webp)",
         }}
         aria-hidden="true"
       />

@@ -32,7 +32,7 @@ const CommunitySection = () => {
         <p className="text-center font-heading text-accent text-sm mb-12">{t("community.subtitle")}</p>
 
         <div className="relative rounded-2xl overflow-hidden mb-16">
-          <img src="/community-pigs.jpg" alt="Community of pigs" loading="lazy" width={1280} height={720} className="w-full h-64 md:h-80 object-cover" />
+          <img src="/images/homepage/community-pigs.jpg" alt="Community of pigs" loading="lazy" width={1280} height={720} className="w-full h-64 md:h-80 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <p className="absolute bottom-6 left-6 right-6 font-display text-2xl md:text-3xl text-foreground">
             &quot;{t("community.quote")}&quot;

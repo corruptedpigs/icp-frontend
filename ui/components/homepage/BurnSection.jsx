@@ -35,7 +35,7 @@ const BurnSection = () => {
       {/* Anchored to the bottom at its own shape, so the coins show below the cards. */}
       <div
         className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat"
-        style={{ backgroundImage: "url(/burn-bg.webp)" }}
+        style={{ backgroundImage: "url(/images/homepage/burn-bg.webp)" }}
         aria-hidden="true"
       />
       {/* Fades the image's top edge into the page. */}
@@ -55,7 +55,7 @@ const BurnSection = () => {
                 <p className="mt-4 text-sm text-muted-foreground">{t("burn.leftText")}</p>
               </div>
               <img
-                src="/coin.png"
+                src="/images/homepage/coin.png"
                 alt="$COINK"
                 loading="lazy"
                 width={256}

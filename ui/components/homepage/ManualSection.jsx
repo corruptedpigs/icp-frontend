@@ -30,7 +30,7 @@ const ManualSection = () => {
     <section id="manual" className="relative border-t border-border/60 py-20 lg:py-28">
       <div
         className="absolute inset-0 bg-cover bg-bottom"
-        style={{ backgroundImage: "url(/manual-bg.webp)" }}
+        style={{ backgroundImage: "url(/images/homepage/manual-bg.webp)" }}
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4">

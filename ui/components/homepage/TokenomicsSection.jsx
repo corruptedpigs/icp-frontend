@@ -39,7 +39,7 @@ const TokenomicsSection = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <div className="flex items-center justify-center gap-6 mb-4">
-            <img src="/coin.png" alt="$COINK" loading="lazy" className="w-20 h-20 animate-float" />
+            <img src="/images/homepage/coin.png" alt="$COINK" loading="lazy" className="w-20 h-20 animate-float" />
             <div>
               <h2 className="font-display text-4xl md:text-5xl text-accent text-glow-gold">$COINK</h2>
               <p className="font-heading text-lg text-foreground">{t("tokenomics.title")}</p>

@@ -33,7 +33,7 @@ const Episode = ({ title, date, seconds, url, audio }) => {
     <div>
       <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/community-pigs.jpg" alt="" loading="lazy" className="h-full w-full object-cover opacity-60" />
+        <img src="/images/homepage/community-pigs.jpg" alt="" loading="lazy" className="h-full w-full object-cover opacity-60" />
         <p className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs uppercase tracking-widest text-accent">
           {t("media.spacesLive")}
         </p>

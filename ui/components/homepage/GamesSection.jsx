@@ -15,7 +15,7 @@ const GamesSection = () => {
       title: t("games.card1.title"),
       text: t("games.card1.text"),
       cta: t("games.card1.cta"),
-      image: "/not-the-pigs-fault.png",
+      image: "/images/homepage/not-the-pigs-fault.png",
       href: "https://pigs-blame-game.base44.app/",
       Icon: Search,
     },
@@ -24,7 +24,7 @@ const GamesSection = () => {
       title: t("games.card2.title"),
       text: t("games.card2.text"),
       cta: t("games.card2.cta"),
-      image: "/cpigs-card-back.png",
+      image: "/images/homepage/cpigs-card-back.png",
       href: "/games",
       Icon: Swords,
     },
@@ -35,7 +35,7 @@ const GamesSection = () => {
       {/* Anchored to the bottom; its top edge fades out before the carousel. */}
       <div
         className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat [mask-image:linear-gradient(180deg,transparent_25%,black_65%)]"
-        style={{ backgroundImage: "url(/games-trail.webp)" }}
+        style={{ backgroundImage: "url(/images/homepage/games-trail.webp)" }}
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4">
