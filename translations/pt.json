@@ -94,7 +94,15 @@
     "retry": "Tentar novamente",
     "empty": "Ainda não há boas ações para mostrar.",
     "uploadError": "Não foi possível guardar a imagem",
-    "chatTitle": "Partilha",
+    "chatTitle": "Chat da Partilha",
+    "chatYou": "Tu",
+    "chatExample": "Conversa de exemplo",
+    "chatExamples": {
+      "first": "Levei hoje um saco de arroz ao Banco Alimentar",
+      "second": "Boa! Eu passeei os cães do abrigo",
+      "mine": "Ofereci o almoço a um vizinho",
+      "third": "Vocês inspiram, amanhã é a minha vez"
+    },
     "chatSubtitle": "Fizeste a boa ação? Conta como correu e diz de tua justiça",
     "chatEmpty": "Ainda não há comentários",
     "chatPlaceholder": "Escreve o teu comentário...",
