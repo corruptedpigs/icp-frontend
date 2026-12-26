@@ -11,14 +11,6 @@ const shorten = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
 // so writing is switched off; set this to true once they are saved.
 const CAN_COMMENT = false;
 
-// Until then the chat shows an invented conversation, marked as an example.
-const EXAMPLE = [
-  { id: "a", author: "Trufa", text: "first", time: "09:12", color: "text-[#c084fc]" },
-  { id: "b", author: "Bolota", text: "second", time: "09:20", color: "text-[#22d3ee]" },
-  { id: "c", text: "mine", time: "09:31", mine: true, color: "text-accent" },
-  { id: "d", author: "Lã Tonta", text: "third", time: "09:34", color: "text-[#f472b6]" },
-];
-
 const Line = ({ author, time, color, body }) => (
   <li className="break-words text-sm leading-relaxed">
     <span className={`font-bold ${color}`}>{author}:</span>{" "}
@@ -64,10 +56,6 @@ const DeedChat = ({ date }) => {
           (the column runs backwards so that it opens there, so the list comes first). */}
       <div className="mt-3 flex min-h-0 flex-1 basis-64 flex-col-reverse overflow-y-auto border-t border-border/60 pr-1 pt-3">
         <ul aria-live="polite" className="space-y-2">
-          {!CAN_COMMENT &&
-            EXAMPLE.map((message) => (
-              <Line key={message.id} {...message} author={message.mine ? t("manual.chatYou") : message.author} body={t(`manual.chatExamples.${message.text}`)} />
-            ))}
           {CAN_COMMENT && dayMessages.length === 0 && (
             <li className="text-center text-sm text-muted-foreground">{t("manual.chatEmpty")}</li>
           )}

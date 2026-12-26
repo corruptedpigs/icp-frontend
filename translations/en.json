@@ -96,13 +96,6 @@
     "uploadError": "The image could not be saved",
     "chatTitle": "Sharing Chat",
     "chatYou": "You",
-    "chatExample": "Example conversation",
-    "chatExamples": {
-      "first": "I took a bag of rice to the food bank today",
-      "second": "Nice! I walked the shelter dogs",
-      "mine": "I treated a neighbour to lunch",
-      "third": "You inspire me, tomorrow is my turn"
-    },
     "chatSubtitle": "Did you do the good deed? Tell us how it went and have your say",
     "chatEmpty": "No comments yet",
     "chatPlaceholder": "Write your comment...",
