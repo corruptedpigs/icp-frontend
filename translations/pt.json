@@ -37,12 +37,7 @@
       }
     ]
   },
-  "gamesView": {
-    "sound": "Tocar um som quando um adversário entra",
-    "connecting": "A ligar a carteira…",
-    "waiting": "À espera de um adversário…",
-    "signing": "A iniciar sessão…"
-  },
+  "gamesView": {"sound": "Tocar um som quando um adversário entra", "connecting": "A ligar a carteira…", "waiting": "À espera de um adversário…", "signing": "A iniciar sessão…"},
   "hero": {
     "srTitle": "CPigs — Sátira, Jogos & Tecnologia Contra a Corrupção",
     "kicker": "Sátira · Jogos · Tecnologia",
@@ -208,14 +203,7 @@
   "pioneers": {
     "airdrop": "Cumpre missões. Recebe AirDrops",
     "meet": "Conhece a comunidade",
-    "tiers": {
-      "piglet": "CLeitão",
-      "pig": "CPorco",
-      "hog": "CSuíno",
-      "boar": "CJavali",
-      "orc": "COrc",
-      "cpig": "CPorcoBorgue"
-    },
+    "tiers": {"piglet": "CLeitão", "pig": "CPorco", "hog": "CSuíno", "boar": "CJavali", "orc": "COrc", "cpig": "CPorcoBorgue"},
     "chips": "Acesso Antecipado · Comunidade · Recompensas",
     "title": "Faz parte do começo.",
     "tagline": "Questiona. Participa. Age.",
@@ -277,5 +265,77 @@
     "error": "Não foi possível carregar as associações. Tenta novamente mais tarde.",
     "retry": "Tentar novamente",
     "seeAll": "Ver todas as associações"
+  },
+  "pigsFault": {
+    "chose": {
+      "player": "Escolheu CPig {seat}",
+      "power": "Escolheu ativar o poder",
+      "nothing": "Escolheu não fazer nada"
+    },
+    "turn": {
+      "day": "Dia",
+      "night": "Noite",
+      "noVideo": "Câmara desligada"
+    },
+    "player": {
+      "enlarge": "Ampliar a carta",
+      "close": "Fechar a carta",
+      "round": "Ronda 2",
+      "loreTitle": "A noite em que o celeiro ardeu",
+      "lore": "O milho da aldeia desapareceu e o celeiro amanheceu em cinzas. Cada porco jura que estava a dormir, mas há pegadas de lama até à porta do conselho",
+      "news": "Jogadas",
+      "events": {
+        "vote": "O CPig 10 recebeu 3 votos na última ronda",
+        "night": "Alguém mexeu nos votos durante a noite",
+        "out": "Ninguém saiu do curral, por enquanto"
+      },
+      "card": "A tua carta",
+      "choose": "Escolhe a ação",
+      "actions": {
+        "investigate": "Investigar",
+        "vote": "Votar"
+      },
+      "target": "Escolhe o jogador",
+      "confirm": "Confirmar",
+      "confirmed": "Ação escolhida"
+    },
+    "corrupt": "Corruptos",
+    "moves": {
+      "inveja": "Troca os votos do CPig 6 para votar contra o CPig 10",
+      "ira": "Escolhe o jogador CPig 9 para retaliar!",
+      "gula": "Com 3 ou mais votos, escolhe eliminar o CPig 2",
+      "paciencia": "Não vota e guarda o voto a dobrar",
+      "clareza": "Investiga o CPig 7: é corrupto!",
+      "humildade": "Cancela todos os votos contra si",
+      "frugalidade": "Anula 1 voto contra o CPig 4",
+      "contencao": "Com 3 votos, vê o papel do CPig 3",
+      "partilha": "Se sair, duplica o voto do CPig 4",
+      "abundancia": "Cede o seu voto ao CPig 5",
+      "ovelha": "O voto foi mudado ao acaso para o CPig 8",
+      "raposa": "Rouba a ação do CPig 8 nesta noite"
+    },
+    "pure": "Puros",
+    "cards": {
+      "inveja": "Inveja",
+      "ira": "Ira",
+      "gula": "Gula",
+      "paciencia": "Paciência",
+      "clareza": "Clareza",
+      "humildade": "Humildade",
+      "frugalidade": "Frugalidade",
+      "contencao": "Contenção",
+      "partilha": "Partilha",
+      "abundancia": "Abundância",
+      "ovelha": "Ovelha Desorientada",
+      "raposa": "Raposa da Vala"
+    },
+    "special": "Especiais",
+    "controls": {
+      "mic": "Microfone",
+      "camera": "Câmara",
+      "screen": "Partilhar ecrã",
+      "players": "Participantes",
+      "settings": "Definições"
+    }
   }
 }

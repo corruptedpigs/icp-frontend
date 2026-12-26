@@ -760,9 +760,7 @@ html.pig-cursor dialog * {
 }
 
 .pig-pointer[data-walking="true"] .pig-leg-a { animation: pig-step 0.36s ease-in-out infinite; }
-
 .pig-pointer[data-walking="true"] .pig-leg-b { animation: pig-step 0.36s ease-in-out -0.18s infinite; }
-
 .pig-pointer[data-walking="true"] .pig-body { animation: pig-bob 0.18s ease-in-out infinite alternate; }
 
 @keyframes pig-step {
@@ -775,16 +773,11 @@ html.pig-cursor dialog * {
 }
 
 .pig-glasses { transition: translate 0.12s; }
-
 .pig-happy,
 .pig-shout { opacity: 0; }
-
 .pig-pointer[data-oink="true"] .pig-happy { opacity: 1; }
-
 .pig-pointer[data-oink="true"] .pig-smile { opacity: 0; }
-
 .pig-pointer[data-oink="true"] .pig-glasses { translate: 0 -6px; }
-
 .pig-pointer[data-oink="true"] .pig-all {
   transform-origin: 30px 30px;
   animation: pig-hop 0.6s ease-out;
@@ -871,3 +864,4 @@ html.pig-cursor dialog * {
 .pig-pointer[data-ham="true"][data-walking="true"] > .pig-ham {
   animation: pig-bob 0.18s ease-in-out infinite alternate;
 }
+

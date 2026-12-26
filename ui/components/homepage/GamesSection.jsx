@@ -4,11 +4,12 @@ import { ExternalLink, Swords, Search } from "lucide-react";
 import Image from "next/image";
 import CardCarousel from "./CardCarousel";
 import { changeView } from "./ViewCurtain";
-import { isPhone } from "./useIsPhone";
+import { isPhone, useIsPhone } from "./useIsPhone";
 import { useTranslations } from "../../../app/components/LanguageContext";
 
 const GamesSection = () => {
   const { t, ready } = useTranslations();
+  const phone = useIsPhone();
   if (!ready) return null;
 
   const games = [
@@ -18,7 +19,8 @@ const GamesSection = () => {
       text: t("games.card1.text"),
       cta: t("games.card1.cta"),
       image: "/not-the-pigs-fault.png",
-      href: "https://pigs-blame-game.base44.app/",
+      // Phones still open the game where it is hosted.
+      href: phone ? "https://pigs-blame-game.base44.app/" : "/a-culpa-nao-e-dos-porcos",
       Icon: Search,
     },
     {

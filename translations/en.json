@@ -37,12 +37,7 @@
       }
     ]
   },
-  "gamesView": {
-    "sound": "Play a sound when an opponent joins",
-    "connecting": "Connecting wallet…",
-    "waiting": "Waiting for opponent…",
-    "signing": "Signing in…"
-  },
+  "gamesView": {"sound": "Play a sound when an opponent joins", "connecting": "Connecting wallet…", "waiting": "Waiting for opponent…", "signing": "Signing in…"},
   "hero": {
     "srTitle": "CPigs — Satire, Games & Technology Against Corruption",
     "kicker": "Satire · Games · Technology",
@@ -208,14 +203,7 @@
   "pioneers": {
     "airdrop": "Complete quests. Get AirDrops",
     "meet": "Meet the community",
-    "tiers": {
-      "piglet": "CPiglet",
-      "pig": "CPig",
-      "hog": "CHog",
-      "boar": "CBoar",
-      "orc": "COrc",
-      "cpig": "CPiBorg"
-    },
+    "tiers": {"piglet": "CPiglet", "pig": "CPig", "hog": "CHog", "boar": "CBoar", "orc": "COrc", "cpig": "CPiBorg"},
     "chips": "Early Access · Community · Rewards",
     "title": "Be part of the beginning.",
     "tagline": "Question. Participate. Act.",
@@ -277,5 +265,77 @@
     "error": "Could not load the charities. Please try again later.",
     "retry": "Try again",
     "seeAll": "See all charities"
+  },
+  "pigsFault": {
+    "chose": {
+      "player": "Chose CPig {seat}",
+      "power": "Chose to use their power",
+      "nothing": "Chose to do nothing"
+    },
+    "turn": {
+      "day": "Day",
+      "night": "Night",
+      "noVideo": "Camera off"
+    },
+    "player": {
+      "enlarge": "Enlarge the card",
+      "close": "Close the card",
+      "round": "Round 2",
+      "loreTitle": "The night the barn burned",
+      "lore": "The village corn is gone and the barn woke up in ashes. Every pig swears they were asleep, yet muddy hoofprints lead to the council door",
+      "news": "Moves",
+      "events": {
+        "vote": "CPig 10 got 3 votes last round",
+        "night": "Someone tampered with the votes overnight",
+        "out": "Nobody has left the pen, for now"
+      },
+      "card": "Your card",
+      "choose": "Choose your action",
+      "actions": {
+        "investigate": "Investigate",
+        "vote": "Vote"
+      },
+      "target": "Choose the player",
+      "confirm": "Confirm",
+      "confirmed": "Action chosen"
+    },
+    "corrupt": "Corrupt",
+    "moves": {
+      "inveja": "Moves CPig 6's vote against CPig 10",
+      "ira": "Picks CPig 9 to strike back at!",
+      "gula": "With 3 or more votes, picks CPig 2 to eliminate",
+      "paciencia": "Skips the vote and saves it doubled",
+      "clareza": "Checks CPig 7: corrupt!",
+      "humildade": "Cancels every vote against them",
+      "frugalidade": "Voids 1 vote against CPig 4",
+      "contencao": "With 3 votes, sees CPig 3's role",
+      "partilha": "If out, doubles CPig 4's vote",
+      "abundancia": "Hands their vote to CPig 5",
+      "ovelha": "Vote moved at random to CPig 8",
+      "raposa": "Steals CPig 8's power tonight"
+    },
+    "pure": "Pure",
+    "cards": {
+      "inveja": "Envy",
+      "ira": "Wrath",
+      "gula": "Gluttony",
+      "paciencia": "Patience",
+      "clareza": "Clarity",
+      "humildade": "Humility",
+      "frugalidade": "Frugality",
+      "contencao": "Restraint",
+      "partilha": "Sharing",
+      "abundancia": "Abundance",
+      "ovelha": "Confused Sheep",
+      "raposa": "Ditch Fox"
+    },
+    "special": "Special",
+    "controls": {
+      "mic": "Microphone",
+      "camera": "Camera",
+      "screen": "Share screen",
+      "players": "Participants",
+      "settings": "Settings"
+    }
   }
 }
