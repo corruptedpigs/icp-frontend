@@ -5,17 +5,18 @@ import { useTranslations } from "../../../app/components/LanguageContext";
 
 // The card back first, then virtues, vices and the farm characters. Each has a
 // small file in public/cards and a sharp one in public/cards/large, which is
-// only loaded when the card is enlarged.
+// only loaded when the card is enlarged. Cards are 2:3; a third value gives the
+// width / height of one drawn wider, so it is not squashed to fit.
 const CARDS = [
   ["culpa", "A culpa não é dos porcos"],
   ["clareza", "Clareza"],
   ["ira", "Ira"],
-  ["humildade", "Humildade"],
+  ["verso", "Corrupted Pigs", 800 / 1018],
   ["gula", "Gula"],
   ["frugalidade", "Frugalidade"],
   ["inveja", "Inveja"],
   ["contencao", "Contenção"],
-  ["abundancia", "Abundância"],
+  ["gluttony", "Gluttony", 1552 / 1994],
   ["paciencia", "Paciência"],
   ["coruja", "A Coruja Sábia"],
   ["ovelha", "A Ovelha Desorientada"],
@@ -38,7 +39,13 @@ const CardCarousel = () => {
   const zoom = useRef(null);
   const [zoomed, setZoomed] = useState(null);
 
+  const oink = useRef(null);
+
   const enlarge = (i) => {
+    oink.current ??= new Audio("/sounds/oink.mp3");
+    oink.current.currentTime = 0;
+    // Stays silent if the browser refuses to play it.
+    oink.current.play()?.catch(() => {});
     setZoomed(i);
     held.current.open = true;
     zoom.current.showModal();
@@ -46,6 +53,8 @@ const CardCarousel = () => {
 
   const turn = (degrees) => {
     angle.current += degrees;
+    // One last frame can run after the page has left, with the ring already gone.
+    if (!ring.current) return;
     ring.current.style.transform = `translateZ(calc(-1 * var(--radius))) rotateY(${angle.current}deg)`;
   };
 
@@ -103,11 +112,15 @@ const CardCarousel = () => {
       }}
     >
       <ul ref={ring} className="relative mx-auto aspect-[2/3] w-[var(--card)] [transform-style:preserve-3d]">
-        {CARDS.map(([file, name], i) => (
+        {CARDS.map(([file, name, ratio = 2 / 3], i) => (
           <li
             key={file}
             className="absolute inset-0 [backface-visibility:hidden]"
-            style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--radius))` }}
+            style={{
+              // Same height as the rest; extra width spills evenly on both sides.
+              insetInline: `${(1 - 1.5 * ratio) * 50}%`,
+              transform: `rotateY(${i * STEP}deg) translateZ(var(--radius))`,
+            }}
           >
             <button
               type="button"
@@ -135,11 +148,11 @@ const CardCarousel = () => {
           key={zoomed}
           src={`/cards/large/${CARDS[zoomed][0]}.webp`}
           alt={CARDS[zoomed][1]}
-          width={600}
+          width={Math.round(900 * (CARDS[zoomed][2] ?? 2 / 3))}
           height={900}
           // The small file stands in until the large one arrives.
           style={{ background: `url(/cards/${CARDS[zoomed][0]}.webp) center / cover` }}
-          className="h-[min(90vh,135vw)] w-auto rounded-2xl"
+          className="h-[min(90vh,135vw)] w-auto max-w-[90vw] rounded-2xl object-contain"
         />
       )}
     </dialog>
