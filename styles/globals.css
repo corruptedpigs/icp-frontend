@@ -258,8 +258,9 @@ hr {
   pointer-events: none;
 }
 
-/* Hero backdrop. ThemeToggle.jsx puts .light on <html>. The light shade stays
-   dark on the left and at the top so the headline and navbar remain readable. */
+/* Hero backdrop. The shade stays dark on the left and at the top so the
+   headline and navbar remain readable. The still image shows until the video
+   arrives, and instead of it wherever HeroBackdrop.jsx does not load it. */
 .hero-bg {
   background-image: url(/images/homepage/hero/hero-fire.webp);
 }
@@ -270,8 +271,8 @@ hr {
     linear-gradient(180deg, rgba(13, 11, 20, 0.2) 75%, #0d0b14);
 }
 
-/* The moving fire covers the still image in dark mode. Phones keep their tall
-   image, and so does anyone who asks for reduced motion. */
+/* The media query below also hides the video if the window is narrowed or
+   reduced motion is switched on after it has loaded. */
 /* Grown from the foot, so the top strip of the video (where its watermark sits)
    ends up above the section. Wide screens crop more already and need less. */
 .hero-video {
