@@ -34,16 +34,16 @@ export default function PigsFaultPage() {
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/pigs-fault-room-day.webp"
+              src="/pigs-fault-hud-day-v2.webp"
               alt=""
               width={1672}
               height={941}
               className="block h-auto w-full"
             />
-            {/* The corrupt room fades in over the clean one. */}
+            {/* The night picture fades in over the day one. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/pigs-fault-room-v3.webp"
+              src="/pigs-fault-hud-night-v2.webp"
               alt=""
               className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${night ? "opacity-100" : "opacity-0"}`}
             />

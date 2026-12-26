@@ -30,8 +30,8 @@ const RoomControls = () => {
         title={t(`pigsFault.controls.${key}`)}
         aria-pressed={Off ? !off[key] : undefined}
         onClick={Off ? () => setOff((now) => ({ ...now, [key]: !now[key] })) : undefined}
-        style={{ left: `${(x / 1672) * 100}%`, top: `${(890 / 941) * 100}%` }}
-        className="absolute flex aspect-square w-[3.9%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-amber-500/80 bg-black/60 text-amber-300 transition hover:scale-110 hover:bg-amber-400 hover:text-black"
+        style={{ left: `${(x / 1672) * 100}%`, top: `${(836 / 941) * 100}%` }}
+        className="absolute flex aspect-square w-[3.5%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-amber-500/80 bg-black/60 text-amber-300 transition hover:scale-110 hover:bg-amber-400 hover:text-black"
       >
         <Shown className="h-[55%] w-[55%]" />
       </button>
