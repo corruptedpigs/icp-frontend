@@ -6,9 +6,11 @@ import Link from "next/link";
 import ToggleMuteButton from "../../../app/components/toggle_mute_button";
 import { useWallet } from "../../../app/context/WalletContext";
 import AddTokenButton from "./AddTokenButton";
+import FullscreenButton from "./FullscreenButton";
 import { isFlagUnlocked } from "../../../app/utils/featureFlags";
 
-const NavbarWithConnectWallet = ({ show_logo = false }) => {
+// `inline` gives only the wallet and sound controls, for the site's own navbar.
+const NavbarWithConnectWallet = ({ show_logo = false, inline = false }) => {
   const { account, isConnecting, connectWallet, disconnectWallet, isPolygonNetwork, tokenBalance, tokenSymbol, isTokenBalanceLoading } = useWallet();
   const [isMounted, setIsMounted] = useState(false);
   const [swapUnlocked, setSwapUnlocked] = useState(false);
@@ -55,6 +57,75 @@ const NavbarWithConnectWallet = ({ show_logo = false }) => {
   };
 
   const tokenBalanceLabel = formatTokenBalance();
+
+  const controls = (
+      <div className={inline ? "flex justify-end" : "navbar-end hidden lg:flex lg:flex-1"}>
+        <ul className={`menu menu-horizontal px-1 uppercase font-bold gap-4 items-center ${inline ? "py-0" : ""}`}>
+          <li>
+            <div className={inline ? "relative" : "relative top-[-12px]"}>
+              <ToggleMuteButton />
+            </div>
+          </li>
+          <li className="relative">
+            <button
+              id="navbar-desktop-wallet-btn"
+              onClick={handleWalletAction}
+              disabled={isConnecting || !isMounted}
+              aria-expanded={account ? walletMenuOpen : undefined}
+              aria-haspopup={account ? "menu" : undefined}
+              className={`btn btn-sm ${account ? 'btn-error' : 'btn-warning'} uppercase`}
+              title={tokenBalanceLabel || undefined}
+            >
+              {!isMounted ? 'Loading...' : isConnecting ? 'Connecting...' : account ? formatAddress(account) : 'Connect wallet'}
+            </button>
+            {account && walletMenuOpen && (
+              <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1rem)] rounded-box bg-slate-700 p-3 shadow-xl">
+                <div className="mb-2 break-words px-1 py-1 text-xs normal-case opacity-80">Connected: {formatAddress(account)}</div>
+                <button
+                  id="navbar-desktop-disconnect-btn"
+                  role="menuitem"
+                  onClick={handleDisconnect}
+                  className="btn btn-sm btn-outline w-full whitespace-nowrap normal-case"
+                >
+                  Disconnect
+                </button>
+              </div>
+            )}
+          </li>
+          {isMounted && account && !isPolygonNetwork() && (
+            <li id="navbar-desktop-network-warning" className="text-xs text-warning normal-case" role="alert">
+              <span aria-label="Warning">⚠</span> Switch to Polygon
+            </li>
+          )}
+          {isMounted && swapUnlocked && (
+            <li>
+              <Link href="/swap" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">
+                Swap
+              </Link>
+            </li>
+          )}
+          {isMounted && mintUnlocked && (
+            <li>
+              <Link href="/mint" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">
+                Mint
+              </Link>
+            </li>
+          )}
+          {isMounted && coinkUnlocked && (
+            <li><Link href="/coink-console" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">COINK Console</Link></li>
+          )}
+          {isMounted && (
+            <li>
+              <AddTokenButton id="navbar-desktop-add-token-btn" />
+            </li>
+          )}
+        </ul>
+        {/* The site's own navbar, which shows these controls inline, has one already. */}
+        {!inline && <FullscreenButton />}
+      </div>
+  );
+
+  if (inline) return controls;
 
   return (
     <div id="navbar-main" className="navbar absolute z-40 text-neutral-content">
@@ -142,67 +213,10 @@ const NavbarWithConnectWallet = ({ show_logo = false }) => {
       </div>
 
       {/* Desktop right side */}
-      <div className="navbar-end hidden lg:flex lg:flex-1">
-        <ul className="menu menu-horizontal px-1 uppercase font-bold gap-4 items-center">
-          <li>
-            <div className="relative top-[-12px]">
-              <ToggleMuteButton />
-            </div>
-          </li>
-          <li className="relative">
-            <button
-              id="navbar-desktop-wallet-btn"
-              onClick={handleWalletAction}
-              disabled={isConnecting || !isMounted}
-              aria-expanded={account ? walletMenuOpen : undefined}
-              aria-haspopup={account ? "menu" : undefined}
-              className={`btn btn-sm ${account ? 'btn-error' : 'btn-warning'} uppercase`}
-              title={tokenBalanceLabel || undefined}
-            >
-              {!isMounted ? 'Loading...' : isConnecting ? 'Connecting...' : account ? formatAddress(account) : 'Connect wallet'}
-            </button>
-            {account && walletMenuOpen && (
-              <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1rem)] rounded-box bg-slate-700 p-3 shadow-xl">
-                <div className="mb-2 break-words px-1 py-1 text-xs normal-case opacity-80">Connected: {formatAddress(account)}</div>
-                <button
-                  id="navbar-desktop-disconnect-btn"
-                  role="menuitem"
-                  onClick={handleDisconnect}
-                  className="btn btn-sm btn-outline w-full whitespace-nowrap normal-case"
-                >
-                  Disconnect
-                </button>
-              </div>
-            )}
-          </li>
-          {isMounted && account && !isPolygonNetwork() && (
-            <li id="navbar-desktop-network-warning" className="text-xs text-warning normal-case" role="alert">
-              <span aria-label="Warning">⚠</span> Switch to Polygon
-            </li>
-          )}
-          {isMounted && swapUnlocked && (
-            <li>
-              <Link href="/swap" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">
-                Swap
-              </Link>
-            </li>
-          )}
-          {isMounted && mintUnlocked && (
-            <li>
-              <Link href="/mint" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">
-                Mint
-              </Link>
-            </li>
-          )}
-          {isMounted && coinkUnlocked && (
-            <li><Link href="/coink-console" className="btn btn-sm btn-outline border-pink-500 text-pink-400 uppercase hover:bg-pink-500 hover:border-pink-500">COINK Console</Link></li>
-          )}
-          {isMounted && (
-            <li>
-              <AddTokenButton id="navbar-desktop-add-token-btn" />
-            </li>
-          )}
-        </ul>
+      {controls}
+
+      <div className="navbar-end lg:hidden">
+        <FullscreenButton />
       </div>
     </div>
   );
