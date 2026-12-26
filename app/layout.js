@@ -48,11 +48,11 @@ export default function RootLayout({ children }) {
           <WalletProvider>
             <MuteProvider>
               {children}
+              <PigCursor />
             </MuteProvider>
           </WalletProvider>
           </SimulationProvider>
         </LanguageProvider>
-        <PigCursor />
         <HoofTrail />
       </body>
       {process.env.NODE_ENV === 'production' && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMute } from "./mute_context";
 
 const SIZE = 52;
 // Where the snout is in the drawing (44 x 44), facing each way.
@@ -18,11 +19,13 @@ const Leg = ({ x, fill, className }) => (
 
 // A little pig that takes the place of the mouse pointer. It walks while the
 // mouse moves, stands when it stops, and grunts when something is clicked.
-// Only for a mouse: touch screens never see it.
+// Only for a mouse: touch screens never see it. Only while the sound is on.
 export default function PigCursor() {
   const pig = useRef(null);
+  const { isMuted } = useMute();
 
   useEffect(() => {
+    if (isMuted) return;
     const el = pig.current;
     const root = document.documentElement;
     const grunt = new Audio("/sounds/pig-grunt.mp3");
@@ -80,7 +83,9 @@ export default function PigCursor() {
       window.clearTimeout(calm);
       root.classList.remove("pig-cursor");
     };
-  }, []);
+  }, [isMuted]);
+
+  if (isMuted) return null;
 
   return (
     <div ref={pig} className="pig-pointer" data-shown="false" data-facing="right" aria-hidden="true">
