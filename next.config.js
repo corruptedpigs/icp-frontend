@@ -26,6 +26,9 @@ const EnvPlugin = new webpack.EnvironmentPlugin({
 })
 
 module.exports = (phase) => ({
+  // Next blocks dev resources for hosts other than localhost, which leaves
+  // the page blank.
+  allowedDevOrigins: ["127.0.0.1"],
   // Stop `next dev` from writing AGENTS.md into the repository.
   agentRules: false,
   experimental: { agentUpgrade: false },
