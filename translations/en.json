@@ -1,4 +1,43 @@
 {
+  "causes": {
+    "title": "From the game to those in need",
+    "subtitle": "What the CPigs community helps make possible, through COINks",
+    "items": [
+      {
+        "org": "Full Plate Association",
+        "text": "Hot meals delivered to more families in the neighbourhood"
+      },
+      {
+        "org": "Four Paws Shelter",
+        "text": "Food and veterinary care for the animals taken in"
+      },
+      {
+        "org": "Young Bridge Project",
+        "text": "New workshops for the young people of the neighbourhood"
+      }
+    ]
+  },
+  "testimonials": {
+    "tag": "Example",
+    "items": [
+      {
+        "name": "Maria Example",
+        "org": "Full Plate Association",
+        "text": "The support of the CPigs community, through COINK, helped us take hot meals to more families. Thank you for turning a game into solidarity"
+      },
+      {
+        "name": "John Sample",
+        "org": "Four Paws Shelter",
+        "text": "Thanks to the donated COINKs we got food and veterinary care for our animals. Every burned card made a difference"
+      },
+      {
+        "name": "Rita Specimen",
+        "org": "Young Bridge Project",
+        "text": "With the funding from the CPigs community we opened new workshops for young people in the neighbourhood. It is good to know some people do more than talk"
+      }
+    ]
+  },
+  "gamesView": {"sound": "Play a sound when an opponent joins", "connecting": "Connecting wallet…", "waiting": "Waiting for opponent…", "signing": "Signing in…"},
   "hero": {
     "srTitle": "CPigs — Satire, Games & Technology Against Corruption",
     "kicker": "Satire · Games · Technology",
@@ -7,20 +46,23 @@
     "scroll": "Discover how"
   },
   "nav": {
+    "oinknomics": "Coinknomics",
+    "brand": "Not by the Hair of My Chinny-chin-chin",
     "fullscreen": "Full screen",
     "fullscreenExit": "Exit full screen",
     "games": "Games",
     "manual": "Good Deed of the Day",
     "community": "Community & Chat",
     "burn": "Burn & Coinks",
-    "media": "Community",
-    "enter": "Enter the World",
-    "pioneers": "Pioneers",
+    "media": "Quests & Community",
+    "enter": "Get Cards",
+    "pioneers": "CPiglets",
     "charities": "Charities",
-    "soundOn": "Sound off",
-    "soundOff": "Sound on"
+    "music": "Music",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
   },
-  "badge": "Social Impact · Collectible Cards · Social Impact · Collectible Cards",
+  "badge": "Collectible Cards · Social Impact · Decentralised Technologies ·",
   "game": {
     "errors": {
       "serviceUnavailable": "The game service is temporarily unavailable. Please try again shortly.",
@@ -46,9 +88,9 @@
     },
     "card2": {
       "tag": "Card Clash · Burn Power",
-      "title": "Strength Game",
+      "title": "Corrupted Pigs",
       "text": "Card confrontation based on Burn Power. The stronger your hand, the greater the impact — inside and outside the game.",
-      "cta": "Enter the Strength Game"
+      "cta": "Enter Corrupted Pigs"
     },
     "moreTitle": "More Than a Game",
     "moreText": "Behind the cards is a reflection on power, greed, and how easily we normalize what should shock us.",
@@ -103,6 +145,9 @@
     "chatConnectError": "Could not connect the wallet"
   },
   "burn": {
+    "coinkTitle": "Want some COINks?",
+    "coinkText": "Join the game, take on challenges, complete quests and earn COINks along the way. Or, if you don't like waiting for rewards, you can simply mint your own!",
+    "coinkCta": "Get COINks",
     "title": "Burn & Social Economy",
     "leftTitle": "What if helping could be more relaxed and fun?",
     "leftText": "Coinks are the energy of the CPigs community. When you burn a card, it leaves circulation and the corresponding Coinks go directly to a partner association chosen by the community.",
@@ -113,7 +158,7 @@
     "simSend": "Burn & Send",
     "simNote": "Demo simulation. No cards are burned here.",
     "simDone": "{coinks} Coinks sent to {assoc}!",
-    "tokenTitle": "Tokenomics",
+    "tokenTitle": "Coinknomics",
     "tokenText": "Each Coink has a defined destination. The largest share goes back to those who act: community and associations.",
     "tokenItems": [
       { "label": "Social Associations", "value": 40, "note": "Sent via direct burn" },
@@ -125,6 +170,9 @@
     "associations": ["Food Bank", "Refood", "Salvador Assoc.", "SOS Animal"]
   },
   "media": {
+    "previous": "Previous",
+    "next": "Next",
+    "songs": "Song list",
     "interviewTitle": "Interview with Pak H. Chau, CEO and founder of Moti",
     "pause": "Pause",
     "seek": "Seek in the recording",
@@ -132,45 +180,56 @@
     "audioSoon": "audio coming soon",
     "play": "Play",
     "expand": "Enlarge",
-    "title": "Meet the pigpen",
+    "title": "Meet the community",
     "subtitle": "CPigs also lives outside the screen: on the street, in audio, and in difficult conversations.",
-    "guerrillaTitle": "Guerrilla Marketing — Burn the Paper",
+    "guerrillaTitle": "Burn the Paper Challenge",
     "guerrillaText": "Filmed street actions: paper burning, questions lingering.",
     "videos": ["South Africa joins the challenge", "Burn corruption and win", "The founders take the challenge"],
     "placeholder": "Coming soon",
     "spacesTitle": "X Spaces — Good Deed Week",
     "spacesText": "Every Sunday, an open conversation about the week of good deeds.",
     "spacesLive": "Sunday · 9PM",
-    "journalismTitle": "Solutions Journalism",
+    "journalismTitle": "Interviews",
     "journalismText": "Interviews with those seeking answers rather than blame."
   },
   "pioneers": {
+    "airdrop": "Complete quests. Get AirDrops",
+    "meet": "Meet the community",
+    "tiers": {"piglet": "CPiglet", "pig": "CPig", "hog": "CHog", "boar": "CBoar", "orc": "COrc", "cpig": "CPiBorg"},
     "chips": "Early Access · Community · Rewards",
     "title": "Be part of the beginning.",
     "tagline": "Question. Participate. Act.",
     "subtitle": "Join from day one. Discover the project, take part in challenges and follow the next opportunities.",
-    "step1Title": "1. Join the Pioneers",
+    "step1Title": "1. Join the CPiglets",
     "step1Text": "Leave your email to get early access and news. We will send a confirmation message.",
     "step2Title": "2. Complete quests",
     "step2Text": "Follow us on X, join Discord and Telegram, and climb the ranking on Zealy.",
     "step3Title": "3. Earn rewards",
     "step3Text": "XP and ranking count for future rewards. Conditions will be announced later.",
     "formTitle": "Pre-registration form",
-    "button": "Become a Pioneer",
-    "questsButton": "Go to the quests",
+    "button": "Become a CPiglet",
+    "questsButton": "Quests",
     "note": "Pre-registration does not guarantee any token or reward. Quests run on Zealy, a third-party platform with its own terms and privacy policy."
   },
   "enter": {
-    "title": "Enter the CPigs World",
-    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For the \"Strength Game\" you'll need 3 Cards.",
+    "soon": "Under construction",
+    "communityTitle": "Join the pigpen",
+    "communityText": "Now that you know CPigs, it is time to meet the people who bring it to life. Discover the community, get to know its members and come be part of this adventure",
+    "communityButton": "Join the community",
+    "title": "Have fun with the CPigs games",
+    "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For \"Corrupted Pigs\" you'll need 3 Cards.",
     "need1": "1 Card",
     "need1sub": "Not the Pigs' Fault",
     "need3": "3 Cards",
-    "need3sub": "Strength Game",
+    "need3sub": "Corrupted Pigs",
     "button": "Get Cards",
     "note": "Cards give access to games and fuel the burn that funds associations."
   },
   "footer": {
+    "az": "from A to Z",
+    "soon": "Coming soon",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
     "tagline": "Satire · Games · Technology",
     "rights": "All rights reserved."
   },
@@ -198,5 +257,45 @@
     "error": "Could not load the charities. Please try again later.",
     "retry": "Try again",
     "seeAll": "See all charities"
+  },
+  "pigsFault": {
+    "corrupt": "Corrupt",
+    "moves": {
+      "inveja": "Moves CPig 6's vote against CPig 10",
+      "ira": "Picks CPig 9 to strike back at!",
+      "gula": "With 3 or more votes, picks CPig 2 to eliminate",
+      "paciencia": "Skips the vote and saves it doubled",
+      "clareza": "Checks CPig 7: corrupt!",
+      "humildade": "Cancels every vote against them",
+      "frugalidade": "Voids 1 vote against CPig 4",
+      "contencao": "With 3 votes, sees CPig 3's role",
+      "partilha": "If out, doubles CPig 4's vote",
+      "abundancia": "Hands their vote to CPig 5",
+      "ovelha": "Vote moved at random to CPig 8",
+      "raposa": "Steals CPig 8's power tonight"
+    },
+    "pure": "Pure",
+    "cards": {
+      "inveja": "Envy",
+      "ira": "Wrath",
+      "gula": "Gluttony",
+      "paciencia": "Patience",
+      "clareza": "Clarity",
+      "humildade": "Humility",
+      "frugalidade": "Frugality",
+      "contencao": "Restraint",
+      "partilha": "Sharing",
+      "abundancia": "Abundance",
+      "ovelha": "Confused Sheep",
+      "raposa": "Ditch Fox"
+    },
+    "special": "Special",
+    "controls": {
+      "mic": "Microphone",
+      "camera": "Camera",
+      "screen": "Share screen",
+      "players": "Participants",
+      "settings": "Settings"
+    }
   }
 }
