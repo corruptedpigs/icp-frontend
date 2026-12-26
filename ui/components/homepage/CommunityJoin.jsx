@@ -10,16 +10,27 @@ const COMMUNITIES = [
   { name: "Telegram", url: "https://t.me/cpigsgame" },
 ];
 
+// The social networks, shown with them in the footers only.
+const SOCIAL = [
+  { name: "X", url: "https://x.com/CorruptedPigs" },
+  { name: "TikTok", url: "", soon: true, note: "footer.soon" },
+];
+
 // Yellow and black tape, as on a building site.
 const TAPE = "repeating-linear-gradient(-45deg, #ffc22d 0 8px, #15101f 8px 16px)";
 
-// Phones show the whole invitation; the desktop footer takes only the buttons.
-export default function CommunityJoin({ buttonsOnly = false }) {
+// Phones show the whole invitation; the desktop footer takes only the buttons,
+// and the phone footer only the social networks.
+export default function CommunityJoin({ buttonsOnly = false, socialOnly = false }) {
   const { t } = useTranslations();
+
+  let shown = COMMUNITIES;
+  if (buttonsOnly) shown = [...SOCIAL, ...COMMUNITIES];
+  if (socialOnly) shown = SOCIAL;
 
   const buttons = (
       <div className="flex flex-wrap justify-center gap-4">
-        {COMMUNITIES.map(({ name, url, soon }) =>
+        {shown.map(({ name, url, soon, note = "enter.soon" }) =>
           soon ? (
             <span
               key={name}
@@ -30,7 +41,7 @@ export default function CommunityJoin({ buttonsOnly = false }) {
               <Construction className="size-4" aria-hidden="true" />
               {name}
               <span className="text-[0.65rem] font-medium normal-case tracking-normal text-muted-foreground">
-                {t("enter.soon")}
+                {t(note)}
               </span>
             </span>
           ) : (
@@ -48,7 +59,7 @@ export default function CommunityJoin({ buttonsOnly = false }) {
         )}
       </div>
   );
-  if (buttonsOnly) return buttons;
+  if (buttonsOnly || socialOnly) return buttons;
 
   return (
     <div data-reveal className="mt-16">

@@ -136,7 +136,15 @@
     "retry": "Tentar novamente",
     "empty": "Ainda não há boas ações para mostrar.",
     "uploadError": "Não foi possível guardar a imagem",
-    "chatTitle": "Partilha",
+    "chatTitle": "Chat da Partilha",
+    "chatYou": "Tu",
+    "chatExample": "Conversa de exemplo",
+    "chatExamples": {
+      "first": "Levei hoje um saco de arroz ao Banco Alimentar",
+      "second": "Boa! Eu passeei os cães do abrigo",
+      "mine": "Ofereci o almoço a um vizinho",
+      "third": "Vocês inspiram, amanhã é a minha vez"
+    },
     "chatSubtitle": "Fizeste a boa ação? Conta como correu e diz de tua justiça",
     "chatEmpty": "Ainda não há comentários",
     "chatPlaceholder": "Escreve o teu comentário...",
@@ -216,7 +224,7 @@
     "communityTitle": "Entra no curral",
     "communityText": "Agora que já conheces o CPigs, está na altura de conhecer quem lhe dá vida. Descobre a comunidade, conhece os seus membros e vem fazer parte desta aventura",
     "communityButton": "Junta-te à comunidade",
-    "title": "Diverte-te com os jogos CPigs",
+    "title": "Compra NFTs para jogar",
     "guide": "Para jogares \"A Culpa Não é dos Porcos\" precisas de 1 Carta. Para o \"Corrupted Pigs\" precisarás de 3 Cartas.",
     "need1": "1 Carta",
     "need1sub": "A Culpa Não é dos Porcos",
@@ -259,6 +267,38 @@
     "seeAll": "Ver todas as associações"
   },
   "pigsFault": {
+    "chose": {
+      "player": "Escolheu CPig {seat}",
+      "power": "Escolheu ativar o poder",
+      "nothing": "Escolheu não fazer nada"
+    },
+    "turn": {
+      "day": "Dia",
+      "night": "Noite",
+      "noVideo": "Câmara desligada"
+    },
+    "player": {
+      "enlarge": "Ampliar a carta",
+      "close": "Fechar a carta",
+      "round": "Ronda 2",
+      "loreTitle": "A noite em que o celeiro ardeu",
+      "lore": "O milho da aldeia desapareceu e o celeiro amanheceu em cinzas. Cada porco jura que estava a dormir, mas há pegadas de lama até à porta do conselho",
+      "news": "Jogadas",
+      "events": {
+        "vote": "O CPig 10 recebeu 3 votos na última ronda",
+        "night": "Alguém mexeu nos votos durante a noite",
+        "out": "Ninguém saiu do curral, por enquanto"
+      },
+      "card": "A tua carta",
+      "choose": "Escolhe a ação",
+      "actions": {
+        "investigate": "Investigar",
+        "vote": "Votar"
+      },
+      "target": "Escolhe o jogador",
+      "confirm": "Confirmar",
+      "confirmed": "Ação escolhida"
+    },
     "corrupt": "Corruptos",
     "moves": {
       "inveja": "Troca os votos do CPig 6 para votar contra o CPig 10",

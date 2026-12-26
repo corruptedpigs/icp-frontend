@@ -136,7 +136,15 @@
     "retry": "Try again",
     "empty": "No good deeds to show yet.",
     "uploadError": "The image could not be saved",
-    "chatTitle": "Share",
+    "chatTitle": "Sharing Chat",
+    "chatYou": "You",
+    "chatExample": "Example conversation",
+    "chatExamples": {
+      "first": "I took a bag of rice to the food bank today",
+      "second": "Nice! I walked the shelter dogs",
+      "mine": "I treated a neighbour to lunch",
+      "third": "You inspire me, tomorrow is my turn"
+    },
     "chatSubtitle": "Did you do the good deed? Tell us how it went and have your say",
     "chatEmpty": "No comments yet",
     "chatPlaceholder": "Write your comment...",
@@ -216,7 +224,7 @@
     "communityTitle": "Join the pigpen",
     "communityText": "Now that you know CPigs, it is time to meet the people who bring it to life. Discover the community, get to know its members and come be part of this adventure",
     "communityButton": "Join the community",
-    "title": "Have fun with the CPigs games",
+    "title": "Buy NFTs to play",
     "guide": "To play \"Not the Pigs' Fault\" you need 1 Card. For \"Corrupted Pigs\" you'll need 3 Cards.",
     "need1": "1 Card",
     "need1sub": "Not the Pigs' Fault",
@@ -259,6 +267,38 @@
     "seeAll": "See all charities"
   },
   "pigsFault": {
+    "chose": {
+      "player": "Chose CPig {seat}",
+      "power": "Chose to use their power",
+      "nothing": "Chose to do nothing"
+    },
+    "turn": {
+      "day": "Day",
+      "night": "Night",
+      "noVideo": "Camera off"
+    },
+    "player": {
+      "enlarge": "Enlarge the card",
+      "close": "Close the card",
+      "round": "Round 2",
+      "loreTitle": "The night the barn burned",
+      "lore": "The village corn is gone and the barn woke up in ashes. Every pig swears they were asleep, yet muddy hoofprints lead to the council door",
+      "news": "Moves",
+      "events": {
+        "vote": "CPig 10 got 3 votes last round",
+        "night": "Someone tampered with the votes overnight",
+        "out": "Nobody has left the pen, for now"
+      },
+      "card": "Your card",
+      "choose": "Choose your action",
+      "actions": {
+        "investigate": "Investigate",
+        "vote": "Vote"
+      },
+      "target": "Choose the player",
+      "confirm": "Confirm",
+      "confirmed": "Action chosen"
+    },
     "corrupt": "Corrupt",
     "moves": {
       "inveja": "Moves CPig 6's vote against CPig 10",

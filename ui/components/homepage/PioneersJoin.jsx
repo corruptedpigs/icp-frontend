@@ -13,7 +13,7 @@ const steps = ["step1", "step2", "step3"];
 const tiers = ["piglet", "pig", "hog", "boar", "orc", "cpig"];
 
 // The three steps, the six ranks and the way to the quests.
-export default function PioneersJoin() {
+export default function PioneersJoin({ guide }) {
   const { t } = useTranslations();
 
   return (
@@ -75,6 +75,7 @@ export default function PioneersJoin() {
           {t("pioneers.questsButton")}{" "}
           <ExternalLink className="size-4" />
         </a>
+        {guide && <p className="mx-auto mt-6 max-w-2xl text-sm font-bold text-foreground">{guide}</p>}
         <p className="mx-auto mt-4 max-w-2xl text-xs text-foreground">{t("pioneers.note")}</p>
     </div>
   );

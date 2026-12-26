@@ -49,6 +49,7 @@ const GLOSSARY = [
   ["Strength", "Strength", { page: "/games" }],
   ["Tecnologias Descentralizadas", "Decentralised Technologies"],
   ["Telegram", "Telegram", { url: "https://t.me/cpigsgame" }],
+  ["TikTok", "TikTok"],
   ["Transparência", "Transparency"],
   ["Vício", "Vice"],
   ["Virtude", "Virtue"],

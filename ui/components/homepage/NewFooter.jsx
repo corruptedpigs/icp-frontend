@@ -6,6 +6,7 @@ import { useTranslations } from "../../../app/components/LanguageContext";
 import { changeView } from "./ViewCurtain";
 import { RotatingBadge } from "./RotatingBadge";
 import GlossaryFooter from "./GlossaryFooter";
+import CommunityJoin from "./CommunityJoin";
 import { useIsPhone } from "./useIsPhone";
 
 const NewFooter = () => {
@@ -32,6 +33,7 @@ const NewFooter = () => {
           <RotatingBadge size={72} />
         </Link>
         <p className="font-display text-lg uppercase text-primary">{t("footer.tagline")}</p>
+        <CommunityJoin socialOnly />
         <p className="text-xs text-muted-foreground">
           &copy; {new Date().getFullYear()} CPigs. {t("footer.rights")}
         </p>
