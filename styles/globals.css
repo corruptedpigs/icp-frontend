@@ -291,6 +291,197 @@ hr {
   }
 }
 
+/* Games section backdrop: the same tall scene by night, or by day in light mode */
+.games-bg {
+  /* The top gradient carries on from the dark foot of the hero */
+  background: linear-gradient(180deg, #0d0b14, transparent 10rem),
+    url(/games-trail.webp) 25% bottom / cover no-repeat;
+}
+
+/* At night the sections below the top of each landing view share one picture
+   (StoryBackdrop.jsx), in place of their own backdrops. Light mode keeps those. The picture is split in
+   bands so that it is never stretched: each part is the whole image, showing only
+   its own band, and a blurred copy fills whatever is left between them. */
+.story {
+  position: relative;
+  width: 100%;
+}
+
+.story-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.story-backdrop > * {
+  position: absolute;
+}
+
+html:not(.light) .story :is(.games-bg, .burn-market) {
+  display: none;
+}
+
+.story-fill {
+  inset: 0;
+  background: url(/story-night.webp) center / 100% 100% no-repeat;
+  filter: blur(40px) brightness(0.55);
+}
+
+.story-part {
+  left: 50%;
+  translate: -50% 0;
+  width: max(100%, 30rem);
+  aspect-ratio: 941 / 1672;
+  background: url(/story-night.webp) center / cover no-repeat;
+}
+
+.story-furnace {
+  top: 36%;
+  translate: -50% -52%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 24%, black 36%, black 70%, transparent 86%);
+  mask-image: linear-gradient(180deg, transparent 24%, black 36%, black 70%, transparent 86%);
+}
+
+.story-lava {
+  top: 64%;
+  translate: -50% -72%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 52%, black 64%, black 80%, transparent 94%);
+  mask-image: linear-gradient(180deg, transparent 52%, black 64%, black 80%, transparent 94%);
+}
+
+/* Only wide screens need the second stretch of ground */
+.story-lava-next {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .story-backdrop > .story-lava-next {
+    display: block;
+  }
+}
+
+.story-prints {
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 58%, black 74%, black 94%, transparent);
+  mask-image: linear-gradient(180deg, transparent 58%, black 74%, black 94%, transparent);
+}
+
+/* Carries on from the dark foot of the hero's video */
+html:not(.light) .story > section:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16rem;
+  background: linear-gradient(180deg, #0d0b14, transparent);
+  pointer-events: none;
+}
+
+.story > section,
+.story > footer {
+  position: relative;
+}
+
+html:not(.light) .story > :is(section, footer) {
+  border-top: 0;
+}
+
+/* The second view starts on the fire, in place of the market */
+html:not(.light) .story #pioneiros {
+  min-height: 0;
+  border-top: 0;
+  padding-bottom: 5rem;
+}
+
+html:not(.light) .story .pioneers-backdrop {
+  display: none;
+}
+
+/* Less air between the sections, and room for the hoofprints at the end */
+html:not(.light) .story #jogos {
+  padding-bottom: 3rem;
+}
+
+html:not(.light) .story #manual {
+  padding-block: 3rem;
+}
+
+html:not(.light) .story #burn {
+  border-top: 0;
+  padding-top: 3rem;
+  padding-bottom: 18rem;
+}
+
+@media (min-width: 768px) {
+  .story-part {
+    width: max(100%, 75rem);
+  }
+
+  /* Larger behind the middle sections, to cover more of their height */
+  .story-furnace,
+  .story-lava {
+    width: max(100%, 90rem);
+  }
+
+  /* The furnace itself sits right behind the carousel, at the top */
+  .story-furnace {
+    top: 22rem;
+    translate: -50% -55%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 32%, black 42%, black 72%, transparent 87%);
+    mask-image: linear-gradient(180deg, transparent 32%, black 42%, black 72%, transparent 87%);
+  }
+
+  /* Sharp ground from where the furnace fades to where the hoofprints begin, so
+     the blurred copy does not show. Laid twice, the second one mirrored, and
+     cut below the furnace so that it is not seen again. */
+  .story-lava {
+    top: 58rem;
+    width: max(135%, 100rem);
+    translate: -50% -66%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 58%, black 66%, black 80%, transparent 90%);
+    mask-image: linear-gradient(180deg, transparent 58%, black 66%, black 80%, transparent 90%);
+  }
+
+  .story-lava-next {
+    top: 115rem;
+    scale: -1 1;
+  }
+
+  .story-prints {
+    -webkit-mask-image: linear-gradient(180deg, transparent 58%, black 70%, black 94%, transparent);
+    mask-image: linear-gradient(180deg, transparent 58%, black 70%, black 94%, transparent);
+  }
+
+  html:not(.light) .story > section:first-of-type::before {
+    height: 8rem;
+  }
+}
+
+/* The scene behind the daily good deed, faded out at its foot too */
+.games-bg.manual-bg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10rem;
+  background: linear-gradient(180deg, transparent, #0d0b14);
+}
+
+/* Keeps the copy readable over the clouds and flames */
+.games-content h2,
+.games-content > p,
+.games-content > div > p {
+  text-shadow: 0 1px 3px rgba(13, 11, 20, 0.9), 0 0 24px rgba(13, 11, 20, 0.8);
+}
+
+.games-content > p,
+.games-content > div > p {
+  color: hsl(var(--foreground));
+}
+
+.games-content .glass-card {
+  background: rgba(13, 11, 20, 0.78);
+}
+
 /* Phones: a tall image shown whole at the foot of the hero, with its sky colour
    carried up behind the copy. The extra padding leaves the pigs clear below the
    rotating badge. 173.4vw is the height of the 941x1632 images. */
@@ -312,6 +503,90 @@ hr {
   }
 }
 
+/* "Be part of the beginning": the market. On small screens it sits at the foot
+   of the section, with padding so it shows below the button. */
+.pioneers-section {
+  padding-bottom: 14rem;
+}
+
+.pioneers-backdrop {
+  bottom: 0;
+  height: max(56.25vw, 22rem);
+  background: url(/burn-market.webp) center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 88%, transparent);
+}
+
+/* On desktop it fills the whole section, from the top */
+@media (min-width: 1024px) {
+  .pioneers-section {
+    min-height: min(50vw, 60rem);
+    padding-bottom: 7rem;
+  }
+
+  .pioneers-backdrop {
+    top: 0;
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, black 14%, black 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, black 14%, black 88%, transparent);
+  }
+}
+
+.pioneers-section h2,
+.pioneers-section p {
+  text-shadow: 0 1px 3px rgba(13, 11, 20, 0.9), 0 0 16px rgba(13, 11, 20, 0.8);
+}
+
+/* Burn and economy: the market, fading into the page above and below */
+.burn-market {
+  height: max(56.25vw, 31.5rem);
+  background: url(/burn-market.webp) center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 88%, transparent);
+}
+
+/* On desktop the market fills the whole section, from the top */
+@media (min-width: 1024px) {
+  .burn-market {
+    top: 0;
+    height: auto;
+    background-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, transparent, black 14%, black 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, black 14%, black 88%, transparent);
+  }
+}
+
+/* Between the two landing views (ViewCurtain.jsx): the portal appears, and the
+   page goes through it into the other view. Under the navbar. */
+.view-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: url(/portal-forge.webp) center / cover no-repeat #14061c;
+  /* The middle of the ring */
+  transform-origin: 51% 50%;
+}
+
+.view-curtain-cover {
+  animation: view-cover 0.7s ease-in both;
+}
+
+.view-curtain-leave {
+  animation: view-leave 0.9s cubic-bezier(0.55, 0, 0.8, 0.45) both;
+}
+
+@keyframes view-cover {
+  from { opacity: 0; transform: scale(1); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes view-leave {
+  from { opacity: 1; transform: scale(1.18); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: scale(4); }
+}
+
 /* The pig hoofprints that follow the mouse, glowing like embers */
 .hoof-print {
   position: absolute;
@@ -326,6 +601,62 @@ hr {
   10% { opacity: 0.95; scale: 1; }
   45% { opacity: 0.7; }
   100% { opacity: 0; scale: 0.92; }
+}
+
+/* "Enter the world": the room with the seated pig. On phones it simply covers
+   the section; on larger screens it is shown whole across the top. */
+.enter-room {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(ellipse 55% 70% at center, rgba(13, 11, 20, 0.75), rgba(13, 11, 20, 0.2)), url(/enter-bg.webp);
+  background-position: center;
+  background-size: cover;
+}
+
+@media (min-width: 768px) {
+  .enter-room {
+    bottom: auto;
+    /* No shade over the middle here: the text carries its own shadow. */
+    background-image: url(/enter-lounge.webp);
+    /* Toned down to sit with the first view */
+    filter: brightness(0.72) saturate(0.92);
+    height: max(56.25vw, 40rem);
+    -webkit-mask-image: linear-gradient(180deg, black 82%, transparent);
+    mask-image: linear-gradient(180deg, black 82%, transparent);
+  }
+}
+
+#entrar h2,
+#entrar > div > p {
+  text-shadow: 0 1px 3px rgba(13, 11, 20, 1), 0 0 14px rgba(13, 11, 20, 0.95);
+}
+
+/* The menu sits on pictures until the page scrolls: a shadow keeps it readable */
+html:not(.light) .top-menu {
+  text-shadow: 0 1px 2px rgba(13, 11, 20, 1), 0 0 10px rgba(13, 11, 20, 0.95);
+}
+
+/* Desktop: the COINks invitation and the testimonials make the first view
+   longer. One more stretch of lava keeps the blurred fill from showing there,
+   and the footer follows closely. */
+.story-lava-coinks {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .story:has(#burn) .story-lava-coinks {
+    display: block;
+    bottom: 26rem;
+    height: 80rem;
+    aspect-ratio: auto;
+    background-position: center 85%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 76%, transparent);
+    mask-image: linear-gradient(180deg, transparent, black 30%, black 76%, transparent);
+  }
+
+  html:not(.light) .story #burn {
+    padding-bottom: 2rem;
+  }
 }
 
 /* The mouse pointer is a little pig (PigCursor.jsx) */

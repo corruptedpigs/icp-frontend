@@ -3,6 +3,8 @@
 import { ExternalLink, Swords, Search } from "lucide-react";
 import Image from "next/image";
 import CardCarousel from "./CardCarousel";
+import { changeView } from "./ViewCurtain";
+import { isPhone } from "./useIsPhone";
 import { useTranslations } from "../../../app/components/LanguageContext";
 
 const GamesSection = () => {
@@ -31,16 +33,15 @@ const GamesSection = () => {
   ];
 
   return (
-    <section id="jogos" className="relative border-t border-border/60 pb-40 pt-6 lg:pb-64 lg:pt-10">
-      {/* Anchored to the bottom; its top edge fades out before the carousel. */}
+    <section id="jogos" className="relative pb-40 pt-6 lg:pb-64 lg:pt-10">
+      {/* Anchored to the bottom, so the hoofprints always show. */}
       <div
-        className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat [mask-image:linear-gradient(180deg,transparent_25%,black_65%)]"
-        style={{ backgroundImage: "url(/games-trail.webp)" }}
+        className="games-bg absolute inset-0"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-7xl px-4">
+      <div className="games-content relative mx-auto max-w-7xl px-4">
         <CardCarousel />
-        <h2 data-reveal className="max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
+        <h2 id="jogos-titulo" data-reveal className="scroll-mt-28 max-w-4xl text-balance text-3xl uppercase leading-tight sm:text-4xl lg:text-5xl">
           {t("games.title")}
         </h2>
         <div data-reveal className="mt-8 grid max-w-4xl gap-4 text-muted-foreground md:grid-cols-2">
@@ -73,6 +74,11 @@ const GamesSection = () => {
                 <p className="mt-3 text-sm text-muted-foreground">{g.text}</p>
                 <a
                   href={g.href}
+                  onClick={(e) => {
+                    // The game views are part of the site: go there through the portal.
+                    if (!g.href.startsWith("/") || isPhone() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                    if (changeView(g.href)) e.preventDefault();
+                  }}
                   target={g.href.startsWith("http") ? "_blank" : undefined}
                   rel={g.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-foreground transition-colors hover:bg-accent/90"
