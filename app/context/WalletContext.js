@@ -50,7 +50,12 @@ const NFT_ABI = [
   'function packPrice() view returns (uint256)',
   'function PACK_SIZE() view returns (uint256)',
   'function totalMinted() view returns (uint256)',
-  'function MAX_SUPPLY() view returns (uint256)'
+  'function MAX_SUPPLY() view returns (uint256)',
+  // Burning (see docs/BURN_PLAN.md)
+  'function burn(uint256 tokenId)',
+  'function burnedCount(address account) view returns (uint256)',
+  'function getBurnPower(uint256 tokenId) view returns (uint256)',
+  'event TokenBurned(uint256 indexed tokenId, address indexed owner, address indexed caller)'
 ];
 
 export function WalletProvider({ children }) {
@@ -407,6 +412,52 @@ export function WalletProvider({ children }) {
     return total;
   }, [nftSinglePrice, nftPackPrice]);
 
+  // ── NFT Burning ──────────────────────────────────────────────
+
+  const [burnedCount, setBurnedCount] = useState(null);
+
+  const refreshBurnedCount = useCallback(async () => {
+    if (simulation || !provider || !account || !isPolygonNetwork()) {
+      setBurnedCount(null);
+      return null;
+    }
+    try {
+      const nftContract = new Contract(DEFAULT_NFT_ADDRESS, NFT_ABI, provider);
+      const count = Number(await nftContract.burnedCount(account));
+      setBurnedCount(count);
+      return count;
+    } catch (error) {
+      console.error('Error fetching burned count:', error);
+      setBurnedCount(null);
+      return null;
+    }
+  }, [simulation, provider, account, isPolygonNetwork]);
+
+  useEffect(() => {
+    refreshBurnedCount();
+  }, [refreshBurnedCount, chainId]);
+
+  // Burns one owned card. Rechecks owner and simulates the call first, so a
+  // revert surfaces before the wallet asks for a signature. Returns the sent tx.
+  const burnNft = useCallback(async (tokenId) => {
+    if (simulation) throw new Error('Burning is not available in simulation mode');
+    if (!provider || !account) throw new Error('Wallet not connected');
+    if (!isPolygonNetwork()) throw new Error('Switch to Polygon to burn');
+    if (tokenId === null || tokenId === undefined) throw new Error('Missing token id');
+    const signer = await provider.getSigner();
+    const signerAddress = await signer.getAddress();
+    if (signerAddress.toLowerCase() !== account.toLowerCase()) {
+      throw new Error('The wallet account changed. Reconnect and try again.');
+    }
+    const nftContract = new Contract(DEFAULT_NFT_ADDRESS, NFT_ABI, signer);
+    const owner = await nftContract.ownerOf(tokenId);
+    if (owner.toLowerCase() !== account.toLowerCase()) {
+      throw new Error('This card is no longer in your wallet.');
+    }
+    await nftContract.burn.staticCall(tokenId);
+    return nftContract.burn(tokenId);
+  }, [simulation, provider, account, isPolygonNetwork]);
+
   const switchToPolygon = async () => {
     if (!window.ethereum) return;
 
@@ -469,7 +520,12 @@ export function WalletProvider({ children }) {
     mintOneNft,
     mintNftPacks,
     calculateMintCost,
-    DEFAULT_NFT_ADDRESS
+    DEFAULT_NFT_ADDRESS,
+
+    // NFT burning
+    burnedCount,
+    refreshBurnedCount,
+    burnNft
   };
 
   return (
