@@ -27,13 +27,9 @@ const ManualSection = () => {
   if (!ready) return null;
 
   return (
-    <section id="manual" className="relative border-t border-border/60 py-20 lg:py-28">
-      <div
-        className="absolute inset-0 bg-cover bg-bottom"
-        style={{ backgroundImage: "url(/manual-bg.webp)" }}
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-7xl px-4">
+    <section id="manual" className="relative py-20 lg:py-28">
+      <div className="games-bg manual-bg absolute inset-0" aria-hidden="true" />
+      <div className="games-content relative mx-auto max-w-7xl px-4">
         <h2 data-reveal className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("manual.title")}</h2>
         <p data-reveal className="mt-4 max-w-2xl text-muted-foreground">{t("manual.subtitle")}</p>
 
