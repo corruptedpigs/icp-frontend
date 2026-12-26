@@ -3,6 +3,7 @@
 import { ArrowDown } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 import { RotatingBadge } from "./RotatingBadge";
+import HeroBackdrop from "./HeroBackdrop";
 
 const HeroSection = () => {
   const { t, ready } = useTranslations();
@@ -10,21 +11,9 @@ const HeroSection = () => {
 
   return (
     <section id="topo" className="relative overflow-hidden pt-20">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/hero-fire.webp)" }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(13,11,20,0.82) 25%, rgba(13,11,20,0.35) 60%, rgba(13,11,20,0.15)), linear-gradient(180deg, rgba(13,11,20,0.2) 75%, #0d0b14)",
-        }}
-        aria-hidden="true"
-      />
+      <HeroBackdrop />
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-16 lg:pt-10">
+      <div className="hero-content relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-16 lg:pt-10">
         <div className="rise">
           <p className="mb-5 inline-block rounded-full border border-accent/50 bg-white/[0.04] px-4 py-1 font-heading text-[0.7rem] uppercase tracking-[0.25em] text-accent backdrop-blur-md">
             {t("hero.kicker")}
