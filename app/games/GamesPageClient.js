@@ -62,7 +62,7 @@ export default function GamesPageClient() {
         title={joining ? (isConnecting ? "Connecting wallet…" : isWaiting ? "Waiting for opponent…" : "Signing in…") : undefined}
       >
         {joining ? (
-          <div className="relative card xs:w-32 md:w-auto image-full shadow-xl shadow-cyan-700 overflow-hidden">
+          <div className="relative card w-[min(260px,calc(100vw-2rem))] image-full shadow-xl shadow-cyan-700 overflow-hidden">
             <img src={image} alt={`${title} Game`} className="w-full h-auto object-cover" />
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white">
               <span className="loading loading-spinner loading-lg" />

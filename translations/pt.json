@@ -7,6 +7,8 @@
     "scroll": "Descobre como"
   },
   "nav": {
+    "fullscreen": "Ecrã inteiro",
+    "fullscreenExit": "Sair do ecrã inteiro",
     "games": "Jogos",
     "manual": "Boa Ação do Dia",
     "community": "Comunidade & Chat",

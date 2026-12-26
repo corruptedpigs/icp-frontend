@@ -7,6 +7,8 @@
     "scroll": "Discover how"
   },
   "nav": {
+    "fullscreen": "Full screen",
+    "fullscreenExit": "Exit full screen",
     "games": "Games",
     "manual": "Good Deed of the Day",
     "community": "Community & Chat",

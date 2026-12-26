@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CtaGoogleAnalytics from "../cta_google_analytics";
+import FullscreenButton from "./FullscreenButton";
 
 const Navbar = ( ) => {
   return (
@@ -48,6 +49,10 @@ const Navbar = ( ) => {
           <li className="text-2xl"><Link href="/about">Team</Link></li>
           <li className="text-2xl"><Link href="/#about">FAQ</Link></li>
         </ul>
+        <FullscreenButton />
+      </div>
+      <div className="navbar-end lg:hidden">
+        <FullscreenButton />
       </div>
     </div>
   )
