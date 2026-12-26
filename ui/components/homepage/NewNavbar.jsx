@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Volume2, VolumeX } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 import LanguageToggle from "../../../app/components/LanguageToggle";
+import MusicPlayer from "./MusicPlayer";
 import Link from 'next/link';
 import FullscreenButton from "./FullscreenButton";
 import { isFlagUnlocked } from '../../../app/utils/featureFlags';
@@ -21,7 +22,6 @@ const NewNavbar = () => {
   const { t, ready } = useTranslations();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
   const [coinkUnlocked, setCoinkUnlocked] = useState(false);
 
   useEffect(() => {
@@ -73,17 +73,7 @@ const NewNavbar = () => {
           ))}
         </nav>
 
-        <button
-          onClick={() => setSoundOn(!soundOn)}
-          className={`ml-auto grid size-9 place-items-center rounded-full border backdrop-blur-md transition-all lg:ml-4 ${
-            soundOn
-              ? "border-accent/60 bg-accent/15 text-accent shadow-[0_0_18px_rgba(255,194,45,0.45)]"
-              : "border-border/60 bg-white/[0.04] text-muted-foreground hover:text-foreground"
-          }`}
-          aria-label={soundOn ? t("nav.soundOff") : t("nav.soundOn")}
-        >
-          {soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
-        </button>
+        <MusicPlayer />
 
         <LanguageToggle />
 
