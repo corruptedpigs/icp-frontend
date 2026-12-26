@@ -13,14 +13,14 @@ const AboutSection = () => {
       tag: t("games.game1.tag"),
       title: t("games.game1.title"),
       description: t("games.game1.description"),
-      image: "/not-the-pigs-fault.png",
+      image: "/images/homepage/not-the-pigs-fault.png",
       cta: { label: t("games.game1.cta"), href: "https://pigs-blame-game.base44.app/" },
     },
     {
       tag: t("games.game2.tag"),
       title: t("games.game2.title"),
       description: t("games.game2.description"),
-      image: "/cpigs-card-back.png",
+      image: "/images/homepage/cpigs-card-back.png",
       cta: { label: t("games.game2.cta"), href: "/games" },
     },
   ];
@@ -93,7 +93,7 @@ const AboutSection = () => {
           </div>
           <div className="relative w-full md:w-2/5 lg:w-1/2 h-56 md:h-auto overflow-hidden flex-shrink-0">
             <Image
-              src="/pigres-demoniacos.png"
+              src="/images/homepage/pigres-demoniacos.png"
               alt="Corrupted Pigs surrounded by flaming boars"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
               height={350}

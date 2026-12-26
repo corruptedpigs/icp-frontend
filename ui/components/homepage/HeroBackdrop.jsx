@@ -11,7 +11,7 @@ const HeroBackdrop = () => (
       playsInline
       aria-hidden="true"
     >
-      <source src="/hero-fire.mp4" type="video/mp4" media="(min-width: 640px)" />
+      <source src="/images/homepage/hero/hero-fire.mp4" type="video/mp4" media="(min-width: 640px)" />
     </video>
     <div className="hero-shade absolute inset-0" aria-hidden="true" />
   </>

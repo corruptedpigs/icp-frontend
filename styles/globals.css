@@ -261,7 +261,7 @@ hr {
 /* Hero backdrop. ThemeToggle.jsx puts .light on <html>. The light shade stays
    dark on the left and at the top so the headline and navbar remain readable. */
 .hero-bg {
-  background-image: url(/hero-fire.webp);
+  background-image: url(/images/homepage/hero/hero-fire.webp);
 }
 
 .hero-shade {
@@ -296,7 +296,7 @@ hr {
    rotating badge. 173.4vw is the height of the 941x1632 images. */
 @media (max-width: 639px) {
   .hero-bg {
-    background: #090115 url(/hero-fire-mobile.webp) bottom / 100% auto no-repeat;
+    background: #090115 url(/images/homepage/hero/hero-fire-mobile.webp) bottom / 100% auto no-repeat;
   }
 
   .hero-shade {
