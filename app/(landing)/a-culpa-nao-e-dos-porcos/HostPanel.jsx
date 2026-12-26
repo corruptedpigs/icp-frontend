@@ -3,10 +3,13 @@
 import { useState } from "react";
 
 import { useTranslations } from "../../../app/components/LanguageContext";
+import SidePanel from "./SidePanel";
 
 // Mockup of a round seen by the host: who holds which card and what each one did
 // with it. Names and moves are invented.
-const player = (seat, nick, key, card = `/pigs-fault/${key}.webp`) => ({ seat, nick, key, card });
+// `choice` is what the player has already done this round: the seat they picked,
+// "power" or "nothing". Those still to play have none.
+const player = (seat, nick, key, choice, card = `/pigs-fault/${key}.webp`) => ({ seat, nick, key, choice, card });
 
 // The two panels, left and right, and the groups listed in each.
 const SIDES = [
@@ -14,27 +17,27 @@ const SIDES = [
     {
       title: "corrupt",
       players: [
-        player(3, "Trufa Negra", "inveja"),
-        player(7, "Barão da Lama", "ira"),
-        player(11, "Dona Bolota", "gula", "/cards/large/gula.webp"),
+        player(3, "Trufa Negra", "inveja", 10),
+        player(7, "Barão da Lama", "ira", 9),
+        player(11, "Dona Bolota", "gula", 2, "/cards/large/gula.webp"),
       ],
     },
     {
       title: "special",
-      players: [player(1, "Lã Tonta", "ovelha"), player(12, "Dente Fino", "raposa")],
+      players: [player(1, "Lã Tonta", "ovelha", 8), player(12, "Dente Fino", "raposa", 8)],
     },
   ],
   [
     {
       title: "pure",
       players: [
-        player(2, "Flor do Curral", "paciencia"),
-        player(4, "Olho Vivo", "clareza"),
-        player(5, "Zé Modesto", "humildade"),
-        player(6, "Tia Poupada", "frugalidade"),
+        player(2, "Flor do Curral", "paciencia", "nothing"),
+        player(4, "Olho Vivo", "clareza", 7),
+        player(5, "Zé Modesto", "humildade", "power"),
+        player(6, "Tia Poupada", "frugalidade", 4),
         player(8, "Meio Prato", "contencao"),
         player(9, "Pão Amigo", "partilha"),
-        player(10, "Mãos Largas", "abundancia"),
+        player(10, "Mãos Largas", "abundancia", 5),
       ],
     },
   ],
@@ -53,16 +56,17 @@ const HostPanel = () => {
     onBlur: () => setShown(null),
   });
 
-  // The lists float over the margins of the picture, the corrupt and the
-  // special on the left, the pure on the right; on narrow windows they sit under it. The card is kept
-  // outside them: the blur would otherwise hold it inside its panel.
+  const chose = ({ choice }) =>
+    typeof choice === "number"
+      ? t("pigsFault.chose.player").replace("{seat}", choice)
+      : t(`pigsFault.chose.${choice}`);
+
+  // The corrupt and the special are on the left, the pure on the right. The card
+  // is kept outside the panels: their blur would otherwise hold it inside.
   return (
     <>
       {SIDES.map((groups, right) => (
-        <aside
-          key={right}
-          className={`px-2 py-2 md:absolute md:top-2 md:max-h-[calc(100%-1rem)] md:w-[14.4%] md:min-w-[11rem] md:overflow-y-auto md:rounded-xl md:border md:border-border md:bg-background/30 md:backdrop-blur-[6px] ${right ? "md:right-2" : "md:left-2"}`}
-        >
+        <SidePanel key={right} right={right}>
           {groups.map((group) => (
             <div key={group.title} className="mt-3 first:mt-0">
               <h2 className="text-xs font-black uppercase tracking-wider text-accent">{t(`pigsFault.${group.title}`)}</h2>
@@ -70,7 +74,8 @@ const HostPanel = () => {
                 {group.players.map((p) => (
                   <li
                     key={p.seat}
-                    className="cursor-help rounded-lg border border-border bg-card/30 px-2 py-1 leading-tight transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none"
+                    // A shocking pink outline marks who has already played.
+                    className={`cursor-help rounded-lg border-2 bg-card/30 px-2 py-1 leading-tight transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none ${p.choice ? "border-[#ff1493] shadow-[0_0_8px_#ff1493]" : "border-border"}`}
                     {...shows({ ...p, right })}
                   >
                     <p className="text-xs font-bold text-foreground">CPig {p.seat} · {p.nick}</p>
@@ -81,16 +86,25 @@ const HostPanel = () => {
               </ul>
             </div>
           ))}
-        </aside>
+        </SidePanel>
       ))}
 
       {shown && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={shown.card}
-          alt={t(`pigsFault.cards.${shown.key}`)}
-          className={`pointer-events-none fixed left-4 top-1/2 z-40 h-[min(70svh,34rem)] w-auto -translate-y-1/2 rounded-xl shadow-2xl ${shown.right ? "md:left-auto md:right-[calc(max(11rem,14.4vw)+1rem)]" : "md:left-[calc(max(11rem,14.4vw)+1rem)]"}`}
-        />
+        <div
+          className={`pointer-events-none fixed left-4 top-1/2 z-[60] flex -translate-y-1/2 flex-col items-center gap-3 ${shown.right ? "md:left-auto md:right-[calc(max(11rem,14.4vw)+1rem)]" : "md:left-[calc(max(11rem,14.4vw)+1rem)]"}`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={shown.card}
+            alt={t(`pigsFault.cards.${shown.key}`)}
+            className="h-[min(65svh,34rem)] w-auto rounded-xl shadow-2xl"
+          />
+          {shown.choice && (
+            <p className="rounded-full border-2 border-accent bg-black/90 px-5 py-2 text-sm font-black uppercase tracking-wider text-accent shadow-2xl">
+              {chose(shown)}
+            </p>
+          )}
+        </div>
       )}
     </>
   );

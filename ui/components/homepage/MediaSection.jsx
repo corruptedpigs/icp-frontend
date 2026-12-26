@@ -33,22 +33,7 @@ const MediaSection = () => {
         <h2 data-reveal className="text-3xl uppercase sm:text-4xl lg:text-5xl">{t("media.title")}</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">{t("media.subtitle")}</p>
 
-        <article data-reveal className="glass-card mt-12 p-8">
-          <h3 className="flex items-center justify-center gap-2 font-display text-2xl uppercase">
-            <Flame className="size-6 text-accent" /> {t("media.guerrillaTitle")}
-          </h3>
-          <p className="mt-2 text-center text-base text-foreground">{t("media.guerrillaText")}</p>
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {titles.map((title, i) => (
-              <div key={title} className="text-center">
-                {thumbnail(i)}
-                <p className="mt-3 font-semibold">{title}</p>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <article data-reveal className="glass-card p-8">
             <h3 className="flex items-center justify-center gap-2 font-display text-xl uppercase">
               <Radio className="size-5 text-accent" /> {t("media.spacesTitle")}
@@ -70,6 +55,21 @@ const MediaSection = () => {
             </div>
           </article>
         </div>
+
+        <article data-reveal className="glass-card mt-6 p-8">
+          <h3 className="flex items-center justify-center gap-2 font-display text-2xl uppercase">
+            <Flame className="size-6 text-accent" /> {t("media.guerrillaTitle")}
+          </h3>
+          <p className="mt-2 text-center text-base text-foreground">{t("media.guerrillaText")}</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {titles.map((title, i) => (
+              <div key={title} className="text-center">
+                {thumbnail(i)}
+                <p className="mt-3 font-semibold">{title}</p>
+              </div>
+            ))}
+          </div>
+        </article>
 
         {/* Larger screens only. */}
         {!phone && <Causes />}
