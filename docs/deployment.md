@@ -7,7 +7,7 @@ npm run build
 dfx deploy --ic
 ```
 
-With Next.js 13 and `output: "export"`, the production `distDir` is the export destination. It must be `out` to match this canister's source directory. Setting it to `next-build` exports there instead, leaving `out/` stale. Development uses `.next-dev/` to avoid collisions with the production build cache in `.next/`.
+With Next.js and `output: "export"`, the production `distDir` is the export destination. It must be `out` to match this canister's source directory. Setting it to `next-build` exports there instead, leaving `out/` stale. Development uses `.next-dev/` to avoid collisions with the production build cache in `.next/`.
 
 A missing route can return the homepage through the asset canister's fallback, rather than a 404. Before deploying the console, check that `out/coink-console.html` exists.
 

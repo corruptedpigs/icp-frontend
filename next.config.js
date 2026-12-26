@@ -26,10 +26,16 @@ const EnvPlugin = new webpack.EnvironmentPlugin({
 })
 
 module.exports = (phase) => ({
+  // Next blocks dev resources for hosts other than localhost, which leaves
+  // the page blank.
+  allowedDevOrigins: ["127.0.0.1"],
+  // Stop `next dev` from writing AGENTS.md into the repository.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   env: {
     BUILD_COMMIT_SHA: getBuildCommit(),
   },
-  // Next 13 uses distDir as the export destination when output is "export"
+  // Next uses distDir as the export destination when output is "export"
   // (its production build cache still goes to .next). Match dfx.json's source
   // directory, and isolate the dev cache so builds cannot overwrite it.
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : "out",
