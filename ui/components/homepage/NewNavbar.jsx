@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useMute } from "../../../app/components/mute_context";
 import { Menu, X, Volume2, VolumeX } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 import LanguageToggle from "../../../app/components/LanguageToggle";
@@ -21,7 +22,8 @@ const NewNavbar = () => {
   const { t, ready } = useTranslations();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
+  const { isMuted, toggleMute } = useMute();
+  const soundOn = !isMuted;
   const [coinkUnlocked, setCoinkUnlocked] = useState(false);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ const NewNavbar = () => {
         </nav>
 
         <button
-          onClick={() => setSoundOn(!soundOn)}
+          onClick={toggleMute}
           className={`ml-auto grid size-9 place-items-center rounded-full border backdrop-blur-md transition-all lg:ml-4 ${
             soundOn
               ? "border-accent/60 bg-accent/15 text-accent shadow-[0_0_18px_rgba(255,194,45,0.45)]"
