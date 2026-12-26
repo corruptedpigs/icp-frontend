@@ -70,26 +70,6 @@ const DeedChat = ({ date }) => {
         )}
       </div>
 
-      {/* The message box of the mockup: it can be seen but not used yet. */}
-      {!CAN_COMMENT && (
-        <div className="mt-3 flex items-center gap-2">
-          <input
-            disabled
-            aria-label={t("manual.chatPlaceholder")}
-            placeholder={t("manual.chatPlaceholder")}
-            className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground"
-          />
-          <button
-            type="button"
-            disabled
-            aria-label={t("manual.chatSend")}
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"
-          >
-            <SendHorizontal className="size-4" />
-          </button>
-        </div>
-      )}
-
       {CAN_COMMENT && (account ? (
         <form onSubmit={send} className="mt-4 flex gap-2">
           <input
