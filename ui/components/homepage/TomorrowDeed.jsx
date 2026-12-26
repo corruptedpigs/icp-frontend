@@ -7,6 +7,15 @@ import { useWallet } from "../../../app/context/WalletContext";
 const buttonClass =
   "rounded-lg bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent/90 disabled:opacity-60";
 
+// Tips and tomorrow's message stand out in boxes, each with a shade of its own.
+const boxClass = "rounded-lg border px-4 py-3 text-sm text-foreground";
+const tipColors = [
+  "border-[#fbbf24]/60 bg-[#fbbf24]/10",
+  "border-[#fb7a3c]/60 bg-[#fb7a3c]/10",
+  "border-[#f4509a]/60 bg-[#f4509a]/10",
+];
+const tomorrowColor = "border-[#a855f7]/60 bg-[#a855f7]/15";
+
 // Placeholders until a backend or automation supplies the message.
 // Proposals have nowhere to go until the backend has an endpoint for them, so
 // the button is switched off; set this to true once they are sent.
@@ -42,14 +51,14 @@ const TomorrowDeed = () => {
     <aside data-reveal className="glass-card-gold flex flex-col p-6 lg:order-3">
       {/* Placeholder tips, the same every day until each deed has its own. */}
       <h3 className="text-center text-2xl uppercase">{t("manual.tipsTitle")}</h3>
-      <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-        {t("manual.tips").map((tip) => (
-          <li key={tip}>{tip}</li>
+      <ul className="mt-3 space-y-2">
+        {t("manual.tips").map((tip, i) => (
+          <li key={tip} className={`${boxClass} ${tipColors[i % tipColors.length]}`}>{tip}</li>
         ))}
       </ul>
 
       <h3 className="mt-5 border-t border-border/60 pt-5 text-center text-2xl uppercase">{t("manual.tomorrowTitle")}</h3>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className={`mt-3 text-center font-bold ${boxClass} ${tomorrowColor}`}>
         {messages[Math.floor(pick * messages.length)]}
       </p>
 
