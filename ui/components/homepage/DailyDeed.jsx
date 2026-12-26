@@ -45,9 +45,9 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
   const [text, setText] = useState("");
   const [day, setDay] = useState(date);
   const [error, setError] = useState("");
-  // Remembers which day was collapsed, so every other day starts expanded. The
+  // Remembers which day was expanded, so every other day starts collapsed. The
   // section and the enlarged view share it.
-  const [collapsedDay, setCollapsedDay] = useState(null);
+  const [expandedDay, setExpandedDay] = useState(null);
   const strip = useRef(null);
   const picker = useRef(null);
   const zoom = useRef(null);
@@ -57,7 +57,7 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
   const days = listDays(deeds);
   const position = days.indexOf(date);
   const summary = description?.match(/^.*?(?:[.!?](?=\s|$)|$)/m)[0];
-  const expanded = collapsedDay !== date;
+  const expanded = expandedDay === date;
 
   useEffect(() => {
     if (!CAN_UPLOAD) return;
@@ -230,7 +230,7 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
             <button
               type="button"
               aria-expanded={expanded}
-              onClick={() => setCollapsedDay(expanded ? date : null)}
+              onClick={() => setExpandedDay(expanded ? null : date)}
               className="mt-1 text-xs font-bold uppercase tracking-wider text-accent hover:underline"
             >
               {t(expanded ? "manual.readLess" : "manual.readMore")}
@@ -265,7 +265,7 @@ const DailyDeed = ({ today, date, setDate, deeds, uploads, setUploads, descripti
               <button
                 type="button"
                 aria-expanded={expanded}
-                onClick={() => setCollapsedDay(expanded ? date : null)}
+                onClick={() => setExpandedDay(expanded ? null : date)}
                 className="mt-1 text-xs font-bold uppercase tracking-wider text-accent hover:underline"
               >
                 {t(expanded ? "manual.readLess" : "manual.readMore")}
