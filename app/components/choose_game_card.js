@@ -9,7 +9,7 @@ function ChooseGameCard({ bg_image_path, title, blurred = false, link = '#' }) {
         <Image src={bg_image_path} alt={`${title} Game`} width={350} height={446} className="w-full h-auto object-cover" />
       </figure>
       <div className="card-body items-center uppercase px-2 pt-6">
-        <h2 className="card-title text-[27px] leading-8 font-mono italic font-bold pt-12">{title}</h2>
+        <h2 className="card-title text-[27px] leading-8 font-display uppercase pt-12">{title}</h2>
       </div>
     </div>
   );
