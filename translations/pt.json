@@ -7,6 +7,7 @@
     "scroll": "Descobre como"
   },
   "nav": {
+    "music": "Música",
     "fullscreen": "Ecrã inteiro",
     "fullscreenExit": "Sair do ecrã inteiro",
     "games": "Jogos",
@@ -16,9 +17,7 @@
     "media": "Comunidade",
     "enter": "Entrar no Mundo",
     "pioneers": "Pioneiros",
-    "charities": "Associações",
-    "soundOn": "Desligar som",
-    "soundOff": "Ligar som"
+    "charities": "Associações"
   },
   "badge": "Impacto Social · Cartas Colecionáveis · Impacto Social · Cartas Colecionáveis",
   "game": {
@@ -125,6 +124,9 @@
     "associations": ["Banco Alimentar", "Refood", "Associação Salvador", "SOS Animal"]
   },
   "media": {
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "songs": "Lista de músicas",
     "interviewTitle": "Entrevista com Pak H. Chau, CEO e fundador da Moti",
     "pause": "Pausa",
     "seek": "Avançar na gravação",
