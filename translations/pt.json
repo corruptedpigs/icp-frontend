@@ -63,7 +63,9 @@
     "enter": "Adquirir Cartas",
     "pioneers": "CLeitões",
     "charities": "Associações",
-    "music": "Música"
+    "music": "Música",
+    "themeLight": "Mudar para tema claro",
+    "themeDark": "Mudar para tema escuro"
   },
   "badge": "Cartas Colecionáveis · Impacto Social · Tecnologias Descentralizadas ·",
   "game": {

@@ -270,6 +270,10 @@ hr {
     linear-gradient(180deg, rgba(13, 11, 20, 0.2) 75%, #0d0b14);
 }
 
+.light .hero-bg {
+  background-image: url(/hero-fire-light.webp);
+}
+
 /* The moving fire covers the still image in dark mode. Phones keep their tall
    image, and so does anyone who asks for reduced motion. */
 /* Grown from the foot, so the top strip of the video (where its watermark sits)
@@ -285,9 +289,28 @@ hr {
   }
 }
 
+.light .hero-video {
+  display: none;
+}
+
 @media (max-width: 639px), (prefers-reduced-motion: reduce) {
   .hero-video {
     display: none;
+  }
+}
+
+.light .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(13, 11, 20, 0.7), transparent 22%),
+    linear-gradient(90deg, rgba(13, 11, 20, 0.7) 25%, rgba(13, 11, 20, 0.25) 55%, transparent 75%),
+    linear-gradient(180deg, transparent 80%, #0d0b14);
+}
+
+/* On narrow screens the headline sits over the whole image */
+@media (max-width: 1023px) {
+  .light .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(13, 11, 20, 0.7), rgba(13, 11, 20, 0.55) 80%, #0d0b14);
   }
 }
 
@@ -296,6 +319,11 @@ hr {
   /* The top gradient carries on from the dark foot of the hero */
   background: linear-gradient(180deg, #0d0b14, transparent 10rem),
     url(/games-trail.webp) 25% bottom / cover no-repeat;
+}
+
+.light .games-bg {
+  background-image: linear-gradient(180deg, #0d0b14, transparent 10rem),
+    url(/games-trail-light.webp);
 }
 
 /* At night the sections below the top of each landing view share one picture
@@ -316,6 +344,10 @@ hr {
 
 .story-backdrop > * {
   position: absolute;
+}
+
+.light .story-backdrop {
+  display: none;
 }
 
 html:not(.light) .story :is(.games-bg, .burn-market) {
@@ -496,11 +528,33 @@ html:not(.light) .story #burn {
       linear-gradient(180deg, transparent 95%, #0d0b14);
   }
 
+  .light .hero-bg {
+    background: #2b58b2 url(/hero-fire-light-mobile.webp) bottom / 100% auto no-repeat;
+  }
 
+  .light .hero-shade {
+    background:
+      linear-gradient(180deg, #2b58b2 calc(100% - 173.4vw), transparent calc(100% - 173.4vw + 7rem)),
+      linear-gradient(180deg, rgba(13, 11, 20, 0.6), rgba(13, 11, 20, 0.35) 55%, transparent 65%, transparent 95%, #0d0b14);
+  }
 
   .hero-content {
     padding-bottom: 97vw;
   }
+}
+
+/* Light mode: a dark edge and shadow around each letter of the hero's rotating
+   text, which the gold glow alone loses against the sky and clouds. */
+.light #topo .badge-spin {
+  /* !important beats the gold glow set inline on the svg */
+  filter: drop-shadow(0 0 2px rgba(13, 11, 20, 0.95)) drop-shadow(0 0 7px rgba(13, 11, 20, 0.8)) !important;
+}
+
+.light #topo .badge-spin text {
+  paint-order: stroke;
+  stroke: rgba(13, 11, 20, 0.85);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
 }
 
 /* "Be part of the beginning": the market. On small screens it sits at the foot
@@ -594,6 +648,11 @@ html:not(.light) .story #burn {
   color: #ffb02e;
   filter: drop-shadow(0 0 4px #ff6a00) drop-shadow(0 0 10px rgba(255, 51, 0, 0.7));
   animation: hoof-fade 1.5s ease-out forwards;
+}
+
+.light .hoof-print {
+  color: #8a2b12;
+  filter: none;
 }
 
 @keyframes hoof-fade {

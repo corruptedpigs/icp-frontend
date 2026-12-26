@@ -63,7 +63,9 @@
     "enter": "Get Cards",
     "pioneers": "CPiglets",
     "charities": "Charities",
-    "music": "Music"
+    "music": "Music",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
   },
   "badge": "Collectible Cards · Social Impact · Decentralised Technologies ·",
   "game": {

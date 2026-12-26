@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 import LanguageToggle from "../../../app/components/LanguageToggle";
+import ThemeToggle from "../../../app/components/ThemeToggle";
 import MusicPlayer from "./MusicPlayer";
 import { changeView } from "./ViewCurtain";
 import { useIsPhone } from "./useIsPhone";
@@ -141,6 +142,8 @@ const NewNavbar = () => {
         <MusicPlayer />
 
         <LanguageToggle />
+
+        <ThemeToggle />
 
         <FullscreenButton />
 
