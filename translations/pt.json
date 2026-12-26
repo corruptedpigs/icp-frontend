@@ -15,10 +15,9 @@
     "burn": "Burn & Coinks",
     "media": "Comunidade",
     "enter": "Entrar no Mundo",
-    "soundOn": "Desligar som",
-    "soundOff": "Ligar som",
     "pioneers": "Pioneiros",
-    "charities": "Associações"
+    "charities": "Associações",
+    "music": "Música"
   },
   "badge": "Impacto Social · Cartas Colecionáveis · Impacto Social · Cartas Colecionáveis",
   "game": {
@@ -133,6 +132,9 @@
     "associations": ["Banco Alimentar", "Refood", "Associação Salvador", "SOS Animal"]
   },
   "media": {
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "songs": "Lista de músicas",
     "interviewTitle": "Entrevista com Pak H. Chau, CEO e fundador da Moti",
     "pause": "Pausa",
     "seek": "Avançar na gravação",
