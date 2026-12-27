@@ -40,6 +40,7 @@ describe('simulation mode on', () => {
     expect(result.current.nfts[0]).toEqual({
       id: '7', tokenId: '11', name: 'Pig', burnPower: 12,
       image: 'https://ipfs.corruptedpigs.com/ipfs/abc',
+      thumbnail: null, thumbnailSource: null,
     });
     expect(result.current.nftImages).toEqual(['https://ipfs.corruptedpigs.com/ipfs/abc']);
     expect(urls()).toEqual([`http://api.test/api/v1/players/${ACCOUNT}/cards`]);
@@ -103,7 +104,7 @@ describe('simulation mode off (regression)', () => {
     ] }));
     const { result } = renderHook(() => useWalletNFTs());
     await waitFor(() => expect(result.current.nfts).toHaveLength(1));
-    expect(result.current.nfts[0]).toEqual({ tokenId: '1', image: 'https://img/1.png', burnPower: 5, name: 'Pig' });
+    expect(result.current.nfts[0]).toEqual({ tokenId: '1', image: 'https://img/1.png', thumbnail: null, burnPower: 5, name: 'Pig' });
     expect(urls()).toHaveLength(1);
     expect(urls()[0]).toContain('alchemy.com/nft/v3/test-key/getNFTsForOwner');
   });
