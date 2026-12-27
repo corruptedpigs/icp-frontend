@@ -41,17 +41,19 @@ function queueJoin(...gameResponses) {
   gameResponses.forEach((r) => global.fetch.mockResolvedValueOnce(r));
 }
 
+// The promise is wrapped so awaiting this closes act() without waiting for the
+// match; an act() scope left open overlaps waitFor() and React warns.
 async function startJoin(result) {
-  let promise;
-  await act(async () => { promise = result.current.joinGame(); });
-  return promise;
+  let join;
+  await act(async () => { join = result.current.joinGame(); });
+  return { join };
 }
 
 test('a healthy subscription resolves on matched and never polls the session', async () => {
   queueJoin();
   const { result } = renderHook(() => useJoinGame());
   let out;
-  const join = startJoin(result).then((v) => { out = v; });
+  const join = (await startJoin(result)).join.then((v) => { out = v; });
   await waitFor(() => expect(consumer.subscriptions.create).toHaveBeenCalled());
   act(() => {
     handlers.connected();
@@ -71,7 +73,7 @@ test('a rejected subscription falls back to polling until the session is active'
   );
   const { result } = renderHook(() => useJoinGame());
   let out;
-  const join = startJoin(result).then((v) => { out = v; });
+  const join = (await startJoin(result)).join.then((v) => { out = v; });
   await waitFor(() => expect(consumer.subscriptions.create).toHaveBeenCalled());
   act(() => handlers.rejected());
   await act(async () => { await join; });
@@ -83,7 +85,7 @@ test('a rejected subscription falls back to polling until the session is active'
 test('polling stops with the opponent-timeout error when the session expires', async () => {
   queueJoin(json({ id: SESSION_ID, status: 'expired' }));
   const { result } = renderHook(() => useJoinGame());
-  const join = startJoin(result);
+  const { join } = await startJoin(result);
   await waitFor(() => expect(consumer.subscriptions.create).toHaveBeenCalled());
   let error;
   await act(async () => {

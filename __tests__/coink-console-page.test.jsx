@@ -98,6 +98,7 @@ test('embedded in an iframe (Safe{Wallet}) unlocks without the flag', async () =
     render(<CoinkConsolePageClient />);
     expect(await screen.findByText('Connection')).toBeInTheDocument();
     expect(screen.queryByText('Access restricted')).not.toBeInTheDocument();
+    await act(async () => {}); // let the initial contract read settle
     expect(localStorage.getItem('coink_unlocked')).toBeNull();
   } finally {
     if (original) Object.defineProperty(window, 'parent', original); else delete window.parent;

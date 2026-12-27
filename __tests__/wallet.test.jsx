@@ -9,18 +9,31 @@ jest.mock('ethers', () => {
   const MockBrowserProvider = function () {};
   MockBrowserProvider.prototype.getNetwork = jest.fn().mockResolvedValue({ chainId: BigInt(137) });
   MockBrowserProvider.prototype.getSigner = jest.fn().mockReturnValue(MockSigner);
+  const MockContract = function () {
+    return {
+      balanceOf: async () => 10n ** 18n,
+      decimals: async () => 18n,
+      symbol: async () => 'TEST',
+    };
+  };
   return {
     BrowserProvider: MockBrowserProvider,
+    Contract: MockContract,
     formatUnits: jest.fn(() => '1.0'),
   };
 });
 
 const ConnectOnMount = () => {
-  const { connectWallet, account } = useWallet();
+  const { connectWallet, account, tokenBalance } = useWallet();
   useEffect(() => {
     connectWallet();
   }, [connectWallet]);
-  return <div data-testid="acc">{account}</div>;
+  return (
+    <>
+      <div data-testid="acc">{account}</div>
+      <div data-testid="balance">{tokenBalance}</div>
+    </>
+  );
 };
 
 describe('WalletProvider', () => {
@@ -40,6 +53,7 @@ describe('WalletProvider', () => {
       </WalletProvider>
     );
     await waitFor(() => expect(getByTestId('acc')).toHaveTextContent('0xTestAccount'));
+    await waitFor(() => expect(getByTestId('balance')).toHaveTextContent('1'));
     expect(localStorage.getItem('wallet-connected')).toBe('true');
   });
 });
