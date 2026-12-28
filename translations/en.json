@@ -115,14 +115,26 @@
     "simNote": "Demo simulation. No cards are burned here.",
     "simDone": "{coinks} Coinks sent to {assoc}!",
     "tokenTitle": "Tokenomics",
-    "tokenText": "Each Coink has a defined destination. The largest share goes back to those who act: community and associations.",
-    "tokenItems": [
-      { "label": "Social Associations", "value": 40, "note": "Sent via direct burn" },
-      { "label": "Community & Rewards", "value": 25, "note": "Games, challenges, good deeds" },
-      { "label": "Development & Games", "value": 20, "note": "New cards and mechanics" },
-      { "label": "Education & Content", "value": 10, "note": "Manual, videos, workshops" },
-      { "label": "Operations", "value": 5, "note": "Maintenance costs" }
-    ],
+    "tokenText": "The reserves written into the COINK contract on Polygon.",
+    "tokenTotal": "Total supply",
+    "reserves": {
+      "game": "Game Mechanics",
+      "social": "Social Projects",
+      "airdrops": "Community Airdrops",
+      "development": "Development and Maintenance",
+      "marketing": "Marketing",
+      "institutions": "Institutions",
+      "retail": "Retail",
+      "vcs": "VCs",
+      "seed": "Seed",
+      "founders": "Founders",
+      "reserveFund": "Reserve Fund",
+      "liquidity": "Liquidity Provision"
+    },
+    "contractLabel": "COINK contract (Polygon)",
+    "contractCopy": "Copy address",
+    "contractCopied": "Copied",
+    "contractView": "View on Polygonscan",
     "associations": ["Food Bank", "Refood", "Salvador Assoc.", "SOS Animal"]
   },
   "media": {
@@ -173,7 +185,8 @@
   },
   "footer": {
     "tagline": "Satire · Games · Technology",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "contract": "COINK smart contract"
   },
   "chat": {
     "open": "Ask CPigs",

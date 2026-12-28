@@ -115,14 +115,26 @@
     "simNote": "Simulação demonstrativa. Nenhuma carta é queimada aqui.",
     "simDone": "{coinks} Coinks enviados para {assoc}!",
     "tokenTitle": "Tokenomics",
-    "tokenText": "Cada Coink tem destino definido. A maior fatia volta para quem age: comunidade e associações.",
-    "tokenItems": [
-      { "label": "Associações Sociais", "value": 40, "note": "Enviado por burn direto" },
-      { "label": "Comunidade & Recompensas", "value": 25, "note": "Jogos, desafios, boas ações" },
-      { "label": "Desenvolvimento & Jogos", "value": 20, "note": "Novas cartas e mecânicas" },
-      { "label": "Educação & Conteúdos", "value": 10, "note": "Manual, vídeos, workshops" },
-      { "label": "Operação", "value": 5, "note": "Custos de manutenção" }
-    ],
+    "tokenText": "As reservas escritas no contrato da COINK na Polygon.",
+    "tokenTotal": "Oferta total",
+    "reserves": {
+      "game": "Mecânicas de Jogo",
+      "social": "Projetos Sociais",
+      "airdrops": "Airdrops da Comunidade",
+      "development": "Desenvolvimento e Manutenção",
+      "marketing": "Marketing",
+      "institutions": "Instituições",
+      "retail": "Retalho",
+      "vcs": "VCs",
+      "seed": "Seed",
+      "founders": "Fundadores",
+      "reserveFund": "Fundo de Reserva",
+      "liquidity": "Liquidez"
+    },
+    "contractLabel": "Contrato COINK (Polygon)",
+    "contractCopy": "Copiar endereço",
+    "contractCopied": "Copiado",
+    "contractView": "Ver no Polygonscan",
     "associations": ["Banco Alimentar", "Refood", "Associação Salvador", "SOS Animal"]
   },
   "media": {
@@ -173,7 +185,8 @@
   },
   "footer": {
     "tagline": "Sátira · Jogos · Tecnologia",
-    "rights": "Todos os direitos reservados."
+    "rights": "Todos os direitos reservados.",
+    "contract": "Smart contract da COINK"
   },
   "chat": {
     "open": "Pergunta ao CPigs",
