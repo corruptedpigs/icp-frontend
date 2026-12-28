@@ -3,6 +3,8 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { BrowserProvider, Contract, formatUnits } from 'ethers';
 import { useSimulation } from './SimulationContext';
+import { isSimulation } from '../utils/simulation';
+import { fetchSimulatedToken } from '../utils/gameApi';
 import { POLYGON_MAINNET, POLYGON_CHAIN_ID, COINK_ADDRESS, COINK_SYMBOL, COINK_DECIMALS } from '../utils/web3Config';
 
 const WalletContext = createContext();
@@ -31,6 +33,12 @@ const DEFAULT_NFT_ADDRESS = process.env.NEXT_PUBLIC_TRACKED_NFT_ADDRESS || '0xc0
 // Simulation mode: the "wallet" is just an address typed/selected by the tester.
 const SIM_WALLET_KEY = 'sim-wallet';
 const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
+
+// Random, so that two testers do not end up sharing a wallet.
+function suggestSimWallet() {
+  const bytes = window.crypto.getRandomValues(new Uint8Array(20));
+  return `0x${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
 
 const ERC20_ABI = [
   'function balanceOf(address) view returns (uint256)',
@@ -170,9 +178,16 @@ export function WalletProvider({ children }) {
       if (typeof window === 'undefined') return false;
       // onClick handlers may pass an event; only strings count as an address.
       let address = typeof simAddress === 'string' ? simAddress : null;
-      address = (address ?? window.localStorage.getItem(SIM_WALLET_KEY) ?? window.prompt('Simulation mode: enter the wallet address (0x…) to play as')) ?? '';
+      address = (address ?? window.localStorage.getItem(SIM_WALLET_KEY) ?? window.prompt('Simulation mode: press OK to play with this test wallet, or enter another address (0x…)', suggestSimWallet())) ?? '';
       address = address.trim();
       if (!ADDRESS_RE.test(address)) return false;
+      try {
+        // The backend deals cards to the wallet on this call, before they are listed.
+        await fetchSimulatedToken(address);
+      } catch (error) {
+        console.error('Could not prepare the test wallet:', error);
+        if (!isSimulation()) return false; // refused by the server: test mode was turned off
+      }
       window.localStorage.setItem(SIM_WALLET_KEY, address);
       setAccount(address);
       setProvider(null);
