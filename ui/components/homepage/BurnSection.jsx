@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Flame } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
+import Tokenomics from "./Tokenomics";
 
 const COINKS_PER_CARD = 250;
 
@@ -15,7 +16,6 @@ const BurnSection = () => {
   if (!ready) return null;
 
   const associations = t("burn.associations");
-  const tokenItems = t("burn.tokenItems");
   const coinks = cards * COINKS_PER_CARD;
   const selectedAssoc = assoc || (Array.isArray(associations) ? associations[0] : "");
 
@@ -31,11 +31,15 @@ const BurnSection = () => {
   };
 
   return (
-    <section id="burn" className="relative border-t border-border/60 pb-40 pt-20 lg:pb-72 lg:pt-28">
-      {/* Anchored to the bottom at its own shape, so the coins show below the cards. */}
+    <section id="burn" className="relative overflow-hidden border-t border-border/60 pb-40 pt-20 lg:pb-72 lg:pt-28">
+      {/* Anchored to the bottom at its own shape, so the coins show below the cards.
+          The mask softens its top edge wherever it falls in the section. */}
       <div
-        className="absolute inset-0 bg-[length:max(100%,56rem)_auto] bg-bottom bg-no-repeat"
-        style={{ backgroundImage: "url(/burn-bg.webp)" }}
+        className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100%,56rem)] -translate-x-1/2 bg-cover"
+        style={{
+          backgroundImage: "url(/burn-bg.webp)",
+          maskImage: "linear-gradient(to bottom, transparent, black 30%)",
+        }}
         aria-hidden="true"
       />
       {/* Fades the image's top edge into the page. */}
@@ -121,29 +125,7 @@ const BurnSection = () => {
             </div>
           </div>
 
-          <div data-reveal className="glass-card p-8">
-            <h3 className="text-2xl uppercase">{t("burn.tokenTitle")}</h3>
-            <p className="mt-3 text-sm text-muted-foreground">{t("burn.tokenText")}</p>
-
-            <ul className="mt-8 space-y-5">
-              {(Array.isArray(tokenItems) ? tokenItems : []).map((item, i) => (
-                <li key={item.label} data-reveal style={{ "--delay": `${i * 0.12}s` }}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-semibold">{item.label}</span>
-                    <span className="font-display text-xl text-accent"><span data-count>{item.value}</span>%</span>
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-                    <div
-                      data-fill
-                      className="h-full rounded-full"
-                      style={{ width: `${item.value}%`, backgroundImage: "var(--gradient-heat)" }}
-                    />
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">{item.note}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Tokenomics />
         </div>
       </div>
     </section>
