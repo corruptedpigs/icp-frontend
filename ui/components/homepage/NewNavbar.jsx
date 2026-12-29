@@ -145,7 +145,8 @@ const NewNavbar = () => {
 
         <ThemeToggle />
 
-        <FullscreenButton />
+        {/* The room has its own, in the bar at its foot. */}
+        {!pathname?.startsWith("/a-culpa-nao-e-dos-porcos") && <FullscreenButton />}
 
         <button
           className="lg:hidden"

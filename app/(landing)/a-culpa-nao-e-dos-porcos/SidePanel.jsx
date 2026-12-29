@@ -1,9 +1,10 @@
-// A panel floating over one margin of the picture; on narrow windows it sits
-// under it. It starts as far down as the page scrolls to reach the foot of the
-// picture (its height plus the menu, less the window), so the menu never hides it.
+// A panel beside the picture, as tall as the screen under the menu; on narrow
+// windows it sits under the picture. The space at its foot clears the day and
+// night switch. In full screen it slides out of sight, leaving a sliver that
+// brings it back under the pointer.
 const SidePanel = ({ right, children }) => (
   <aside
-    className={`px-2 py-2 md:absolute md:top-[var(--top)] md:max-h-[calc(100%-var(--top)-0.5rem)] md:[--top:max(0.5rem,calc(56.3vw+5.25rem-100svh))] md:w-[14.4%] md:min-w-[11rem] md:overflow-y-auto md:rounded-xl md:border md:border-border md:bg-background/30 md:backdrop-blur-[6px] ${right ? "md:right-2" : "md:left-2"}`}
+    className={`px-2 py-2 md:w-[var(--panel)] md:shrink-0 md:overflow-y-auto md:pb-16 md:group-data-[full=true]/room:fixed md:group-data-[full=true]/room:inset-y-0 md:group-data-[full=true]/room:z-10 md:group-data-[full=true]/room:bg-background/90 md:group-data-[full=true]/room:transition-transform md:group-data-[full=true]/room:hover:translate-x-0 md:group-data-[full=true]/room:focus-within:translate-x-0 ${right ? "md:order-3 md:group-data-[full=true]/room:right-0 md:group-data-[full=true]/room:translate-x-[calc(100%-0.75rem)]" : "md:order-1 md:group-data-[full=true]/room:left-0 md:group-data-[full=true]/room:-translate-x-[calc(100%-0.75rem)]"}`}
   >
     {children}
   </aside>

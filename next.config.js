@@ -33,6 +33,8 @@ module.exports = (phase) => ({
   // (its production build cache still goes to .next). Match dfx.json's source
   // directory, and isolate the dev cache so builds cannot overwrite it.
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : "out",
+  // Hides the Next.js badge in the corner during `next dev`; errors still show
+  devIndicators: false,
   webpack: (config) => {
     // Plugin
     config.plugins.push(EnvPlugin)

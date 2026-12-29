@@ -91,7 +91,7 @@ const HostPanel = () => {
 
       {shown && (
         <div
-          className={`pointer-events-none fixed left-4 top-1/2 z-[60] flex -translate-y-1/2 flex-col items-center gap-3 ${shown.right ? "md:left-auto md:right-[calc(max(11rem,14.4vw)+1rem)]" : "md:left-[calc(max(11rem,14.4vw)+1rem)]"}`}
+          className={`pointer-events-none fixed left-4 top-1/2 z-[60] flex -translate-y-1/2 flex-col items-center gap-3 ${shown.right ? "md:left-auto md:right-[calc(var(--panel)+1rem)]" : "md:left-[calc(var(--panel)+1rem)]"}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

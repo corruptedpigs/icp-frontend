@@ -272,28 +272,44 @@
       "power": "Chose to use their power",
       "nothing": "Chose to do nothing"
     },
+    "theme": {
+      "title": "Theme",
+      "embers": "Embers",
+      "plain": "Plain"
+    },
     "turn": {
       "day": "Day",
       "night": "Night",
+      "toDay": "Switch to day",
+      "toNight": "Switch to night",
       "noVideo": "Camera off"
     },
+    "history": {
+      "round": "Round {n}",
+      "pending": "Has not accused yet",
+      "none": "Did not accuse",
+      "pick": "Pick",
+      "open": "See the accusations of {name}"
+    },
     "player": {
+      "you": "You",
+      "youAre": "You are...",
       "enlarge": "Enlarge the card",
       "close": "Close the card",
-      "round": "Round 2",
-      "loreTitle": "The night the barn burned",
-      "lore": "The village corn is gone and the barn woke up in ashes. Every pig swears they were asleep, yet muddy hoofprints lead to the council door",
-      "news": "Moves",
-      "events": {
-        "vote": "CPig 10 got 3 votes last round",
-        "night": "Someone tampered with the votes overnight",
-        "out": "Nobody has left the pen, for now"
+      "story": {
+        "4": {
+          "title": "The night the barn burned",
+          "text": "The village corn is gone and the barn woke up in ashes. Every pig swears they were asleep, yet muddy hoofprints lead to the council door"
+        },
+        "5": {
+          "title": "The pen got smaller",
+          "text": "The village cast out Febras, a corrupt pig, whose wrath took Stonks, who was pure, down too. The corn is still missing"
+        }
       },
-      "card": "Your card",
       "choose": "Choose your action",
       "actions": {
         "investigate": "Investigate",
-        "vote": "Vote"
+        "vote": "Accuse"
       },
       "target": "Choose the player",
       "confirm": "Confirm",
@@ -301,20 +317,74 @@
     },
     "corrupt": "Corrupt",
     "moves": {
-      "inveja": "Moves CPig 6's vote against CPig 10",
+      "inveja": "Moves CPig 6's accusation against CPig 10",
       "ira": "Picks CPig 9 to strike back at!",
-      "gula": "With 3 or more votes, picks CPig 2 to eliminate",
-      "paciencia": "Skips the vote and saves it doubled",
+      "gula": "With 3 or more accusations, picks CPig 2 to expel",
+      "paciencia": "Skips the accusation and saves it doubled",
       "clareza": "Checks CPig 7: corrupt!",
-      "humildade": "Cancels every vote against them",
-      "frugalidade": "Voids 1 vote against CPig 4",
-      "contencao": "With 3 votes, sees CPig 3's role",
-      "partilha": "If out, doubles CPig 4's vote",
-      "abundancia": "Hands their vote to CPig 5",
-      "ovelha": "Vote moved at random to CPig 8",
+      "humildade": "Cancels every accusation against them",
+      "frugalidade": "Voids 1 accusation against CPig 4",
+      "contencao": "With 3 accusations, sees CPig 3's role",
+      "partilha": "If out, doubles CPig 4's accusation",
+      "abundancia": "Hands their accusation to CPig 5",
+      "ovelha": "Accusation moved at random to CPig 8",
       "raposa": "Steals CPig 8's power tonight"
     },
     "pure": "Pure",
+    "art": {
+      "inveja": {
+        "action": "Choose a player",
+        "effect": "Their accusation will count for another player of your choice",
+        "flavour": [
+          "You noticed their light and forgot your own",
+          "Envy watches joy like an insult",
+          "You looked sideways and lost your footing",
+          "You called it fairness. It was hunger",
+          "Envy sharpens teeth behind a smile",
+          "Envy keeps score at night",
+          "Envy turns admiration into bitterness",
+          "You wanted their season without their winter"
+        ]
+      },
+      "ira": {
+        "action": "Choose a player",
+        "effect": "If they accuse you and you are expelled, they are expelled too",
+        "flavour": [
+          "Wrath doesn’t forgive. It only remembers",
+          "You aimed at enemies, hit friends",
+          "You mistake heat for light",
+          "Wrath sharpens the tongue into a weapon",
+          "You confused justice with vengeance",
+          "You became louder than mercy could hear",
+          "Wrath magnifies slights into mountains",
+          "You broke what could have healed"
+        ]
+      },
+      "gula": {
+        "effect": "If you receive 3 or more accusations, you can expel a player of your choice",
+        "flavour": [
+          "Just one more",
+          "You tasted everything and remembered nothing",
+          "Nothing satisfied, so you swallowed faster",
+          "You filled your plate while your soul went hungry",
+          "What you devoured devoured you in return",
+          "Every indulgence demanded another",
+          "The table was endless, but the feast never arrived",
+          "You fed the body, starved the soul"
+        ]
+      },
+      "frugalidade": {
+        "effect": "Cancels 1 accusation against you or another player",
+        "flavour": [
+          "One meal can be enough. One sip can satisfy",
+          "Moderation restores what overindulgence stole",
+          "Enough is possible—and allowed",
+          "You can taste life and still leave the table",
+          "Hunger can be answered without excess",
+          "You are more than what you consume"
+        ]
+      }
+    },
     "cards": {
       "inveja": "Envy",
       "ira": "Wrath",
@@ -330,12 +400,16 @@
       "raposa": "Ditch Fox"
     },
     "special": "Special",
+    "test": {
+      "pure": "Pure",
+      "corrupt": "Corrupt",
+      "switch": "Switch view",
+      "previous": "Previous round",
+      "next": "Next round"
+    },
     "controls": {
       "mic": "Microphone",
-      "camera": "Camera",
-      "screen": "Share screen",
-      "players": "Participants",
-      "settings": "Settings"
+      "camera": "Camera"
     }
   }
 }

@@ -17,7 +17,8 @@ const Leg = ({ x, fill, className }) => (
 );
 
 // A little pig that takes the place of the mouse pointer. It walks while the
-// mouse moves, stands when it stops, and grunts when something is clicked.
+// mouse moves, stands when it stops, and grunts when something is clicked. On
+// something with a `data-quiet`, it keeps its "Oink!" to itself.
 // Only for a mouse: touch screens never see it.
 export default function PigCursor() {
   const pig = useRef(null);
@@ -60,8 +61,9 @@ export default function PigCursor() {
       el.dataset.oink = "true";
       window.clearTimeout(calm);
       calm = window.setTimeout(() => { el.dataset.oink = "false"; }, 600);
-      // The carousel cards grunt by themselves.
-      if (e.target.closest(".cursor-zoom-in")) return;
+      el.dataset.quiet = String(Boolean(e.target.closest("[data-quiet]")));
+      // The carousel cards and the night switch grunt by themselves.
+      if (e.target.closest(".cursor-zoom-in, [data-grunts]")) return;
       grunt.currentTime = 0;
       // Stays silent if the browser refuses to play it.
       grunt.play()?.catch(() => {});

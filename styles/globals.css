@@ -641,6 +641,128 @@ html:not(.light) .story #burn {
   to { opacity: 0; transform: scale(4); }
 }
 
+/* The second view is one tall 2:3 picture, the room and the vault under it,
+   with the content laid over it. The page is never shorter than the picture, so
+   it shows from top to bottom. Light mode keeps the room on its own. */
+html:not(.light) .vault-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150vw;
+  background: #14061c;
+}
+
+/* The picture stops short of the end of the page, over the footer, so that it
+   is less zoomed in. It is raised past the ceiling, so the pigs show on the
+   first screen, and fades into the dark under the floor */
+html:not(.light) .vault-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 26rem;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 10vw - 14rem), #14061c calc(100% - 10vw)),
+    url(/vault-night-wide.webp) center -10vw / cover no-repeat;
+}
+
+html:not(.light) .vault-page .enter-room,
+html:not(.light) .vault-page .story > section:first-of-type::before {
+  display: none;
+}
+
+html:not(.light) .vault-page #entrar {
+  border-top: 0;
+  padding-block: 6rem 2rem;
+}
+
+/* See-through cards and footer, so the picture stays in view */
+html:not(.light) .vault-page :is(.glass-card, footer) {
+  background: rgba(13, 11, 20, 0.45);
+  backdrop-filter: none;
+}
+
+html:not(.light) .vault-page footer {
+  border-top: 0;
+}
+
+/* On desktop the lower sections are packed closer, so the page stays near the
+   height of the picture. The top keeps its full sizes. */
+@media (min-width: 1024px) {
+  /* The two NFT pictures lead the view */
+  .vault-page #entrar figure img {
+    height: 26rem;
+  }
+
+  /* Side by side in the middle, clear of the neon sign */
+  .vault-page #entrar .grid:has(figure) {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 1rem;
+    translate: -2.5rem 0;
+  }
+
+  .vault-page #entrar figcaption {
+    font-size: 1rem;
+  }
+
+  /* Spaces, interview and street challenge share one row */
+  html:not(.light) .vault-page #media > div {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.4fr;
+    gap: 0 1rem;
+    max-width: 72rem;
+  }
+
+  html:not(.light) .vault-page #media > div > * {
+    grid-column: 1 / -1;
+  }
+
+  html:not(.light) .vault-page #media > div > .grid {
+    display: contents;
+  }
+
+  html:not(.light) .vault-page #media article {
+    grid-column: auto;
+    margin-top: 1.5rem;
+  }
+
+  html:not(.light) .vault-page #media article img[src^="/media/"] {
+    width: 100%;
+    max-width: 8rem;
+  }
+
+  html:not(.light) .vault-page #media article .grid {
+    gap: 0.75rem;
+  }
+
+  html:not(.light) .vault-page #media .mt-20 {
+    margin-top: 2rem;
+  }
+
+  html:not(.light) .vault-page #media ul {
+    margin-top: 1.25rem;
+  }
+
+  html:not(.light) .vault-page #media li > div:first-child {
+    aspect-ratio: 5 / 2;
+  }
+
+  html:not(.light) .vault-page #media li > div:last-child {
+    padding: 0.75rem;
+  }
+}
+
+/* Keeps the copy readable over the picture */
+html:not(.light) .vault-page :is(#entrar h2, #entrar h3, #entrar p, #media h2, #media > div > p) {
+  text-shadow: 0 1px 3px rgba(13, 11, 20, 1), 0 0 14px rgba(13, 11, 20, 0.95);
+}
+
+html:not(.light) .vault-page #media > div > p {
+  color: hsl(var(--foreground));
+}
+
 /* The pig hoofprints that follow the mouse, glowing like embers */
 .hoof-print {
   position: absolute;
@@ -653,6 +775,17 @@ html:not(.light) .story #burn {
 .light .hoof-print {
   color: #8a2b12;
   filter: none;
+}
+
+/* The game room is dark in either theme, so there they glow in both. */
+.light:has([data-full]) .hoof-print {
+  color: #ffb02e;
+  filter: drop-shadow(0 0 4px #ff6a00) drop-shadow(0 0 10px rgba(255, 51, 0, 0.7));
+}
+
+/* In full screen the room takes all the window: the prints go over it. */
+body:has([data-full="true"]) .hoof-layer {
+  z-index: 58;
 }
 
 @keyframes hoof-fade {
@@ -810,6 +943,10 @@ html.pig-cursor dialog * {
   100% { opacity: 0; translate: -50% -10px; }
 }
 
+.pig-pointer[data-quiet="true"] .pig-shout {
+  display: none;
+}
+
 /* A coin in place of the pig, over the causes */
 .pig-pointer > .pig-coin {
   display: none;
@@ -865,3 +1002,10 @@ html.pig-cursor dialog * {
   animation: pig-bob 0.18s ease-in-out infinite alternate;
 }
 
+
+/* The Next.js button of `next dev`, gone even when it has an error to report
+   (devIndicators: false only hides it while all is well). The published site
+   has no such element. */
+nextjs-portal {
+  display: none !important;
+}

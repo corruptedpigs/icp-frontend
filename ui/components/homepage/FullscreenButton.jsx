@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
 import { useTranslations } from "../../../app/components/LanguageContext";
 
-const FullscreenButton = ({ className = "" }) => {
+// The look of the menu; another place may bring its own.
+const MENU_LOOK = "grid size-9 shrink-0 place-items-center rounded-full border border-border/60 bg-white/[0.04] text-muted-foreground backdrop-blur-md transition-all hover:text-foreground";
+
+const FullscreenButton = ({ className = "", look = MENU_LOOK, iconClass = "size-4" }) => {
   const { t } = useTranslations();
   const [supported, setSupported] = useState(false);
   const [active, setActive] = useState(false);
@@ -36,9 +39,9 @@ const FullscreenButton = ({ className = "" }) => {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`grid size-9 shrink-0 place-items-center rounded-full border border-border/60 bg-white/[0.04] text-muted-foreground backdrop-blur-md transition-all hover:text-foreground ${className}`}
+      className={`${look} ${className}`}
     >
-      {active ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+      {active ? <Minimize className={iconClass} /> : <Maximize className={iconClass} />}
     </button>
   );
 };

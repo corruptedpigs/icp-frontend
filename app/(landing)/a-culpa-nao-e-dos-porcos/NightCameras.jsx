@@ -1,31 +1,30 @@
 "use client";
 
-import { VideoOff } from "lucide-react";
-
 import { useTranslations } from "../../../app/components/LanguageContext";
+import { CORRUPT, exposedIn, seatBox } from "./seats";
+import smoke from "./NightSmoke.module.css";
 
-// At night the pure lose their video. The boxes of their seats, measured on the
-// picture (1672 by 941). A mockup: there is no video yet.
-const COLUMNS = [240, 548, 848, 1147];
-const ROWS = [73, 305, 533];
-const PURE = [2, 4, 5, 6, 8, 9, 10];
+// At night the cameras of the corrupt stay on; the Board shows their cards. The
+// others go off, under thick smoke. A mockup: there is no video yet.
+const EVERYONE = Array.from({ length: 12 }, (_, i) => i + 1);
 
-const NightCameras = () => {
+const NightCameras = ({ leaving, round }) => {
+  const exposed = exposedIn(round);
   const { t } = useTranslations();
 
-  return PURE.map((seat) => (
+  return EVERYONE.filter((seat) => !CORRUPT[seat]).map((seat) => (
     <div
       key={seat}
-      style={{
-        left: `${((COLUMNS[(seat - 1) % 4] + 16) / 1672) * 100}%`,
-        top: `${((ROWS[Math.floor((seat - 1) / 4)] + 48) / 941) * 100}%`,
-        width: `${(255 / 1672) * 100}%`,
-        height: `${(150 / 941) * 100}%`,
-      }}
-      className="absolute flex flex-col items-center justify-center gap-1 text-[#d8b4fe]"
+      style={seatBox(seat)}
+      className={`absolute ${leaving ? smoke.leaving : smoke.veil}`}
     >
-      <VideoOff className="h-1/4 w-1/4" />
-      <p className="text-[clamp(9px,0.8vw,15px)] font-bold uppercase tracking-wider">{t("pigsFault.turn.noVideo")}</p>
+      {/* The smoke clears as a player dies, to show their card. */}
+      <div className={`absolute inset-0 transition-opacity duration-[1400ms] ${exposed[seat] ? "opacity-0" : ""}`}>
+        {/* Each seat starts its smoke elsewhere, so that no two look alike. */}
+        <div aria-hidden="true" className={smoke.seat} style={{ "--from": `${seat * 73}px` }} />
+      </div>
+      {/* The smoke says it on screen; the words are for screen readers. */}
+      {!exposed[seat] && <p className="sr-only">{t("pigsFault.turn.noVideo")}</p>}
     </div>
   ));
 };

@@ -1,42 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { Mic, MicOff, MonitorUp, Settings, Users, Video, VideoOff } from "lucide-react";
+import { Mic, MicOff, Video, VideoOff } from "lucide-react";
 
 import { useTranslations } from "../../../app/components/LanguageContext";
+import FullscreenButton from "../../../ui/components/homepage/FullscreenButton";
+import ThemeMenu from "./ThemeMenu";
 
-// The buttons of the room, over the empty bar at the foot of the picture. Their
-// places are measured on the picture (1672 wide), so they follow its size. A
-// mockup: the microphone and the camera only change their own icon.
+// The buttons of the video and of the background of the room, at the foot of the
+// window. A mockup, but for full screen and the themes: the microphone and the
+// camera only change their own icon.
 const BUTTONS = [
-  { key: "mic", x: 644, Icon: Mic, Off: MicOff },
-  { key: "camera", x: 740, Icon: Video, Off: VideoOff },
-  { key: "screen", x: 836, Icon: MonitorUp },
-  { key: "players", x: 932, Icon: Users },
-  { key: "settings", x: 1027, Icon: Settings },
+  { key: "mic", Icon: Mic, Off: MicOff },
+  { key: "camera", Icon: Video, Off: VideoOff },
+  { key: "theme" },
+  { key: "fullscreen" },
 ];
 
-const RoomControls = () => {
+const LOOK = "flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-500/80 bg-black/80 text-amber-300 transition hover:scale-110 hover:bg-amber-400 hover:text-black";
+
+const RoomControls = ({ theme, onThemeChange }) => {
   const { t } = useTranslations();
   const [off, setOff] = useState({});
 
-  return BUTTONS.map(({ key, x, Icon, Off }) => {
-    const Shown = Off && off[key] ? Off : Icon;
-    return (
-      <button
-        key={key}
-        type="button"
-        aria-label={t(`pigsFault.controls.${key}`)}
-        title={t(`pigsFault.controls.${key}`)}
-        aria-pressed={Off ? !off[key] : undefined}
-        onClick={Off ? () => setOff((now) => ({ ...now, [key]: !now[key] })) : undefined}
-        style={{ left: `${(x / 1672) * 100}%`, top: `${(836 / 941) * 100}%` }}
-        className="absolute flex aspect-square w-[3.5%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-amber-500/80 bg-black/60 text-amber-300 transition hover:scale-110 hover:bg-amber-400 hover:text-black"
-      >
-        <Shown className="h-[55%] w-[55%]" />
-      </button>
-    );
-  });
+  return (
+    <div className="fixed bottom-4 left-1/2 z-[60] flex w-max -translate-x-1/2 gap-2">
+      {BUTTONS.map(({ key, Icon, Off }) => {
+        if (key === "theme") return <ThemeMenu key={key} theme={theme} onChange={onThemeChange} look={LOOK} />;
+        if (key === "fullscreen") return <FullscreenButton key={key} look={LOOK} iconClass="h-5 w-5" />;
+        const Shown = Off && off[key] ? Off : Icon;
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-label={t(`pigsFault.controls.${key}`)}
+            title={t(`pigsFault.controls.${key}`)}
+            aria-pressed={Off ? !off[key] : undefined}
+            onClick={Off ? () => setOff((now) => ({ ...now, [key]: !now[key] })) : undefined}
+            className={LOOK}
+          >
+            <Shown className="h-5 w-5" />
+          </button>
+        );
+      })}
+    </div>
+  );
 };
 
 export default RoomControls;

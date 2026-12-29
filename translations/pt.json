@@ -272,28 +272,44 @@
       "power": "Escolheu ativar o poder",
       "nothing": "Escolheu não fazer nada"
     },
+    "theme": {
+      "title": "Tema",
+      "embers": "Brasas",
+      "plain": "Liso"
+    },
     "turn": {
       "day": "Dia",
       "night": "Noite",
+      "toDay": "Passar para o dia",
+      "toNight": "Passar para a noite",
       "noVideo": "Câmara desligada"
     },
+    "history": {
+      "round": "Ronda {n}",
+      "pending": "Ainda não acusou",
+      "none": "Não acusou",
+      "pick": "Escolher",
+      "open": "Ver as acusações de {name}"
+    },
     "player": {
+      "you": "Tu",
+      "youAre": "És...",
       "enlarge": "Ampliar a carta",
       "close": "Fechar a carta",
-      "round": "Ronda 2",
-      "loreTitle": "A noite em que o celeiro ardeu",
-      "lore": "O milho da aldeia desapareceu e o celeiro amanheceu em cinzas. Cada porco jura que estava a dormir, mas há pegadas de lama até à porta do conselho",
-      "news": "Jogadas",
-      "events": {
-        "vote": "O CPig 10 recebeu 3 votos na última ronda",
-        "night": "Alguém mexeu nos votos durante a noite",
-        "out": "Ninguém saiu do curral, por enquanto"
+      "story": {
+        "4": {
+          "title": "A noite em que o celeiro ardeu",
+          "text": "O milho da aldeia desapareceu e o celeiro amanheceu em cinzas. Cada porco jura que estava a dormir, mas há pegadas de lama até à porta do conselho"
+        },
+        "5": {
+          "title": "O curral ficou mais pequeno",
+          "text": "A aldeia expulsou o Febras, um corrupto, cuja ira levou consigo o Stonks, que era puro. O milho continua por aparecer"
+        }
       },
-      "card": "A tua carta",
       "choose": "Escolhe a ação",
       "actions": {
         "investigate": "Investigar",
-        "vote": "Votar"
+        "vote": "Acusar"
       },
       "target": "Escolhe o jogador",
       "confirm": "Confirmar",
@@ -301,20 +317,74 @@
     },
     "corrupt": "Corruptos",
     "moves": {
-      "inveja": "Troca os votos do CPig 6 para votar contra o CPig 10",
+      "inveja": "Troca as acusações do CPig 6 para acusar o CPig 10",
       "ira": "Escolhe o jogador CPig 9 para retaliar!",
-      "gula": "Com 3 ou mais votos, escolhe eliminar o CPig 2",
-      "paciencia": "Não vota e guarda o voto a dobrar",
+      "gula": "Com 3 ou mais acusações, escolhe expulsar o CPig 2",
+      "paciencia": "Não acusa e guarda a acusação a dobrar",
       "clareza": "Investiga o CPig 7: é corrupto!",
-      "humildade": "Cancela todos os votos contra si",
-      "frugalidade": "Anula 1 voto contra o CPig 4",
-      "contencao": "Com 3 votos, vê o papel do CPig 3",
-      "partilha": "Se sair, duplica o voto do CPig 4",
-      "abundancia": "Cede o seu voto ao CPig 5",
-      "ovelha": "O voto foi mudado ao acaso para o CPig 8",
+      "humildade": "Cancela todas as acusações contra si",
+      "frugalidade": "Anula 1 acusação contra o CPig 4",
+      "contencao": "Com 3 acusações, vê o papel do CPig 3",
+      "partilha": "Se sair, duplica a acusação do CPig 4",
+      "abundancia": "Cede a sua acusação ao CPig 5",
+      "ovelha": "A acusação foi mudada ao acaso para o CPig 8",
       "raposa": "Rouba a ação do CPig 8 nesta noite"
     },
     "pure": "Puros",
+    "art": {
+      "inveja": {
+        "action": "Escolhe um jogador",
+        "effect": "A sua acusação contará para outro jogador à tua escolha",
+        "flavour": [
+          "Reparaste na luz alheia e esqueceste a tua",
+          "A inveja olha para a alegria como um insulto",
+          "Olhaste para o lado e perdeste o pé",
+          "Chamaste-lhe justiça. Era fome",
+          "A inveja afia os dentes atrás de um sorriso",
+          "A inveja faz contas durante a noite",
+          "A inveja transforma admiração em amargura",
+          "Querias a estação alheia sem o seu inverno"
+        ]
+      },
+      "ira": {
+        "action": "Escolhe um jogador",
+        "effect": "Se te acusar e fores expulso, ele também é expulso",
+        "flavour": [
+          "A ira não perdoa. Só se lembra",
+          "Apontaste aos inimigos, acertaste nos amigos",
+          "Confundes calor com luz",
+          "A ira afia a língua até ser uma arma",
+          "Confundiste justiça com vingança",
+          "Gritaste tão alto que a misericórdia não te ouviu",
+          "A ira faz de uma ofensa uma montanha",
+          "Partiste o que podia ter sarado"
+        ]
+      },
+      "gula": {
+        "effect": "Se receberes 3 ou mais acusações, podes expulsar um jogador à tua escolha",
+        "flavour": [
+          "Só mais um",
+          "Provaste tudo e não te lembras de nada",
+          "Nada te saciava, então engoliste mais depressa",
+          "Encheste o prato enquanto a alma passava fome",
+          "O que devoraste também te devorou",
+          "Cada excesso pedia outro",
+          "A mesa não tinha fim, mas o banquete nunca chegou",
+          "Alimentaste o corpo, deixaste a alma à fome"
+        ]
+      },
+      "frugalidade": {
+        "effect": "Torna inválida 1 acusação contra ti ou outro jogador",
+        "flavour": [
+          "Uma refeição pode chegar. Um gole pode saciar",
+          "A moderação devolve o que o excesso roubou",
+          "O suficiente é possível, e é permitido",
+          "Podes saborear a vida e ainda assim deixar a mesa",
+          "A fome pode ser saciada sem excessos",
+          "Vales mais do que aquilo que consomes"
+        ]
+      }
+    },
     "cards": {
       "inveja": "Inveja",
       "ira": "Ira",
@@ -330,12 +400,16 @@
       "raposa": "Raposa da Vala"
     },
     "special": "Especiais",
+    "test": {
+      "pure": "Puro",
+      "corrupt": "Corrupto",
+      "switch": "Mudar de vista",
+      "previous": "Ronda anterior",
+      "next": "Ronda seguinte"
+    },
     "controls": {
       "mic": "Microfone",
-      "camera": "Câmara",
-      "screen": "Partilhar ecrã",
-      "players": "Participantes",
-      "settings": "Definições"
+      "camera": "Câmara"
     }
   }
 }

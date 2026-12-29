@@ -2,14 +2,13 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import StoryBackdrop from "../../../ui/components/homepage/StoryBackdrop";
 import MediaSection from "../../../ui/components/homepage/MediaSection";
 import EnterSection from "../../../ui/components/homepage/EnterSection";
 import NewFooter from "../../../ui/components/homepage/NewFooter";
 import { isPhone } from "../../../ui/components/homepage/useIsPhone";
 
-// The second view: the way into the game at the top, then the furnace, the lava
-// and the hoofprints of the first view.
+// The second view: the way into the game at the top, all over one tall picture:
+// the room, and the vault under it.
 function PioneersPage() {
   const router = useRouter();
 
@@ -20,11 +19,12 @@ function PioneersPage() {
 
   return (
     <>
-      <EnterSection />
-      <div className="story">
-        <StoryBackdrop />
-        <MediaSection />
-        <NewFooter />
+      <div className="vault-page">
+        <EnterSection />
+        <div className="story">
+          <MediaSection />
+          <NewFooter />
+        </div>
       </div>
     </>
   );

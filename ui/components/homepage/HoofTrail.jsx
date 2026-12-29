@@ -62,5 +62,5 @@ export default function HoofTrail() {
     };
   }, []);
 
-  return <div ref={layer} className="pointer-events-none fixed inset-0 z-[34] overflow-hidden" aria-hidden="true" />;
+  return <div ref={layer} className="hoof-layer pointer-events-none fixed inset-0 z-[34] overflow-hidden" aria-hidden="true" />;
 }
