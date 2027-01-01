@@ -1,15 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ChooseGameCard from "../components/choose_game_card";
 import NavbarWithConnectWallet from "../../ui/components/homepage/navbar_with_connect_wallet";
 import GameHUD from "../components/GameHUD";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from '../../styles/Game.module.css';
 import { useJoinGame } from "../hooks/useJoinGame";
 import { useWallet } from "../context/WalletContext";
 import { useGameSession } from "../context/GameSessionContext";
 import { LOGIC_ENABLED, canPlayStrength } from "../utils/gameAvailability";
+import { isFlagUnlocked } from "../utils/featureFlags";
+import { useTranslations } from "../components/LanguageContext";
 
 function getJoinErrorMessage(error) {
   const message = error?.message || "Could not join the game.";
@@ -21,7 +24,11 @@ function getJoinErrorMessage(error) {
 
 export default function GamesPageClient() {
   const router = useRouter();
-  const { account, connectWallet, isConnecting } = useWallet();
+  const { account, connectWallet, isConnecting, burnedCount } = useWallet();
+  const { t } = useTranslations();
+  // Read after mount: localStorage is not available during the static render.
+  const [burnUnlocked, setBurnUnlocked] = useState(false);
+  useEffect(() => { setBurnUnlocked(isFlagUnlocked("burn")); }, []);
   const { joinGame, isLoading, error, isWaiting } = useJoinGame();
   const { beginJoin, completeJoin, soundEnabled, setSoundEnabled } = useGameSession();
   const [joiningType, setJoiningType] = useState(null);
@@ -105,9 +112,19 @@ export default function GamesPageClient() {
               </label>
               <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-8">
                 {renderGameCard("logic", "/images/games/guessing-normal-2.png", "Logic", LOGIC_ENABLED)}
-                {renderGameCard("strength", "/images/games/strength-normal-2.png", "Strength", canPlayStrength({ account }))}
+                {renderGameCard("strength", "/images/games/strength-normal-2.png", "Strength", canPlayStrength({ account, burnedCount }))}
                 <ChooseGameCard bg_image_path="/images/games/luck-normal-2.png" title="Multiplayer" blurred={true} />
               </div>
+              {burnUnlocked && (
+                <Link
+                  href="/burn?return=/games"
+                  data-testid="games-burn-entry"
+                  className="mt-8 flex flex-col items-center rounded-xl border border-orange-500/50 bg-black/60 px-6 py-3 text-center text-white backdrop-blur-md transition-all hover:border-orange-400 hover:shadow-[0_0_25px_rgba(255,120,0,0.5)]"
+                >
+                  <span className="font-display text-2xl tracking-wider">🔥 {t("burnPage.gamesEntry")}</span>
+                  <span className="text-xs text-purple-200/80">{t("burnPage.gamesEntryHint")}</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

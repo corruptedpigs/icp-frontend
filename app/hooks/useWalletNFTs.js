@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useWallet } from '../context/WalletContext';
 import { useSimulation } from '../context/SimulationContext';
 import { fetchPlayerCards } from '../utils/gameApi';
@@ -28,6 +28,9 @@ export function useWalletNFTs() {
   const [nfts, setNfts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  // Bumped by refresh() to refetch, e.g. after a burn.
+  const [reloadKey, setReloadKey] = useState(0);
+  const refresh = useCallback(() => setReloadKey(k => k + 1), []);
 
   useEffect(() => {
     if (simulation) {
@@ -145,7 +148,7 @@ export function useWalletNFTs() {
     return () => {
       cancelled = true;
     };
-  }, [account, simulation]);
+  }, [account, simulation, reloadKey]);
 
-  return { nftImages, nfts, isLoading, error };
+  return { nftImages, nfts, isLoading, error, refresh };
 }

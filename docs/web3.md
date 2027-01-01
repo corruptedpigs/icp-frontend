@@ -91,6 +91,25 @@ The swap page (`/swap`) integrates with Uniswap v3 on Polygon by building a deep
 `https://app.uniswap.org/swap?inputCurrency=${USDC_ADDRESS}&outputCurrency=${COINK_ADDRESS}&chain=polygon`
 ```
 
+## NFT Burning
+
+Used by `/burn` (see [BURN_PLAN.md](BURN_PLAN.md)). `NFT_ABI` in `WalletContext.js` includes:
+
+```js
+'function burn(uint256 tokenId)',                          // owner only
+'function burnedCount(address account) view returns (uint256)',
+'function getBurnPower(uint256 tokenId) view returns (uint256)',
+'event TokenBurned(uint256 indexed tokenId, address indexed owner, address indexed caller)'
+```
+
+| Context value | Description |
+|---|---|
+| `burnNft(tokenId)` | Rechecks the signer, `ownerOf` and network, runs `burn.staticCall`, then sends. Returns the tx (call `.wait()`). Refuses in simulation mode. |
+| `burnedCount` | `burnedCount(account)` from the contract, or `null` (no wallet, wrong network, simulation). |
+| `refreshBurnedCount()` | Re-reads `burnedCount`. |
+
+The deployed `burn` neither routes a donation nor adds power to other cards. Until that's decided, the chosen association is kept in `localStorage` (`cpigs-pending-burn-charities`, keyed by tx hash).
+
 ## NFT Hook
 
 `app/hooks/useWalletNFTs.js` — fetches NFTs owned by the connected wallet via Alchemy.

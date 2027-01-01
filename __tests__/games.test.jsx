@@ -16,6 +16,9 @@ jest.mock('../app/context/GameSessionContext', () => ({
 jest.mock('../ui/components/homepage/navbar_with_connect_wallet', () => () => null);
 jest.mock('../app/components/GameHUD', () => () => null);
 jest.mock('../app/components/choose_game_card', () => ({ title, blurred }) => <div data-testid={`card-${title}`} data-blurred={String(blurred)} />);
+jest.mock('../app/components/LanguageContext', () => ({ useTranslations: () => ({ t: (k) => k }) }));
+let mockBurnFlag = false;
+jest.mock('../app/utils/featureFlags', () => ({ isFlagUnlocked: () => mockBurnFlag }));
 jest.mock('../app/utils/gameAvailability', () => ({ LOGIC_ENABLED: true, canPlayStrength: ({ account }) => Boolean(account) }));
 
 test('shows waiting for opponent rather than signing while matchmaking is loading', async () => {
@@ -41,4 +44,15 @@ test('Strength is enabled with a connected wallet while Multiplayer stays disabl
   render(<GamesPageClient />);
   expect(screen.getByTestId('card-Strength')).not.toHaveAttribute('data-blurred', 'true');
   expect(screen.getByTestId('card-Multiplayer')).toHaveAttribute('data-blurred', 'true');
+});
+
+test('the burn entry shows only when the burn flag is unlocked', () => {
+  mockBurnFlag = false;
+  const { unmount } = render(<GamesPageClient />);
+  expect(screen.queryByTestId('games-burn-entry')).not.toBeInTheDocument();
+  unmount();
+  mockBurnFlag = true;
+  render(<GamesPageClient />);
+  expect(screen.getByTestId('games-burn-entry')).toHaveAttribute('href', '/burn?return=/games');
+  mockBurnFlag = false;
 });
